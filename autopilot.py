@@ -38,6 +38,7 @@ import news_outlook as no
 from learner import Learner
 
 ET = ZoneInfo("America/New_York")
+LOG_FILE = None          # set by always-on mode so the live dashboard can show activity
 
 
 # ----------------------------------------------------------------------------- intraday data
@@ -131,7 +132,14 @@ class Autopilot:
             self.log(self._now, f"{rec['ticker']}: {msg}")
 
     def log(self, ts, msg):
-        print(f"[{ts:%Y-%m-%d %H:%M}] {msg}")
+        line = f"[{ts:%Y-%m-%d %H:%M}] {'PRACTICE ' if self.sim else ''}{msg}"
+        print(line)
+        if LOG_FILE:
+            try:
+                with open(LOG_FILE, "a") as f:
+                    f.write(line + "\n")
+            except Exception:
+                pass
 
     # ----- start of each day: trend, news, market backdrop
     def prepare_day(self, ts, frames):
@@ -322,8 +330,9 @@ class Autopilot:
     def flatten(self, now, prices, reason):
         for t in list(self.broker.positions):
             pos = self.broker.positions[t]
-            pnl = self.broker.sell(t, pos.shares, prices[t], now.strftime("%Y-%m-%d %H:%M"), reason)
-            self.log(now, f"{t}: {reason} - sold {pos.shares} @ {prices[t]:.2f}  P&L {pnl:+,.2f}")
+            n = pos.shares
+            pnl = self.broker.sell(t, n, prices[t], now.strftime("%Y-%m-%d %H:%M"), reason)
+            self.log(now, f"{t}: {reason} - closed {n} @ {prices[t]:.2f}  P&L {pnl:+,.2f}")
         self.broker.save()
 
     def end_of_day(self, now, frames=None):

@@ -29,6 +29,7 @@ import pandas as pd
 import soloway_trader as st
 import autopilot as apm
 from autopilot import Autopilot, ET, get_intraday
+import dashboard
 
 STUDY_UNIVERSE = [
     "SPY", "QQQ", "IWM", "DIA", "AAPL", "MSFT", "NVDA", "AMZN", "META", "GOOGL", "AMD", "TSLA",
@@ -69,6 +70,7 @@ def study_batch(cfg, demo: bool, batch_size: int = 4) -> int:
     batch = [t for t in order if studied.get(t, "0000") < str(today - timedelta(days=1))][:batch_size]
     if not batch:
         return 0
+    dashboard.write_status("studying", "Studying past charts: " + ", ".join(batch))
     ap = Autopilot(cfg, demo, sim=True, learn_file=LESSONS, sim_name="study")
     frames, start = {}, {}
     for t in batch:
@@ -107,8 +109,6 @@ def study_batch(cfg, demo: bool, batch_size: int = 4) -> int:
             prev = ts.date()
         if stamps:
             ap.end_of_day(stamps[-1], None)
-    with open(LOG, "a") as f:
-        f.write(buf.getvalue())
     for t in frames:
         studied[t] = str(today - timedelta(days=1))
     STUDIED.write_text(json.dumps(studied, indent=1))
@@ -174,6 +174,9 @@ def live_day(cfg, demo: bool) -> Autopilot:
         except Exception as e:
             log(f"error this cycle, will retry next bar: {e}")
         ap.broker.save()
+        prices = {t: round(float(df["Close"].iat[-1]), 2) for t, df in frames.items()}
+        detail = f"Live paper trading {len(frames)} stocks" + (f" - stopped for today: {ap.halted}" if ap.halted else "")
+        dashboard.write_status("live", detail, prices)
         nxt = (now + timedelta(minutes=m - now.minute % m)).replace(second=20, microsecond=0)
         time.sleep(max(5, (nxt - datetime.now(ET)).total_seconds()))
     if ap.day is not None:
@@ -187,6 +190,9 @@ def try_update(cfg) -> None:
     import sys
     import subprocess
     from self_update import check_and_update
+    import os
+    if os.environ.get("SOLOWAY_NO_UPDATE"):
+        return
     try:
         changed = check_and_update(cfg)
     except Exception as e:
@@ -204,6 +210,11 @@ def try_update(cfg) -> None:
 
 def run(cfg, demo: bool = False, max_batches: int | None = None):
     ic = cfg["intraday"]
+    apm.LOG_FILE = LOG
+    url = dashboard.start(open_browser=not demo)
+    if url:
+        log(f"Live dashboard: {url}  (open it in your browser)")
+    dashboard.write_status("starting", "Checking for updates")
     try_update(cfg)
     last_check = time.time()
     log("ALWAYS-ON started. Leave this window open; it keeps your Mac awake. Ctrl+C to stop.")
@@ -228,6 +239,7 @@ def run(cfg, demo: bool = False, max_batches: int | None = None):
                 # everything studied: wait, then check again (new day's data arrives after the close)
                 write_report(cfg, None)
                 log("All available days studied. Waiting for new market data...")
+                dashboard.write_status("waiting", "All past days studied - waiting for the market to open or new data")
                 if max_batches:
                     break
                 for _ in range(30):

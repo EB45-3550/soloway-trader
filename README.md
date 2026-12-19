@@ -14,6 +14,19 @@ Open **"0 Always On"** (Control-click it and choose Open the first time) and lea
 
 If it hits an error, it waits 5 minutes and carries on. If the window gets closed, open "0 Always On" again; nothing it learned is lost.
 
+## Live dashboard
+
+While "0 Always On" is running, open **http://localhost:8050** in your browser. It opens by itself when the program starts, and "5 Open Live Dashboard" opens it too. It refreshes every 5 seconds and shows:
+- what the program is doing right now
+- the account value and today's profit or loss
+- each open trade with its entry, stop and target
+- every trade today, and live activity as it happens
+- the equity curve
+- why trades lost and the rules it has learned
+- the newest charts
+
+Only your Mac can see this page.
+
 ## Updates install themselves
 
 The program updates itself from github.com/EB45-3550/soloway-trader: when it starts, and then every hour outside market hours. An update only replaces the program files. Your settings, account, journal and lessons stay on your Mac. To check for an update by hand, run `python3 soloway_trader.py update`.
