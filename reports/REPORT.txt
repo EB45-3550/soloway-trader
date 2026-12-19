@@ -1,0 +1,62 @@
+SOLOWAY TRADER REPORT - Saturday December 19, 2026 16:21 New York time
+======================================================================
+
+LIVE PAPER TRADING (real prices, pretend money)
+  Account: $25,000.00  (+0.00% since start)
+  No live trades yet (it trades 9:45-15:30 on weekdays).
+
+STUDYING PAST CHARTS: 40 stocks studied so far
+
+LEARNING REPORT - 622 trades studied
+
+Why the 340 losing trades lost (a trade can have several reasons):
+  169x  the overall market was in a downtrend / high-risk mode
+   99x  lower-quality B-setup (no extra confluence)
+   64x  went nowhere and was closed by the time stop: setup had no momentum
+   56x  was up at least half the risk, then reversed to the stop: should have locked gains sooner
+   56x  entered late in the day with little time to work
+   49x  entered in the first 30 minutes, when moves are erratic
+   46x  entry was far from the level, so the stop had to sit far away
+   46x  stopped out within 2 bars: entry too early or stop inside normal noise
+   34x  ordinary loss - setup just did not work
+   10x  bought after the move was already stretched (RSI above 65)
+
+Scorecard by situation (worst first):
+             trades  win_rate  avg_R
+bucket                              
+stock: AMD        4      0.25  -0.64
+stock: AMZN      22      0.23  -0.55
+stock: AVGO      16      0.25  -0.51
+stock: CAT       13      0.38  -0.44
+stock: IWM       18      0.28  -0.41
+stock: PLTR      12      0.33  -0.38
+stock: CVX       20      0.25  -0.34
+stock: GDX        8      0.25  -0.34
+stock: LLY       15      0.33  -0.30
+stock: TSLA      11      0.45  -0.20
+stock: CRM       13      0.38  -0.20
+stock: GLD       10      0.30  -0.19
+
+Rules it has learned:
+  half size: stock: AMZN
+  half size: stock: AVGO
+  half size: stock: CAT
+  half size: stock: IWM
+  half size: stock: PLTR
+  minimum stop distance now 0.5%
+
+History of changes:
+  529 trades in: rule lifted for stock: LLY (results recovered)
+  531 trades in: new rule 'half size' for stock: CAT
+  531 trades in: rule lifted for stock: PLTR (results recovered)
+  541 trades in: new rule 'half size' for stock: PLTR
+  544 trades in: rule lifted for stock: PLTR (results recovered)
+  554 trades in: new rule 'half size' for stock: PLTR
+  555 trades in: rule lifted for stock: PLTR (results recovered)
+  557 trades in: new rule 'half size' for stock: PLTR
+  559 trades in: rule lifted for stock: PLTR (results recovered)
+  561 trades in: new rule 'half size' for stock: PLTR
+
+Chart: /Users/erikbedard/Downloads/soloway_trader 8/charts/lessons.png
+
+To show Claude: drag this REPORT.txt file into the chat.
