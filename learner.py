@@ -63,7 +63,10 @@ def buckets(ctx: dict) -> list[str]:
         f"market: {ctx.get('market', 'normal')}",
         f"news: {ctx.get('news', 'none')}",
         f"stock: {ctx.get('ticker')}",
-    ]
+    ] + [f"{label}: {ctx[key]}" for key, label in (
+        ("swing", "price swings"), ("last30", "last 30 min"), ("volume", "volume"),
+        ("gap", "opening gap"), ("day_move", "day so far"), ("weekday", "day of week"),
+        ("side", "direction")) if ctx.get(key)]
 
 
 class Learner:
@@ -152,12 +155,14 @@ class Learner:
             n = r["trades"]
             if n > 0.6 * total:                      # describes most trades: not a 'situation'
                 continue
+            if n < max(self.min_trades, 0.03 * total):   # too few to trust
+                continue
             others = [t["R"] for t in trades if bucket not in buckets(t.get("ctx", {}))]
             rest = sum(others) / len(others) if others else overall
             gap = rest - r["avg_R"]                  # how much worse than everything else
             if n >= self.min_trades * 2.5 and gap >= 0.5 and r["avg_R"] <= -0.4:
                 rules[bucket] = "skip"
-            elif n >= self.min_trades and gap >= 0.3 and r["avg_R"] < 0:
+            elif n >= self.min_trades * 2 and gap >= 0.3 and r["avg_R"] < -0.15:
                 rules[bucket] = "half size"
         for b, act in rules.items():
             if self.state["rules"].get(b) != act:

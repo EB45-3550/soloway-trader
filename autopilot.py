@@ -91,6 +91,43 @@ def daily_from_intraday(df: pd.DataFrame) -> pd.DataFrame:
     return d
 
 
+def fluctuation(df: pd.DataFrame, side: str) -> dict:
+    """Describe how the price has been moving, so the learner can find which kinds of
+    movement lead to winning or losing trades."""
+    out = {}
+    try:
+        r = df.iloc[-1]
+        price, atr = float(r["Close"]), float(r["ATR"])
+        sgn = 1 if side == "long" else -1
+        # how jumpy the stock is right now (5-minute range as % of price)
+        vp = atr / price * 100
+        out["swing"] = "calm" if vp < 0.12 else "normal" if vp < 0.3 else "wild"
+        # the last 30 minutes: moving with the trade, against it, or flat
+        if len(df) > 7:
+            m = (price - float(df["Close"].iat[-7])) / atr * sgn if atr else 0
+            out["last30"] = "with the trade" if m > 1.5 else "against the trade" if m < -1.5 else "flat"
+        # volume on the signal bar compared with the last 20 bars
+        v20 = float(df["Volume"].iloc[-21:-1].mean() or 0)
+        if v20 > 0:
+            vr = float(r["Volume"]) / v20
+            out["volume"] = "heavy" if vr > 1.8 else "light" if vr < 0.6 else "normal"
+        # today's opening gap versus yesterday's close, in the trade's direction
+        day = df.index[-1].date()
+        today = df[df.index.date == day]
+        before = df[df.index.date < day]
+        if len(today) and len(before):
+            g = (float(today["Open"].iat[0]) / float(before["Close"].iat[-1]) - 1) * 100 * sgn
+            out["gap"] = "gap with the trade" if g > 0.4 else "gap against the trade" if g < -0.4 else "no gap"
+        # how far today has already moved from its open, in the trade's direction
+        if len(today):
+            d = (price / float(today["Open"].iat[0]) - 1) * 100 * sgn
+            out["day_move"] = "day already moved our way" if d > 1 else "day moved against us" if d < -1 else "day flat"
+        out["weekday"] = df.index[-1].strftime("%A")
+    except Exception:
+        pass
+    return out
+
+
 def hhmm(ts) -> str:
     return ts.strftime("%H:%M")
 
@@ -296,7 +333,8 @@ class Autopilot:
                    "time": hhmm(df.index[-1]), "bias": bias, "rsi": round(float(row["RSI"]), 1),
                    "market": self.market_risk, "news": self.news_label.get(t, "none"),
                    "stop_pct": round(abs(sig.entry - sig.stop) / sig.entry * 100, 3),
-                   "dist_atr": round(abs(sig.entry - sig.level) / row["ATR"], 2) if row["ATR"] else 0}
+                   "dist_atr": round(abs(sig.entry - sig.level) / row["ATR"], 2) if row["ATR"] else 0,
+                   **fluctuation(df, sig.side)}
             lmult, lwhy = self.learner.adjust(ctx)
             if lmult == 0:
                 st.SKIPS["setup found, but it learned to skip this situation"] += 1
