@@ -27,6 +27,10 @@ While "0 Always On" is running, open **http://localhost:8050** in your browser. 
 
 Only your Mac can see this page.
 
+## Claude reads the reports by itself
+
+Open **"6 Connect Reports"** once and paste in a GitHub key (the steps are in the chat with Claude). After that, the program sends its report to the `reports` folder on your GitHub page every 15 minutes or so while it's busy, and at the end of every trading day. Every weekday evening, Claude reads the report, works out what went wrong and sends improvements, which your Mac installs by itself. Your safety limits are never loosened.
+
 ## Updates install themselves
 
 The program updates itself from github.com/EB45-3550/soloway-trader: when it starts, and then every hour outside market hours. An update only replaces the program files. Your settings, account, journal and lessons stay on your Mac. To check for an update by hand, run `python3 soloway_trader.py update`.

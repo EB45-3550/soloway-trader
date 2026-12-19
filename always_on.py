@@ -149,6 +149,17 @@ def write_report(cfg, live: Autopilot | None):
         learner.report(st.HERE / cfg["charts_dir"])
         print("\nTo show Claude: drag this REPORT.txt file into the chat.")
     REPORT.write_text(out.getvalue())
+    send_report(cfg, force=live is not None)
+
+
+def send_report(cfg, force=False):
+    """Send the report to GitHub so Claude can read it (only if a key was set up)."""
+    try:
+        import report_upload
+        if report_upload.upload(cfg, force=force, min_minutes=15):
+            log("Report sent to GitHub.")
+    except Exception as e:
+        log(f"Couldn't send the report to GitHub (will retry): {e}")
 
 
 # ----------------------------------------------------------------------------- main loop
