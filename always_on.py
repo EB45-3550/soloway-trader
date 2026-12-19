@@ -1,0 +1,246 @@
+"""
+Always-on mode: start it once and leave it running, day and night.
+
+  * Market hours (9:30-16:00 New York, weekdays): paper trades live with the autopilot rules.
+  * All other times: studies past 5-minute charts of many stocks it hasn't studied yet,
+    trading them on paper bar by bar, so it learns from far more trades than live alone.
+    Each stock-day is studied only once, so it never learns the same lesson twice.
+    Every evening it adds the day that just finished.
+  * Live trading and studying share one memory of lessons, so what it learns at night
+    is used the next morning.
+  * It writes REPORT.txt in this folder after every study batch and every trading day:
+    how live trading is going, how studying is going, and what it has learned.
+    To show Claude, drag REPORT.txt into the chat.
+
+Your safety rules never change: stop at most max_stop_pct (0.5%), daily loss limit 1%,
+everything closed by 15:50, paper money unless you switch to a live broker yourself.
+"""
+from __future__ import annotations
+
+import contextlib
+import io
+import json
+import time
+import traceback
+from datetime import datetime, timedelta
+
+import pandas as pd
+
+import soloway_trader as st
+import autopilot as apm
+from autopilot import Autopilot, ET, get_intraday
+
+STUDY_UNIVERSE = [
+    "SPY", "QQQ", "IWM", "DIA", "AAPL", "MSFT", "NVDA", "AMZN", "META", "GOOGL", "AMD", "TSLA",
+    "GLD", "GDX", "SLV", "JPM", "BAC", "XOM", "CVX", "WMT", "COST", "NFLX", "CRM", "ORCL", "AVGO",
+    "INTC", "MU", "UBER", "PLTR", "COIN", "DIS", "BA", "CAT", "UNH", "LLY", "KO", "PEP", "XLE",
+    "XLF", "SMH",
+]
+LESSONS = "lessons.json"
+STUDIED = st.HERE / "studied.json"
+LOG = st.HERE / "always_on_log.txt"
+REPORT = st.HERE / "REPORT.txt"
+
+
+def log(msg: str):
+    line = f"[{datetime.now(ET):%Y-%m-%d %H:%M}] {msg}"
+    print(line, flush=True)
+    with open(LOG, "a") as f:
+        f.write(line + "\n")
+
+
+def market_open(now) -> bool:
+    return now.weekday() < 5 and "09:30" <= now.strftime("%H:%M") < "16:00"
+
+
+# ----------------------------------------------------------------------------- studying
+
+def load_studied() -> dict:
+    return json.loads(STUDIED.read_text()) if STUDIED.exists() else {}
+
+
+def study_batch(cfg, demo: bool, batch_size: int = 4) -> int:
+    """Replay not-yet-studied days for a few stocks. Returns how many stock-days it studied."""
+    studied = load_studied()            # ticker -> last date studied
+    universe = cfg.get("study_universe", STUDY_UNIVERSE)
+    today = datetime.now(ET).date()
+    # stocks never studied first, then stocks with the oldest studied date
+    order = sorted(universe, key=lambda t: studied.get(t, "0000"))
+    batch = [t for t in order if studied.get(t, "0000") < str(today - timedelta(days=1))][:batch_size]
+    if not batch:
+        return 0
+    ap = Autopilot(cfg, demo, sim=True, learn_file=LESSONS, sim_name="study")
+    frames, start = {}, {}
+    for t in batch:
+        df = get_intraday(t, cfg, demo, 59 if not demo else 70)
+        if df is None or len(df) < 200:
+            studied[t] = str(today)           # no data: don't keep retrying today
+            continue
+        frames[t] = st.add_indicators(df)
+        d = st.get_data(t, cfg, demo) if not demo else None
+        ap.daily_frames[t] = d if d is not None else apm.daily_from_intraday(df)
+        # skip the first 6 sessions as warm-up the very first time
+        sessions = sorted({ts.date() for ts in df.index})
+        first = sessions[min(6, len(sessions) - 1)]
+        start[t] = max(first, pd.Timestamp(studied[t]).date() + timedelta(days=1)) if t in studied else first
+    if "SPY" not in ap.daily_frames:
+        spy = st.get_data("SPY", cfg, demo)
+        if spy is not None:
+            ap.daily_frames["SPY"] = spy
+    if not frames:
+        STUDIED.write_text(json.dumps(studied, indent=1))
+        return 0
+    stamps = sorted({ts for t, df in frames.items() for ts in df.index
+                     if ts.date() >= start[t] and ts.date() < today})
+    n_days = {t: len({ts.date() for ts in frames[t].index if start[t] <= ts.date() < today}) for t in frames}
+    before = len(ap.learner.state["trades"])
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        prev = None
+        for ts in stamps:
+            if prev and ts.date() != prev:
+                ap.end_of_day(ts, None)
+                ap.day = None
+            cur = {t: df.loc[:ts].tail(300) for t, df in frames.items()
+                   if ts in df.index and ts.date() >= start[t]}
+            ap.on_bar(ts, cur)
+            prev = ts.date()
+        if stamps:
+            ap.end_of_day(stamps[-1], None)
+    with open(LOG, "a") as f:
+        f.write(buf.getvalue())
+    for t in frames:
+        studied[t] = str(today - timedelta(days=1))
+    STUDIED.write_text(json.dumps(studied, indent=1))
+    new = ap.learner.state["trades"][before:]
+    pnl = sum(x["pnl"] for x in new)
+    wins = sum(x["pnl"] > 0 for x in new)
+    log(f"Studied {', '.join(f'{t} ({n_days[t]} days)' for t in frames)}: {len(new)} practice trades, "
+        f"{wins} won, P&L {pnl:+,.2f}. Total trades learned from: {len(ap.learner.state['trades'])}")
+    return sum(n_days.values())
+
+
+# ----------------------------------------------------------------------------- report
+
+def write_report(cfg, live: Autopilot | None):
+    from learner import Learner
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        print(f"SOLOWAY TRADER REPORT - {datetime.now(ET):%A %B %d, %Y %H:%M} New York time")
+        print("=" * 70)
+        broker = live.broker if live else st.make_broker(cfg)
+        print("\nLIVE PAPER TRADING (real prices, pretend money)")
+        start = cfg["starting_cash"]
+        print(f"  Account: ${broker.cash:,.2f}  ({(broker.cash / start - 1) * 100:+.2f}% since start)")
+        closed = broker.closed
+        if closed:
+            df = pd.DataFrame(closed)
+            df["day"] = df["exit_date"].str[:10]
+            print(f"  Live trades: {len(df)}, won {int((df['pnl'] > 0).sum())}, total P&L {df['pnl'].sum():+,.2f}")
+            print("  Last 5 trading days:")
+            for day, g in list(df.groupby("day"))[-5:]:
+                print(f"    {day}: {len(g)} trades, {int((g['pnl'] > 0).sum())} won, P&L {g['pnl'].sum():+,.2f}")
+        else:
+            print("  No live trades yet (it trades 9:45-15:30 on weekdays).")
+        studied = load_studied()
+        print(f"\nSTUDYING PAST CHARTS: {len(studied)} stocks studied so far")
+        learner = Learner(st.HERE / LESSONS, cfg)
+        print()
+        learner.report(st.HERE / cfg["charts_dir"])
+        print("\nTo show Claude: drag this REPORT.txt file into the chat.")
+    REPORT.write_text(out.getvalue())
+
+
+# ----------------------------------------------------------------------------- main loop
+
+def live_day(cfg, demo: bool) -> Autopilot:
+    """Trade live (paper) until the close, then return."""
+    ap = Autopilot(cfg, demo, learn_file=LESSONS)
+    for t in cfg["watchlist"] + ["SPY"]:
+        df = st.get_data(t, cfg, demo)
+        if df is not None:
+            ap.daily_frames[t] = df
+    m = cfg["intraday"]["bar_minutes"]
+    log("Market open: live paper trading started.")
+    while market_open(datetime.now(ET)):
+        now = datetime.now(ET)
+        frames = {}
+        for t in cfg["watchlist"]:
+            df = get_intraday(t, cfg, demo, 5)
+            if df is not None and len(df) > 80:
+                frames[t] = st.add_indicators(df).tail(300)
+        try:
+            ap.on_bar(pd.Timestamp(now), frames)
+        except Exception as e:
+            log(f"error this cycle, will retry next bar: {e}")
+        ap.broker.save()
+        nxt = (now + timedelta(minutes=m - now.minute % m)).replace(second=20, microsecond=0)
+        time.sleep(max(5, (nxt - datetime.now(ET)).total_seconds()))
+    if ap.day is not None:
+        ap.end_of_day(pd.Timestamp(datetime.now(ET)), None)
+    log("Market closed: live trading done for today.")
+    return ap
+
+
+def try_update(cfg) -> None:
+    """Get the newest program files from GitHub; restart if anything changed."""
+    import sys
+    import subprocess
+    from self_update import check_and_update
+    try:
+        changed = check_and_update(cfg)
+    except Exception as e:
+        log(f"Update check failed (will try again later): {e}")
+        return
+    if not changed:
+        return
+    log("Updated to the newest version: " + ", ".join(changed))
+    if "requirements.txt" in changed:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", str(st.HERE / "requirements.txt")])
+    if any(c.endswith(".py") or c == "requirements.txt" for c in changed):
+        log("Restarting to use the new version...")
+        sys.exit(3)                                     # the "0 Always On" window restarts it
+
+
+def run(cfg, demo: bool = False, max_batches: int | None = None):
+    ic = cfg["intraday"]
+    try_update(cfg)
+    last_check = time.time()
+    log("ALWAYS-ON started. Leave this window open; it keeps your Mac awake. Ctrl+C to stop.")
+    log(f"Safety: stop <= {ic['max_stop_pct']}% | daily loss limit {ic['daily_loss_limit_pct']}% | "
+        f"flat by {ic['flatten_at']} | " + ("Alpaca account" if cfg["broker"] == "alpaca" else "pretend money"))
+    batches = 0
+    while True:
+        try:
+            now = datetime.now(ET)
+            if not market_open(now) and time.time() - last_check > 3600:
+                try_update(cfg)
+                last_check = time.time()
+            if market_open(now) and not demo:
+                ap = live_day(cfg, demo)
+                write_report(cfg, ap)
+                continue
+            n = study_batch(cfg, demo)
+            batches += 1
+            if n:
+                write_report(cfg, None)
+            else:
+                # everything studied: wait, then check again (new day's data arrives after the close)
+                write_report(cfg, None)
+                log("All available days studied. Waiting for new market data...")
+                if max_batches:
+                    break
+                for _ in range(30):
+                    if market_open(datetime.now(ET)):
+                        break
+                    time.sleep(60)
+            if max_batches and batches >= max_batches:
+                break
+        except KeyboardInterrupt:
+            log("Stopped by you.")
+            break
+        except Exception as e:
+            log(f"Something went wrong, retrying in 5 minutes: {e}")
+            with open(LOG, "a") as f:
+                f.write(traceback.format_exc())
+            time.sleep(300)

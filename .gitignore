@@ -1,0 +1,8 @@
+__pycache__/
+data/
+charts/
+*.json
+!config.json
+*.csv
+REPORT.txt
+always_on_log.txt

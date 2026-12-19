@@ -1,0 +1,122 @@
+# Soloway-Style Stock Trader
+
+A Python program that trades stocks on its own using the rules Gareth Soloway describes publicly. It also reads the news, gives a short outlook for each stock and learns from its losing trades. It draws charts for everything it does.
+
+It trades a **pretend (paper) account by default**, starting with $25,000. This is an educational tool, not financial advice. No program can predict the market reliably, and past results don't guarantee future ones.
+
+## Always on (recommended)
+
+Open **"0 Always On"** (Control-click it and choose Open the first time) and leave the window open. Your Mac stays awake while it runs. It then works by itself day and night:
+- **Weekdays 9:30 to 4:00:** it paper trades live, using real prices and pretend money.
+- **All other times:** it studies the past 5-minute charts of 40 stocks and funds, trading them on paper bar by bar. Each day is studied only once, and every evening it adds the day that just finished.
+- **Learning:** live trades and practice trades feed the same memory, so what it learns at night is used the next morning.
+- **Report:** it keeps a file called **REPORT.txt** in this folder up to date. To show Claude how it's going, drag REPORT.txt into the chat.
+
+If it hits an error, it waits 5 minutes and carries on. If the window gets closed, open "0 Always On" again; nothing it learned is lost.
+
+## Updates install themselves
+
+The program updates itself from github.com/EB45-3550/soloway-trader: when it starts, and then every hour outside market hours. An update only replaces the program files. Your settings, account, journal and lessons stay on your Mac. To check for an update by hand, run `python3 soloway_trader.py update`.
+
+## Easiest way on a Mac (no typing)
+
+1. Install Python from python.org/downloads.
+2. In this folder, **right-click "1 Setup and Test"** and choose **Open**. The first time, your Mac asks if you're sure, because it came from the internet: click Open. It installs everything and runs a 10-day test with charts.
+3. On a trading day, before 9:30 am, right-click **"2 Start Autopilot"** and choose **Open**. Leave the window open until 4 pm. It also keeps your Mac awake.
+4. To test it on the last 50 trading days (stocks and gold), open **"4 Test 50 Days"**. Each test adds to what it has learned.
+5. Any time, open **"3 See Results and Lessons"** to see the account and what it has learned.
+
+## Setup by hand (one time)
+
+1. Install Python 3.10 or newer from python.org (tick "Add Python to PATH" on Windows).
+2. Open a terminal in this folder and run:
+
+   ```
+   pip install -r requirements.txt
+   ```
+
+## The main commands
+
+| What you want | Command |
+|---|---|
+| **Let it trade by itself all day** (leave the window open) | `python soloway_trader.py autopilot` |
+| Replay the last 10 trading days to see what it would have done | `python soloway_trader.py simulate --days 10` |
+| See why it lost and what it has learned | `python soloway_trader.py lessons` |
+| News + outlook for each stock: likely range, bull case, bear case | `python soloway_trader.py outlook` |
+| See the account, open trades and win rate | `python soloway_trader.py status` |
+| Try any command with sample data (no internet needed) | add `--demo` |
+| Choose your own stocks | add `--tickers AAPL,TSLA,SHOP.TO` |
+
+To test it for a week or two: start `autopilot` before 9:30 am New York time each trading day and let it run until 4 pm. It waits for the market to open, then checks every 5 minutes.
+
+## It trades both directions
+
+It buys when a stock is set up to rise, and sells short when it's set up to fall, so it can make money either way. When the daily trend is up it only buys; when the trend is down it only sells short, and in a sideways market it can do both. Short trades follow the same safety rules: a stop of at most 0.5%, and everything is closed by 3:50 pm. To make it buy only, set `"allow_shorts": false` in `config.json`. At a real broker, short selling needs a margin account.
+
+After every test it also lists why it passed on setups, for example no pattern, against the trend, or a stop that would have been too wide.
+
+## How the autopilot protects your money
+
+- **Every trade has a stop loss of 0.5% or less of the share price.** If the chart would need a wider stop, the trade is skipped. The stop is never widened.
+- **Quick in and out.** The profit target is 1%, or twice the risk if that is smaller. At +1R it sells half and moves the stop to the entry price, so the rest can't turn into a loss. If a trade goes nowhere within an hour, it closes it.
+- **Small positions.** No single trade can lose more than 0.5% of the account. In practice the most a trade can lose is about 0.125%, because each position is at most 25% of the account and the stop is at most 0.5% away.
+- **Daily loss limit of 1%.** If the account is down 1% on the day, it closes everything and stops until tomorrow. It also stops for the day after three losing trades.
+- **Nothing is held overnight.** Everything is sold by 3:50 pm, so an overnight gap can't jump past a stop.
+- **News check every morning.** It skips stocks with earnings coming up. Size is cut in half when there is high-impact news, news that goes against the trade, or a shaky market (S&P 500 trend, VIX fear gauge, US dollar).
+
+To change any of these numbers, edit the `"intraday"` section in `config.json`. For example, set `"max_stop_pct": 1.0` to allow stops up to 1%.
+
+## How it learns from mistakes
+
+Every losing trade gets a diagnosis, written into `journal.csv`. Possible reasons include:
+- it was stopped out within minutes (it entered too early)
+- it was up and then gave the gain back
+- it went nowhere
+- it chased a stretched move
+- it fought the trend or the market
+- the news was against it
+- it traded during the choppy first 30 minutes
+- the setup was a weaker one
+
+It also keeps a scorecard for each situation, such as each setup type, time of day, trend, news and stock. When a situation does clearly worse than its normal results over 8+ trades, it halves the size of those trades. After 20+ trades of doing much worse, it stops taking them, but it still tests 1 in 5 of them at quarter size, so it can notice if things change and lift the rule. If quick stop-outs keep happening, it widens the minimum stop a little, but never past your 0.5% cap. **Learning only ever makes it more careful, never riskier.** It learns after every single trade, during tests and live. Every test adds to what earlier tests learned, and when the autopilot starts trading live it begins with everything the tests taught it. Run `lessons` to see the reasons, the rules it has learned and a chart.
+
+## Charts (in the `charts` folder)
+
+- `day_DATE_TICKER.png`: 5-minute chart of each stock traded that day, with entries (▲) and exits (✕).
+- `simulation_equity.png`: account growth during a simulation.
+- `lessons.png`: why trades lost, and results by situation.
+- `outlook_TICKER.png`: daily chart with the likely range for next week, support and resistance, gap-fill targets and the bull and bear cases.
+- `scan_TICKER.png` / `backtest_TICKER.png`: the slower daily-chart version of the strategy.
+
+## The trading rules (from Gareth Soloway's public material)
+
+- **Levels.** It uses only obvious support and resistance and clean trendlines, plus the 20/50 moving averages, Fibonacci 38.2/50/61.8 and RSI.
+- **Setups:**
+  - break-and-back retest of a broken level
+  - double bottom with an engulfing "negation" candle
+  - range fade into the middle of the range
+- **Confirmation.** It acts only on a closing candle that confirms the setup.
+- **Trend.** It trades only with the daily trend.
+- **A-setups.** An A-setup lines up with a moving average, a Fibonacci level or a 3+ touch level.
+- **Gap fills.** An unfilled gap is the first profit target.
+- **From his Verified Investing site:**
+  - no new trades during the choppy midday stretch from 11:30 to 2:30
+  - every trade aims for at least 2 times what it risks
+  - no buying just under an unfilled gap, which acts as a ceiling
+  - the 10-year bond yield counts as part of the market check
+
+## Connecting a broker (optional)
+
+Right now the program trades a pretend account and uses free Yahoo Finance prices, which can lag by a few minutes. For trades at a real broker, it supports **Alpaca**, which has a free paper-trading account with real-time prices:
+1. Make an account at alpaca.markets and copy your *paper* API keys.
+2. In `config.json`, set `"broker": "alpaca"` and paste the keys into `key_id` and `secret_key`.
+
+Each order goes in with its stop loss attached at the broker. That way the stop still works even if your computer or the program shuts down.
+
+If you point `base_url` at a live account, the program warns you and asks you to type YES before trading real money.
+
+Questrade, Wealthsimple and Interactive Brokers aren't connected yet.
+
+## Other commands (daily-chart swing version)
+
+`backtest`, `scan`, `scan --execute` and `manage` run the same strategy on daily charts and hold trades for days instead of minutes.
