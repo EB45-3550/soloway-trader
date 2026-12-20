@@ -116,6 +116,11 @@ Besides the Soloway setups, it has a **strategy book** (`strategies.py`) of well
 | Gap fade | classic gap-fill trading |
 | Inside-bar breakout | price-action trading (Al Brooks, Nial Fuller) |
 | MACD trend cross | Gerald Appel |
+| SuperTrend flip | TradingView community script by KivancOzbilgic |
+| Squeeze Momentum | TradingView script by LazyBear (John Carter's TTM Squeeze) |
+| WaveTrend cross | TradingView script by LazyBear |
+| Williams VIX Fix bottom | TradingView script by ChrisMoody (Larry Williams) |
+| Bollinger + RSI | TradingView strategy by ChartArt |
 
 It studies each one by trading it on paper, on past charts and live, and keeps a separate track record for each:
 - **On trial:** a new strategy trades at **a quarter of the normal size** until it has 30 practice trades.

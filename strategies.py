@@ -286,6 +286,135 @@ def macd_trend_cross(df, i, ticker, cfg):
     return None
 
 
+# ----------------------------------------------------------------------------- TradingView community favourites
+
+def _supertrend(df: pd.DataFrame, n: int = 10, mult: float = 3.0):
+    hl2 = (df["High"] + df["Low"]) / 2
+    prev = df["Close"].shift()
+    tr = pd.concat([df["High"] - df["Low"], (df["High"] - prev).abs(), (df["Low"] - prev).abs()], axis=1).max(axis=1)
+    atr = tr.ewm(alpha=1 / n, adjust=False).mean()
+    up_b, dn_b = (hl2 - mult * atr).values, (hl2 + mult * atr).values
+    c = df["Close"].values
+    up, dn = up_b.copy(), dn_b.copy()
+    trend = np.ones(len(df))
+    for k in range(1, len(df)):
+        up[k] = max(up_b[k], up[k - 1]) if c[k - 1] > up[k - 1] else up_b[k]
+        dn[k] = min(dn_b[k], dn[k - 1]) if c[k - 1] < dn[k - 1] else dn_b[k]
+        trend[k] = 1 if (trend[k - 1] == -1 and c[k] > dn[k - 1]) else -1 if (trend[k - 1] == 1 and c[k] < up[k - 1]) else trend[k - 1]
+    return trend, up, dn
+
+
+def supertrend_flip(df, i, ticker, cfg):
+    """SuperTrend (KivancOzbilgic): the ATR trailing line flips from red to green (or back)."""
+    if i < 80:
+        return None
+    w = df.iloc[i - 79:i + 1]
+    trend, up, dn = _supertrend(w)
+    atr = float(df["ATR"].iat[i])
+    if trend[-1] == 1 and trend[-2] == -1:
+        return _sig(ticker, df, i, "SuperTrend flip", "long", max(up[-1], float(df["Low"].iat[i]) - 0.05 * atr), up[-1],
+                    ["SuperTrend turned green"])
+    if cfg.get("allow_shorts") and trend[-1] == -1 and trend[-2] == 1:
+        return _sig(ticker, df, i, "SuperTrend flip", "short", min(dn[-1], float(df["High"].iat[i]) + 0.05 * atr), dn[-1],
+                    ["SuperTrend turned red"])
+    return None
+
+
+def squeeze_momentum(df, i, ticker, cfg):
+    """Squeeze Momentum (LazyBear, after John Carter's TTM Squeeze): Bollinger Bands inside the
+    Keltner Channel = squeeze; trade the first bar the squeeze releases, in the momentum direction."""
+    if i < 60:
+        return None
+    w = df.iloc[i - 59:i + 1]
+    c = w["Close"]
+    basis, dev = c.rolling(20).mean(), 2 * c.rolling(20).std()
+    prev = c.shift()
+    tr = pd.concat([w["High"] - w["Low"], (w["High"] - prev).abs(), (w["Low"] - prev).abs()], axis=1).max(axis=1)
+    rng = tr.rolling(20).mean()
+    sqz_on = (basis - dev > basis - 1.5 * rng) & (basis + dev < basis + 1.5 * rng)
+    if not (bool(sqz_on.iat[-2]) and not bool(sqz_on.iat[-1])):
+        return None
+    mid = ((w["High"].rolling(20).max() + w["Low"].rolling(20).min()) / 2 + basis) / 2
+    x = (c - mid).iloc[-20:].values
+    if np.isnan(x).any():
+        return None
+    t = np.arange(20)
+    slope, icpt = np.polyfit(t, x, 1)
+    mom = icpt + slope * 19
+    atr = float(df["ATR"].iat[i])
+    if mom > 0 and slope > 0 and _bull(df, i):
+        return _sig(ticker, df, i, "Squeeze Momentum (LazyBear)", "long", float(df["Low"].iat[i]) - 0.05 * atr,
+                    float(basis.iat[-1]), ["squeeze released", "momentum up"])
+    if cfg.get("allow_shorts") and mom < 0 and slope < 0 and _bear(df, i):
+        return _sig(ticker, df, i, "Squeeze Momentum (LazyBear)", "short", float(df["High"].iat[i]) + 0.05 * atr,
+                    float(basis.iat[-1]), ["squeeze released", "momentum down"])
+    return None
+
+
+def wavetrend_cross(df, i, ticker, cfg):
+    """WaveTrend Oscillator (LazyBear): buy when it crosses up out of the oversold zone (below -53),
+    sell when it crosses down out of the overbought zone (above 53)."""
+    if i < 80:
+        return None
+    w = df.iloc[i - 79:i + 1]
+    ap = (w["High"] + w["Low"] + w["Close"]) / 3
+    esa = _ema(ap, 10)
+    d = _ema((ap - esa).abs(), 10)
+    ci = (ap - esa) / (0.015 * d.replace(0, np.nan))
+    wt1 = _ema(ci, 21)
+    wt2 = wt1.rolling(4).mean()
+    a1, a2, b1, b2 = wt1.iat[-2], wt2.iat[-2], wt1.iat[-1], wt2.iat[-1]
+    if any(pd.isna(v) for v in (a1, a2, b1, b2)):
+        return None
+    atr = float(df["ATR"].iat[i])
+    if a1 <= a2 and b1 > b2 and b1 < -53:
+        return _sig(ticker, df, i, "WaveTrend (LazyBear)", "long", float(df["Low"].iloc[i - 2:i + 1].min()) - 0.05 * atr,
+                    float(df["Close"].iat[i]), [f"WaveTrend crossed up at {b1:.0f} (oversold)"])
+    if cfg.get("allow_shorts") and a1 >= a2 and b1 < b2 and b1 > 53:
+        return _sig(ticker, df, i, "WaveTrend (LazyBear)", "short", float(df["High"].iloc[i - 2:i + 1].max()) + 0.05 * atr,
+                    float(df["Close"].iat[i]), [f"WaveTrend crossed down at {b1:.0f} (overbought)"])
+    return None
+
+
+def vix_fix_bottom(df, i, ticker, cfg):
+    """Williams VIX Fix (ChrisMoody's CM_Williams_Vix_Fix, after Larry Williams): a fear spike
+    marks a likely low; buy the first up-bar after the spike fades. Long only."""
+    if i < 80:
+        return None
+    w = df.iloc[i - 79:i + 1]
+    hc = w["Close"].rolling(22).max()
+    wvf = (hc - w["Low"]) / hc * 100
+    upper = wvf.rolling(20).mean() + 2 * wvf.rolling(20).std()
+    range_high = wvf.rolling(50).max() * 0.85
+    spike = (wvf >= upper) | (wvf >= range_high)
+    if not (spike.iloc[-4:-1].any() and not bool(spike.iat[-1]) and _bull(df, i)):
+        return None
+    atr = float(df["ATR"].iat[i])
+    low = float(df["Low"].iloc[i - 3:i + 1].min())
+    return _sig(ticker, df, i, "Williams VIX Fix bottom", "long", low - 0.05 * atr, low,
+                ["fear spike just faded", "up-bar"])
+
+
+def bollinger_rsi(df, i, ticker, cfg):
+    """Bollinger + RSI Double Strategy (ChartArt): buy when price crosses back above the lower band
+    while RSI is under 30; sell short when it crosses back below the upper band with RSI over 70."""
+    if i < 30:
+        return None
+    c = df["Close"].iloc[i - 29:i + 1]
+    mid, sd = c.rolling(20).mean(), c.rolling(20).std()
+    lo, hi = mid - 2 * sd, mid + 2 * sd
+    rsi = _rsi(df["Close"].iloc[max(0, i - 60):i + 1], 14)
+    r_prev = rsi.iat[-2]
+    atr = float(df["ATR"].iat[i])
+    if c.iat[-2] < lo.iat[-2] and c.iat[-1] > lo.iat[-1] and r_prev < 30:
+        return _sig(ticker, df, i, "Bollinger + RSI (ChartArt)", "long", float(df["Low"].iloc[i - 1:i + 1].min()) - 0.05 * atr,
+                    float(lo.iat[-1]), ["back above the lower band", f"RSI was {r_prev:.0f}"])
+    if cfg.get("allow_shorts") and c.iat[-2] > hi.iat[-2] and c.iat[-1] < hi.iat[-1] and r_prev > 70:
+        return _sig(ticker, df, i, "Bollinger + RSI (ChartArt)", "short", float(df["High"].iloc[i - 1:i + 1].max()) + 0.05 * atr,
+                    float(hi.iat[-1]), ["back below the upper band", f"RSI was {r_prev:.0f}"])
+    return None
+
+
 BOOK: list[Strategy] = [
     Strategy("opening-range breakout", "Toby Crabel, 'Day Trading with Short Term Price Patterns'",
              "trade the first break of the first 30 minutes' high or low", opening_range_breakout),
@@ -305,6 +434,17 @@ BOOK: list[Strategy] = [
              "a pause bar inside the bar before it, then a break in the trend direction", inside_bar_breakout),
     Strategy("MACD trend cross", "Gerald Appel, MACD",
              "momentum turning back in the direction of the trend", macd_trend_cross),
+    # popular community scripts on TradingView
+    Strategy("SuperTrend flip", "TradingView: SuperTrend by KivancOzbilgic",
+             "an ATR trailing line; trade when it flips from red to green or back", supertrend_flip),
+    Strategy("Squeeze Momentum (LazyBear)", "TradingView: Squeeze Momentum Indicator by LazyBear (John Carter's TTM Squeeze)",
+             "trade the first bar a volatility squeeze releases, in the momentum direction", squeeze_momentum),
+    Strategy("WaveTrend (LazyBear)", "TradingView: WaveTrend Oscillator by LazyBear",
+             "buy the cross up out of oversold, sell the cross down out of overbought", wavetrend_cross),
+    Strategy("Williams VIX Fix bottom", "TradingView: CM_Williams_Vix_Fix by ChrisMoody (Larry Williams)",
+             "a fear spike marks a likely low; buy when it fades", vix_fix_bottom),
+    Strategy("Bollinger + RSI (ChartArt)", "TradingView: Bollinger + RSI Double Strategy by ChartArt",
+             "buy back inside the lower band when RSI is oversold, and the mirror for shorts", bollinger_rsi),
 ]
 
 NAMES = [s.name for s in BOOK]
