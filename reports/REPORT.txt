@@ -1,78 +1,78 @@
-SOLOWAY TRADER REPORT - Sunday December 20, 2026 11:57 New York time
+SOLOWAY TRADER REPORT - Sunday December 20, 2026 12:40 New York time
 ======================================================================
 
 LIVE PAPER TRADING (real prices, pretend money)
   Account: $25,000.00  (+0.00% since start)
   No live trades yet (it trades 9:45-15:30 on weekdays).
 
-STUDYING PAST CHARTS: 40 stocks studied so far
+STUDYING PAST CHARTS: 41 stocks studied so far
 
-LEARNING REPORT - 1104 trades studied
+LEARNING REPORT - 1954 trades studied
 
-Why the 608 losing trades lost (a trade can have several reasons):
-  367x  lower-quality B-setup (no extra confluence)
-  308x  the overall market was in a downtrend / high-risk mode
-  139x  went nowhere and was closed by the time stop: setup had no momentum
-  133x  entry was far from the level, so the stop had to sit far away
-  100x  was up at least half the risk, then reversed to the stop: should have locked gains sooner
-   98x  entered in the first 30 minutes, when moves are erratic
-   97x  entered late in the day with little time to work
-   83x  stopped out within 2 bars: entry too early or stop inside normal noise
-   41x  bought after the move was already stretched (RSI above 65)
+Why the 1057 losing trades lost (a trade can have several reasons):
+  814x  lower-quality B-setup (no extra confluence)
+  539x  the overall market was in a downtrend / high-risk mode
+  300x  entry was far from the level, so the stop had to sit far away
+  237x  went nowhere and was closed by the time stop: setup had no momentum
+  184x  entered late in the day with little time to work
+  167x  was up at least half the risk, then reversed to the stop: should have locked gains sooner
+  154x  entered in the first 30 minutes, when moves are erratic
+  141x  stopped out within 2 bars: entry too early or stop inside normal noise
+   77x  bought after the move was already stretched (RSI above 65)
    34x  ordinary loss - setup just did not work
 
 Scorecard by situation (worst first):
                                    trades  win_rate  avg_R
 bucket                                                    
-stock: AVGO                            16      0.25  -0.51
-stock: CAT                             13      0.38  -0.44
-stock: PLTR                            12      0.33  -0.38
-day so far: day moved against us       48      0.33  -0.36
-stock: CVX                             20      0.25  -0.34
-stock: GDX                              8      0.25  -0.34
 stock: AMZN                            74      0.31  -0.30
-stock: LLY                             15      0.33  -0.30
-setup: channel breakout (Turtle)       42      0.31  -0.29
-setup: VWAP reclaim                    23      0.26  -0.27
+stock: GDX                             43      0.33  -0.27
+stock: CAT                             42      0.38  -0.27
+setup: Bollinger squeeze breakout      53      0.34  -0.26
+stock: CVX                             45      0.31  -0.25
 stock: AMD                             27      0.37  -0.24
-setup: Bollinger squeeze breakout      40      0.35  -0.22
+setup: gap fade                        99      0.34  -0.22
+stock: META                            50      0.44  -0.19
+stock: GLD                             37      0.32  -0.17
+stock: LLY                             39      0.44  -0.17
+setup: double-bottom                   46      0.41  -0.16
+stock: SMH                             52      0.37  -0.16
 
 Rules it has learned:
-  half size: day so far: day moved against us
+  none yet (needs 8+ trades in a situation that does clearly worse than the rest)
   minimum stop distance now 0.5%
 
 Strategy book (ideas from other traders, tested on practice charts):
-  Soloway setups                 core        622 trades  won 45%  avg -0.07R
-  opening-range breakout         proven       32 trades  won 50%  avg +0.09R
+  Soloway setups                 core        634 trades  won 45%  avg -0.07R
+  opening-range breakout         retired     110 trades  won 49%  avg +0.08R
       from Toby Crabel, 'Day Trading with Short Term Price Patterns': trade the first break of the first 30 minutes' high or low
-  VWAP reclaim                   on trial     23 trades  won 26%  avg -0.27R
+  VWAP reclaim                   retired      57 trades  won 39%  avg -0.12R
       from institutional / professional day-trader practice: price crossing back over the volume-weighted average price shows who is in control
-  trend pullback (Holy Grail)    on trial     49 trades  won 39%  avg -0.09R
+  trend pullback (Holy Grail)    retired     191 trades  won 46%  avg +0.01R
       from Linda Bradford Raschke, 'Street Smarts': in a strong trend, buy the first pullback to the 20 EMA
-  RSI-2 dip buy                  proven       88 trades  won 49%  avg +0.06R
+  RSI-2 dip buy                  retired     222 trades  won 47%  avg -0.02R
       from Larry Connors, 'Short Term Trading Strategies That Work': short sharp dips inside an uptrend tend to bounce
-  Bollinger squeeze breakout     retired      40 trades  won 35%  avg -0.22R
+  Bollinger squeeze breakout     retired      53 trades  won 34%  avg -0.26R
       from John Bollinger, 'Bollinger on Bollinger Bands': quiet periods are followed by big moves; trade the break out of the squeeze
-  channel breakout (Turtle)      retired      42 trades  won 31%  avg -0.28R
+  channel breakout (Turtle)      on trial    100 trades  won 44%  avg -0.07R
       from Richard Dennis and the Turtle Traders (Donchian channels): new highs on heavy volume tend to keep going
-  gap fade                       retired      46 trades  won 39%  avg -0.19R
+  gap fade                       retired      99 trades  won 34%  avg -0.22R
       from classic gap-fill trading (e.g. Linda Raschke, Mark Fisher): a gap that cannot extend in the first half hour often fills back
-  inside-bar breakout            retired      82 trades  won 49%  avg -0.02R
+  inside-bar breakout            on trial    284 trades  won 49%  avg +0.02R
       from price-action trading (Al Brooks, Nial Fuller): a pause bar inside the bar before it, then a break in the trend direction
-  MACD trend cross               proven       80 trades  won 56%  avg +0.13R
+  MACD trend cross               retired     204 trades  won 52%  avg +0.06R
       from Gerald Appel, MACD: momentum turning back in the direction of the trend
 
 History of changes:
-  1050 trades in: strategy 'trend pullback (Holy Grail)' is now retired (43 trades, avg -0.11R)
-  1053 trades in: strategy 'channel breakout (Turtle)' is now retired (40 trades, avg -0.29R)
-  1056 trades in: strategy 'RSI-2 dip buy' is now on trial (71 trades, avg +0.07R)
-  1061 trades in: strategy 'opening-range breakout' is now proven (30 trades, avg +0.16R)
-  1069 trades in: strategy 'RSI-2 dip buy' is now proven (78 trades, avg +0.11R)
-  1078 trades in: strategy 'Bollinger squeeze breakout' is now retired (40 trades, avg -0.22R)
-  1080 trades in: strategy 'trend pullback (Holy Grail)' is now on trial (44 trades, avg -0.09R)
-  1081 trades in: strategy 'RSI-2 dip buy' is now on trial (81 trades, avg +0.08R)
-  1087 trades in: strategy 'RSI-2 dip buy' is now proven (83 trades, avg +0.10R)
-  1103 trades in: new rule 'half size' for day so far: day moved against us
+  1824 trades in: strategy 'channel breakout (Turtle)' is now on trial (73 trades, avg -0.15R)
+  1855 trades in: strategy 'MACD trend cross' is now on trial (200 trades, avg +0.07R)
+  1858 trades in: strategy 'MACD trend cross' is now retired (202 trades, avg +0.07R)
+  1873 trades in: strategy 'trend pullback (Holy Grail)' is now on trial (188 trades, avg +0.02R)
+  1876 trades in: strategy 'RSI-2 dip buy' is now retired (221 trades, avg -0.02R)
+  1879 trades in: strategy 'trend pullback (Holy Grail)' is now retired (190 trades, avg +0.01R)
+  1888 trades in: strategy 'opening-range breakout' is now on trial (98 trades, avg +0.10R)
+  1919 trades in: strategy 'opening-range breakout' is now proven (102 trades, avg +0.10R)
+  1938 trades in: strategy 'opening-range breakout' is now on trial (109 trades, avg +0.08R)
+  1951 trades in: strategy 'opening-range breakout' is now retired (110 trades, avg +0.08R)
 
 Chart: /Users/erikbedard/Downloads/soloway_trader 8/charts/lessons.png
 
