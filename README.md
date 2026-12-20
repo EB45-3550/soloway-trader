@@ -122,10 +122,13 @@ Besides the Soloway setups, it has a **strategy book** (`strategies.py`) of well
 | Williams VIX Fix bottom | TradingView script by ChrisMoody (Larry Williams) |
 | Bollinger + RSI | TradingView strategy by ChartArt |
 
-It studies each one by trading it on paper, on past charts and live, and keeps a separate track record for each:
+It studies each one by trading it on paper, on past charts and live, and runs every strategy through the same steps, like a small trading desk:
 - **On trial:** a new strategy trades at **a quarter of the normal size** until it has 30 practice trades.
-- **Proven:** if its average result is positive, it earns normal size. It never goes above normal size.
+- **Robustness check:** it must make money on at least 60% of the stocks it was tried on (5 or more stocks), and in both the older and the newer half of its trades. A strategy that only worked on one stock or in one stretch of time doesn't pass.
+- **Incubating:** after that, it must also make money on at least 15 trades on new days it had never seen when it was added, still at quarter size.
+- **Proven:** only then does it earn normal size. It never goes above normal size.
 - **Retired:** if its last 40 trades lost on average, it stops taking them, apart from rare quarter-size tests so it can come back if markets change.
+- **Graveyard:** if it lost badly over 80 or more trades, it is never traded again.
 
 When a new strategy is added, the **strategy lab** first tests it on the past days already studied, so it builds a track record over a weekend instead of over months. The live dashboard and REPORT.txt show the strategy book with each strategy's status, trades, win rate and average result.
 

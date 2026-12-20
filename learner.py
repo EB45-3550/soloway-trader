@@ -15,8 +15,9 @@ distance up, but never past the max_stop_pct cap you set.
 
 It also keeps a track record for every strategy in the strategy book (strategies.py): ideas
 from many other traders. A new strategy trades at a quarter of the normal size while it is
-ON TRIAL. It earns normal size (PROVEN) only after enough practice trades with a positive
-average result, and is RETIRED (skipped, apart from rare quarter-size tests) if it keeps losing.
+ON TRIAL and then INCUBATING. It earns normal size (PROVEN) only after it makes money on most
+stocks, in both older and newer periods, AND on new days it had never seen. It is RETIRED if it
+keeps losing, and goes to the GRAVEYARD (never traded again) if it loses badly for long.
 
 Learning can only make the program MORE careful. It never raises risk, never widens the
 stop beyond your cap, and never turns off the daily loss limit.
@@ -181,18 +182,29 @@ class Learner:
         self.state["rules"] = rules
 
     # ----- strategy book: trial -> proven, or retired
-    def _book_cfg(self):
-        b = self.cfg.get("strategy_book", {})
-        return (b.get("trial_size", 0.25), b.get("trial_trades", 30), b.get("retire_after", 40))
-
     def _update_strategies(self):
-        trial_size, trial_n, retire_n = self._book_cfg()
+        """The strategy pipeline, like a small trading desk:
+          on trial    fewer than 30 practice trades; quarter size
+          incubating  passed the backtest AND the robustness check (works on most stocks it was
+                      tried on, and in both the older and newer half of its trades); now it must
+                      also make money on days it had never seen when it was added; quarter size
+          proven      did all of that; normal size (never more)
+          retired     its recent trades lose; skipped, with rare quarter-size tests
+          graveyard   lost badly over many trades; never traded again (the evening review may
+                      only bring it back as a new, changed version)"""
+        b = self.cfg.get("strategy_book", {})
+        trial_n, retire_n = b.get("trial_trades", 30), b.get("retire_after", 40)
+        incubate_n = b.get("incubation_trades", 15)
+        grave_n = b.get("graveyard_after", 80)
+        from datetime import date
+        today = str(date.today())
         by = {}
         for t in self.state["trades"]:
             s = t.get("ctx", {}).get("setup")
             if s and s not in CORE_SETUPS:
                 by.setdefault(s, []).append(t)
         old = self.state.get("strategies", {})
+        grave = self.state.setdefault("graveyard", {})
         new = {}
         total = len(self.state["trades"])
         for name, ts in by.items():
@@ -202,26 +214,59 @@ class Learner:
             recent = ts[-retire_n:]
             ravg = sum(t["R"] for t in recent) / len(recent)
             prev = old.get(name, {}).get("status", "on trial")
-            if n < trial_n:
+            added = old.get(name, {}).get("added", today)
+            # robustness: does it work on most stocks, and in both halves of time?
+            per_stock = {}
+            for t in ts:
+                per_stock.setdefault(t.get("ticker") or t.get("ctx", {}).get("ticker"), []).append(t["R"])
+            tested = {k: sum(v) / len(v) for k, v in per_stock.items() if len(v) >= 3}
+            stock_share = sum(v > 0 for v in tested.values()) / len(tested) if tested else 0
+            by_time = sorted(ts, key=lambda t: t.get("entry_date", ""))
+            h1, h2 = by_time[:n // 2], by_time[n // 2:]
+            halves_ok = bool(h1) and bool(h2) and sum(t["R"] for t in h1) > 0 and sum(t["R"] for t in h2) > 0
+            robust = len(tested) >= 5 and stock_share >= 0.6 and halves_ok
+            # incubation: trades on days after it was added (new data it was never judged on)
+            fwd = [t for t in ts if t.get("entry_date", "")[:10] >= added]
+            favg = sum(t["R"] for t in fwd) / len(fwd) if fwd else 0
+            if name in grave:
+                status = "graveyard"
+            elif n >= grave_n and avg < -0.15 and ravg < -0.1:
+                status = "graveyard"
+                grave[name] = {"date": today, "trades": n, "avg_R": round(avg, 3)}
+            elif n < trial_n:
                 status = "on trial"
             elif n >= retire_n and ravg < -0.1:
                 status = "retired"
-            elif avg > 0.05 and ravg > 0:
-                status = "proven"
+            elif avg > 0.05 and ravg > 0 and robust:
+                if len(fwd) >= incubate_n and favg > 0:
+                    status = "proven"
+                elif prev == "proven" and favg > -0.05:
+                    status = "proven"                # don't flip back and forth on noise
+                else:
+                    status = "incubating"
             elif prev == "proven" and avg > 0 and ravg > -0.05:
-                status = "proven"                    # don't flip back and forth on noise
+                status = "proven"
+            elif prev == "incubating" and avg > 0 and stock_share >= 0.5:
+                status = "incubating"                # small wobble: keep incubating, still quarter size
             else:
                 status = "on trial"
-            new[name] = {"status": status, "trades": n, "win_rate": round(win, 3), "avg_R": round(avg, 3)}
+            new[name] = {"status": status, "trades": n, "win_rate": round(win, 3), "avg_R": round(avg, 3),
+                         "added": added, "new_day_trades": len(fwd), "new_day_avg_R": round(favg, 3),
+                         "stocks_tested": len(tested), "stocks_working": round(stock_share, 2)}
             if status != prev:
+                why = {"incubating": " - passed the backtest on many stocks; now proving itself on new days",
+                       "graveyard": " - lost too much over too many trades; never traded again",
+                       "proven": " - also made money on new days"}.get(status, "")
                 self.state["log"].append(f"{total} trades in: strategy '{name}' is now {status} "
-                                         f"({n} trades, avg {avg:+.2f}R)")
+                                         f"({n} trades, avg {avg:+.2f}R){why}")
         self.state["strategies"] = new
 
     def strategy_mult(self, setup: str) -> tuple[float, str]:
         if not setup or setup in CORE_SETUPS:
             return 1.0, ""
-        trial_size = self._book_cfg()[0]
+        trial_size = min(0.25, self.cfg.get("strategy_book", {}).get("trial_size", 0.25))
+        if setup in self.state.get("graveyard", {}):
+            return 0.0, f"strategy '{setup}' is in the graveyard"
         status = self.state.get("strategies", {}).get(setup, {}).get("status", "on trial")
         if status == "proven":
             return 1.0, ""
@@ -230,7 +275,7 @@ class Learner:
             if random.random() < 0.1:
                 return trial_size, f"test trade at quarter size for retired strategy '{setup}'"
             return 0.0, f"strategy '{setup}' is retired (it kept losing)"
-        return trial_size, f"strategy '{setup}' is on trial: quarter size"
+        return trial_size, f"strategy '{setup}' is {status}: quarter size"
 
     def _update_stop(self):
         losses = [t for t in self.state["trades"] if t["pnl"] < 0][-20:]
@@ -318,11 +363,15 @@ class Learner:
         for s in book:
             r = stats.get(s.name)
             if r:
-                print(f"  {s.name:<30} {r['status']:<9} {r['trades']:>5} trades  won {r['win_rate']:.0%}  "
-                      f"avg {r['avg_R']:+.2f}R")
+                print(f"  {s.name:<30} {r['status']:<10} {r['trades']:>5} trades  won {r['win_rate']:.0%}  "
+                      f"avg {r['avg_R']:+.2f}R  | works on {r.get('stocks_working', 0):.0%} of "
+                      f"{r.get('stocks_tested', 0)} stocks | new days: {r.get('new_day_trades', 0)} trades "
+                      f"{r.get('new_day_avg_R', 0):+.2f}R")
             else:
                 print(f"  {s.name:<30} {'on trial':<9}     0 trades  (not tested yet)")
             print(f"      from {s.source}: {s.idea}")
+        if self.state.get("graveyard"):
+            print("  Graveyard (never traded again): " + ", ".join(self.state["graveyard"]))
 
     def chart(self, counts, sc, out):
         import matplotlib.pyplot as plt
