@@ -415,6 +415,39 @@ def bollinger_rsi(df, i, ticker, cfg):
     return None
 
 
+# ----------------------------------------------------------------------------- gold
+
+def overnight_range_breakout(df, i, ticker, cfg):
+    """Gold traders' Asian/London range breakout, moved to the New York open: mark the
+    overnight range (18:00 to 09:30), then trade the first 5-minute close beyond it before
+    11:30, if the range is neither tiny nor huge. One trade per day. Needs the overnight
+    range, which is only collected for futures such as gold (GC=F)."""
+    if "ON_High" not in df.columns or i < 30:
+        return None
+    hi, lo, nb = df["ON_High"].iat[i], df["ON_Low"].iat[i], df["ON_Bars"].iat[i]
+    if pd.isna(hi) or pd.isna(lo) or nb < 100:          # need most of the night's bars
+        return None
+    today = _today(df, i)
+    if len(today) > 24:
+        return None
+    atr = float(df["ATR"].iat[i])
+    width = hi - lo
+    if not (2 * atr <= width <= 12 * atr):
+        return None
+    c = float(df["Close"].iat[i])
+    earlier = today.iloc[:-1]
+    if c > hi + 0.05 * atr and not (earlier["Close"] > hi).any() and not (earlier["Close"] < lo).any() and _bull(df, i):
+        return _sig(ticker, df, i, "overnight range breakout (gold)", "long",
+                    max(hi - 0.25 * atr, float(df["Low"].iat[i]) - 0.05 * atr), hi,
+                    [f"broke the overnight high {hi:.2f}"])
+    if cfg.get("allow_shorts") and c < lo - 0.05 * atr and not (earlier["Close"] < lo).any() \
+            and not (earlier["Close"] > hi).any() and _bear(df, i):
+        return _sig(ticker, df, i, "overnight range breakout (gold)", "short",
+                    min(lo + 0.25 * atr, float(df["High"].iat[i]) + 0.05 * atr), lo,
+                    [f"broke the overnight low {lo:.2f}"])
+    return None
+
+
 BOOK: list[Strategy] = [
     Strategy("opening-range breakout", "Toby Crabel, 'Day Trading with Short Term Price Patterns'",
              "trade the first break of the first 30 minutes' high or low", opening_range_breakout),
@@ -445,6 +478,9 @@ BOOK: list[Strategy] = [
              "a fear spike marks a likely low; buy when it fades", vix_fix_bottom),
     Strategy("Bollinger + RSI (ChartArt)", "TradingView: Bollinger + RSI Double Strategy by ChartArt",
              "buy back inside the lower band when RSI is oversold, and the mirror for shorts", bollinger_rsi),
+    # gold
+    Strategy("overnight range breakout (gold)", "gold traders' Asian/London range breakout (MQL5 community, TradingView 'Gold Asia Session Breakout')",
+             "mark gold's overnight range, trade the first clean break of it after the New York open", overnight_range_breakout),
 ]
 
 NAMES = [s.name for s in BOOK]

@@ -121,6 +121,7 @@ Besides the Soloway setups, it has a **strategy book** (`strategies.py`) of well
 | WaveTrend cross | TradingView script by LazyBear |
 | Williams VIX Fix bottom | TradingView script by ChrisMoody (Larry Williams) |
 | Bollinger + RSI | TradingView strategy by ChartArt |
+| Overnight range breakout (gold only) | gold traders' Asian/London range breakout, moved to the New York open |
 
 It studies each one by trading it on paper, on past charts and live, and runs every strategy through the same steps, like a small trading desk:
 - **On trial:** a new strategy trades at **a quarter of the normal size** until it has 30 practice trades.

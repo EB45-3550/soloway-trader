@@ -86,7 +86,17 @@ def get_intraday(ticker: str, cfg: dict, demo: bool, days: int) -> pd.DataFrame 
             # gold futures trade almost around the clock: keep only the US market hours,
             # so it is traded with exactly the same daily rhythm and rules as the stocks
             hm = df.index.strftime("%H:%M")
-            df = df[(hm >= "09:30") & (hm < "16:00") & (df.index.dayofweek < 5)]
+            regular = (hm >= "09:30") & (hm < "16:00") & (df.index.dayofweek < 5)
+            # remember the overnight range (Asian + London sessions, 18:00 to 09:30 New York)
+            # for each day, so the overnight-range breakout strategy can use it
+            session = pd.Series((df.index + pd.Timedelta(hours=6)).date, index=df.index)
+            night = df[~regular & (hm >= "18:00") | ~regular & (hm < "09:30")]
+            rng = night.groupby(session[night.index]).agg(ON_High=("High", "max"), ON_Low=("Low", "min"),
+                                                          ON_Bars=("High", "size"))
+            df = df[regular].copy()
+            sess = pd.Series(df.index.date, index=df.index)
+            for col in ("ON_High", "ON_Low", "ON_Bars"):
+                df[col] = sess.map(rng[col]).astype(float)
         return df if len(df) else None
     except Exception as e:
         print(f"  could not get {m}-minute data for {ticker}: {e}")
