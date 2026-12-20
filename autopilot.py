@@ -6,7 +6,9 @@ Every 5 minutes from 9:45 to 15:30 New York time it:
      to breakeven, then the stop trails under swing lows. Trades that go nowhere within an
      hour are closed (time stop).
   2. Looks for Soloway setups on the 5-minute chart (break-and-back, double bottom with
-     negation candle, range fade), only in the direction of the daily trend.
+     negation candle, range fade), plus the strategies in the strategy book (strategies.py),
+     only in the direction of the daily trend. New book strategies trade at quarter size
+     until their practice record earns them normal size.
   3. Before entering, it checks the news and the market backdrop. It skips stocks with
      earnings in the window and halves size on high-impact or contrary news.
 
@@ -35,6 +37,7 @@ import pandas as pd
 
 import soloway_trader as st
 import news_outlook as no
+import strategies as sb
 from learner import Learner
 
 ET = ZoneInfo("America/New_York")
@@ -136,8 +139,11 @@ def hhmm(ts) -> str:
 
 class Autopilot:
     def __init__(self, cfg: dict, demo: bool, sim: bool = False, learn_file: str | None = None,
-                 sim_name: str = "sim"):
+                 sim_name: str = "sim", only_strategies: set | None = None):
         self.cfg, self.demo, self.sim = cfg, demo, sim
+        # None = Soloway setups plus the whole strategy book; a set = only those book strategies
+        # (used to test a newly added strategy on days that were already studied)
+        self.only_strategies = only_strategies
         self.icfg = {**cfg, **cfg["intraday"]}
         self.charts = st.HERE / cfg["charts_dir"]
         if sim:
@@ -298,72 +304,87 @@ class Autopilot:
                 continue
             if df.index[-1].date() != now.date():
                 continue
-            sig = st.find_signal(df, len(df) - 1, t, ic)
-            if not sig:
-                continue
-            bias = self.daily_bias.get(t, "range")
-            if (sig.side == "long" and bias == "down") or (sig.side == "short" and bias == "up"):
-                st.SKIPS["setup found, but it went against the daily trend"] += 1
-                continue
-            # --- hard stop-loss cap: never wider than max_stop_pct of the price
-            sgn = 1 if sig.side == "long" else -1
-            slip = sig.entry * ic["slippage_pct"] / 100
-            sig.entry += sgn * slip
-            stop_pct = abs(sig.entry - sig.stop) / sig.entry * 100
-            if stop_pct > ic["max_stop_pct"]:
-                st.SKIPS[f"setup found, but it needed a stop wider than your {ic['max_stop_pct']}% cap"] += 1
-                continue                               # chart needs a wider stop -> pass, don't widen
-            min_stop = self.learner.min_stop_pct(ic["min_stop_pct"])
-            if stop_pct < min_stop:
-                sig.stop = sig.entry * (1 - sgn * min_stop / 100)
-            R = abs(sig.entry - sig.stop)
-            quick = min(sig.entry * ic["target_pct"] / 100, 2 * R)
-            sig.target = sig.entry + sgn * quick
-            if quick < 2 * R * 0.999:
-                st.SKIPS["setup found, but couldn't aim for 2x the risk"] += 1
-                continue                               # Verified Investing: minimum 2:1 reward-to-risk
-            # Soloway: an unfilled gap above acts as overhead resistance - don't buy right under it
-            blockers = [g["fill"] for g in no.unfilled_gaps(df, lookback=200)
-                        if 0 < sgn * (g["fill"] - sig.entry) < sgn * (sig.target - sig.entry)]
-            if blockers:
-                st.SKIPS["setup found, but an unfilled gap sat in the way (ceiling)"] += 1
-                continue
-            row = df.iloc[-1]
-            ctx = {"ticker": t, "setup": sig.setup, "side": sig.side, "a_setup": sig.a_setup,
-                   "time": hhmm(df.index[-1]), "bias": bias, "rsi": round(float(row["RSI"]), 1),
-                   "market": self.market_risk, "news": self.news_label.get(t, "none"),
-                   "stop_pct": round(abs(sig.entry - sig.stop) / sig.entry * 100, 3),
-                   "dist_atr": round(abs(sig.entry - sig.level) / row["ATR"], 2) if row["ATR"] else 0,
-                   **fluctuation(df, sig.side)}
-            lmult, lwhy = self.learner.adjust(ctx)
-            if lmult == 0:
-                st.SKIPS["setup found, but it learned to skip this situation"] += 1
-                continue
-            shares, risk_pct = st.size_position(sig, equity, self.broker.cash, ic)
-            shares = int(shares * self.mult.get(t, 1.0) * lmult)
-            if shares <= 0:
-                st.SKIPS["setup found, but position size came out to zero shares"] += 1
-                continue
-            actual_risk = shares * R / equity * 100
-            ok, why = self.broker.disc.can_trade(str(now.date()), sig.setup, actual_risk)
-            if not ok:
-                if "three strikes" in why:
-                    self.halted = why
-                    self.log(now, f"STOP: {why}")
+            i = len(df) - 1
+            cands = []
+            if self.only_strategies is None:
+                sig = st.find_signal(df, i, t, ic)
+                if sig:
+                    cands.append(sig)
+            # the strategy book: ideas from many other traders, each with its own track record
+            cands += sb.find_signals(df, i, t, ic, only=self.only_strategies)
+            for sig in cands:
+                res = self._try_entry(now, t, df, sig, equity)
+                if res == "halt":
                     return
-                continue
-            sig.date = now.strftime("%Y-%m-%d %H:%M")
-            self.broker.buy(sig, shares, ctx)
-            if lwhy:
-                self.log(now, f"{t}: {lwhy}")
-            if t not in self.broker.positions:
-                continue
-            self.broker.positions[t].last_bar = df.index[-1].strftime("%Y-%m-%d %H:%M")
-            self.broker.disc.record_entry(str(now.date()), actual_risk)
-            self.log(now, f"{t}: {'BUY' if sig.side == 'long' else 'SELL SHORT'} {shares} @ {sig.entry:.2f} ({sig.setup}{', A-setup' if sig.a_setup else ''})  "
-                          f"stop {sig.stop:.2f} (-{abs(sig.entry - sig.stop) / sig.entry * 100:.2f}%)  "
-                          f"target {sig.target:.2f} (+{quick / sig.entry * 100:.2f}%)  "
-                          f"max loss ${shares * R:,.2f} = {actual_risk:.2f}% of account")
+                if res == "entered":
+                    break
+
+    def _try_entry(self, now, t, df, sig, equity) -> str:
+        ic = self.icfg
+        bias = self.daily_bias.get(t, "range")
+        if (sig.side == "long" and bias == "down") or (sig.side == "short" and bias == "up"):
+            st.SKIPS["setup found, but it went against the daily trend"] += 1
+            return "skip"
+        # --- hard stop-loss cap: never wider than max_stop_pct of the price
+        sgn = 1 if sig.side == "long" else -1
+        slip = sig.entry * ic["slippage_pct"] / 100
+        sig.entry += sgn * slip
+        stop_pct = abs(sig.entry - sig.stop) / sig.entry * 100
+        if stop_pct > ic["max_stop_pct"]:
+            st.SKIPS[f"setup found, but it needed a stop wider than your {ic['max_stop_pct']}% cap"] += 1
+            return "skip"                               # chart needs a wider stop -> pass, don't widen
+        min_stop = self.learner.min_stop_pct(ic["min_stop_pct"])
+        if stop_pct < min_stop:
+            sig.stop = sig.entry * (1 - sgn * min_stop / 100)
+        R = abs(sig.entry - sig.stop)
+        quick = min(sig.entry * ic["target_pct"] / 100, 2 * R)
+        sig.target = sig.entry + sgn * quick
+        if quick < 2 * R * 0.999:
+            st.SKIPS["setup found, but couldn't aim for 2x the risk"] += 1
+            return "skip"                               # Verified Investing: minimum 2:1 reward-to-risk
+        # Soloway: an unfilled gap above acts as overhead resistance - don't buy right under it
+        blockers = [g["fill"] for g in no.unfilled_gaps(df, lookback=200)
+                    if 0 < sgn * (g["fill"] - sig.entry) < sgn * (sig.target - sig.entry)]
+        if blockers:
+            st.SKIPS["setup found, but an unfilled gap sat in the way (ceiling)"] += 1
+            return "skip"
+        row = df.iloc[-1]
+        ctx = {"ticker": t, "setup": sig.setup, "side": sig.side, "a_setup": sig.a_setup,
+               "time": hhmm(df.index[-1]), "bias": bias, "rsi": round(float(row["RSI"]), 1),
+               "market": self.market_risk, "news": self.news_label.get(t, "none"),
+               "stop_pct": round(abs(sig.entry - sig.stop) / sig.entry * 100, 3),
+               "dist_atr": round(abs(sig.entry - sig.level) / row["ATR"], 2) if row["ATR"] else 0,
+               **fluctuation(df, sig.side)}
+        lmult, lwhy = self.learner.adjust(ctx)
+        if lmult == 0:
+            st.SKIPS["setup found, but it learned to skip this situation"] += 1
+            return "skip"
+        shares, risk_pct = st.size_position(sig, equity, self.broker.cash, ic)
+        shares = int(shares * self.mult.get(t, 1.0) * lmult)
+        if shares <= 0:
+            st.SKIPS["setup found, but position size came out to zero shares"] += 1
+            return "skip"
+        actual_risk = shares * R / equity * 100
+        ok, why = self.broker.disc.can_trade(str(now.date()), sig.setup, actual_risk)
+        if not ok:
+            if "three strikes" in why:
+                self.halted = why
+                self.log(now, f"STOP: {why}")
+                return "halt"
+            return "skip"
+        sig.date = now.strftime("%Y-%m-%d %H:%M")
+        self.broker.buy(sig, shares, ctx)
+        if lwhy:
+            self.log(now, f"{t}: {lwhy}")
+        if t not in self.broker.positions:
+            return "skip"
+        self.broker.positions[t].last_bar = df.index[-1].strftime("%Y-%m-%d %H:%M")
+        self.broker.disc.record_entry(str(now.date()), actual_risk)
+        self.log(now, f"{t}: {'BUY' if sig.side == 'long' else 'SELL SHORT'} {shares} @ {sig.entry:.2f} ({sig.setup}{', A-setup' if sig.a_setup else ''})  "
+                      f"stop {sig.stop:.2f} (-{abs(sig.entry - sig.stop) / sig.entry * 100:.2f}%)  "
+                      f"target {sig.target:.2f} (+{quick / sig.entry * 100:.2f}%)  "
+                      f"max loss ${shares * R:,.2f} = {actual_risk:.2f}% of account")
+        return "entered"
 
     def flatten(self, now, prices, reason):
         for t in list(self.broker.positions):

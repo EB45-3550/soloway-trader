@@ -13,6 +13,11 @@ It also keeps a scorecard for each kind of situation, for example "double-bottom
 If the stop keeps getting hit by normal noise within a bar or two, it nudges the minimum stop
 distance up, but never past the max_stop_pct cap you set.
 
+It also keeps a track record for every strategy in the strategy book (strategies.py): ideas
+from many other traders. A new strategy trades at a quarter of the normal size while it is
+ON TRIAL. It earns normal size (PROVEN) only after enough practice trades with a positive
+average result, and is RETIRED (skipped, apart from rare quarter-size tests) if it keeps losing.
+
 Learning can only make the program MORE careful. It never raises risk, never widens the
 stop beyond your cap, and never turns off the daily loss limit.
 """
@@ -67,6 +72,9 @@ def buckets(ctx: dict) -> list[str]:
         ("swing", "price swings"), ("last30", "last 30 min"), ("volume", "volume"),
         ("gap", "opening gap"), ("day_move", "day so far"), ("weekday", "day of week"),
         ("side", "direction")) if ctx.get(key)]
+
+
+CORE_SETUPS = {"break-and-back", "double-bottom", "double-top", "range-fade"}
 
 
 class Learner:
@@ -126,6 +134,7 @@ class Learner:
         if reasons:
             msg = "why it lost: " + "; ".join(REASONS.get(r, "ordinary loss, the setup just didn't work") for r in reasons)
         self._update_rules()
+        self._update_strategies()
         self._update_stop()
         self.save()
         return msg
@@ -171,6 +180,58 @@ class Learner:
             self.state["log"].append(f"{total} trades in: rule lifted for {b} (results recovered)")
         self.state["rules"] = rules
 
+    # ----- strategy book: trial -> proven, or retired
+    def _book_cfg(self):
+        b = self.cfg.get("strategy_book", {})
+        return (b.get("trial_size", 0.25), b.get("trial_trades", 30), b.get("retire_after", 40))
+
+    def _update_strategies(self):
+        trial_size, trial_n, retire_n = self._book_cfg()
+        by = {}
+        for t in self.state["trades"]:
+            s = t.get("ctx", {}).get("setup")
+            if s and s not in CORE_SETUPS:
+                by.setdefault(s, []).append(t)
+        old = self.state.get("strategies", {})
+        new = {}
+        total = len(self.state["trades"])
+        for name, ts in by.items():
+            n = len(ts)
+            avg = sum(t["R"] for t in ts) / n
+            win = sum(t["pnl"] > 0 for t in ts) / n
+            recent = ts[-retire_n:]
+            ravg = sum(t["R"] for t in recent) / len(recent)
+            prev = old.get(name, {}).get("status", "on trial")
+            if n < trial_n:
+                status = "on trial"
+            elif n >= retire_n and ravg < -0.1:
+                status = "retired"
+            elif avg > 0.05 and ravg > 0:
+                status = "proven"
+            elif prev == "proven" and avg > 0 and ravg > -0.05:
+                status = "proven"                    # don't flip back and forth on noise
+            else:
+                status = "on trial"
+            new[name] = {"status": status, "trades": n, "win_rate": round(win, 3), "avg_R": round(avg, 3)}
+            if status != prev:
+                self.state["log"].append(f"{total} trades in: strategy '{name}' is now {status} "
+                                         f"({n} trades, avg {avg:+.2f}R)")
+        self.state["strategies"] = new
+
+    def strategy_mult(self, setup: str) -> tuple[float, str]:
+        if not setup or setup in CORE_SETUPS:
+            return 1.0, ""
+        trial_size = self._book_cfg()[0]
+        status = self.state.get("strategies", {}).get(setup, {}).get("status", "on trial")
+        if status == "proven":
+            return 1.0, ""
+        if status == "retired":
+            import random
+            if random.random() < 0.1:
+                return trial_size, f"test trade at quarter size for retired strategy '{setup}'"
+            return 0.0, f"strategy '{setup}' is retired (it kept losing)"
+        return trial_size, f"strategy '{setup}' is on trial: quarter size"
+
     def _update_stop(self):
         losses = [t for t in self.state["trades"] if t["pnl"] < 0][-20:]
         if len(losses) < 10:
@@ -186,6 +247,9 @@ class Learner:
 
     # ----- used before every entry
     def adjust(self, ctx: dict) -> tuple[float, str]:
+        smult, swhy = self.strategy_mult(ctx.get("setup"))
+        if smult == 0:
+            return 0.0, swhy
         mult, why = 1.0, []
         for b in buckets(ctx):
             act = self.state["rules"].get(b)
@@ -194,13 +258,16 @@ class Learner:
                 # if things change (otherwise it could never find out it was wrong)
                 import random
                 if random.random() < 0.2:
-                    return 0.25, f"test trade at quarter size despite rule for {b}"
+                    return 0.25 * smult, f"test trade at quarter size despite rule for {b}"
                 return 0.0, f"learned to skip {b}"
             if act == "half size":
                 mult *= 0.5
                 why.append(b)
-        mult = max(mult, 0.25)
-        return mult, ("learned: half size for " + ", ".join(why)) if why else ""
+        mult = max(mult, 0.25) * smult
+        msg = ("learned: half size for " + ", ".join(why)) if why else ""
+        if swhy:
+            msg = (msg + "; " if msg else "") + swhy
+        return mult, msg
 
     def min_stop_pct(self, default: float) -> float:
         return self.state.get("min_stop_pct") or default
@@ -227,12 +294,35 @@ class Learner:
             print(f"  none yet (needs {self.min_trades}+ trades in a situation that does clearly worse than the rest)")
         if self.state.get("min_stop_pct"):
             print(f"  minimum stop distance now {self.state['min_stop_pct']}%")
+        self.book_report()
         if self.state["log"]:
             print("\nHistory of changes:")
             for line in self.state["log"][-10:]:
                 print("  " + line)
         self.chart(counts, sc, charts_dir / "lessons.png")
         print(f"\nChart: {charts_dir / 'lessons.png'}")
+
+    def book_report(self):
+        try:
+            import strategies
+            book = strategies.BOOK
+        except Exception:
+            book = []
+        core = [t for t in self.state["trades"] if t.get("ctx", {}).get("setup") in CORE_SETUPS]
+        print("\nStrategy book (ideas from other traders, tested on practice charts):")
+        if core:
+            avg = sum(t["R"] for t in core) / len(core)
+            win = sum(t["pnl"] > 0 for t in core) / len(core)
+            print(f"  {'Soloway setups':<30} {'core':<9} {len(core):>5} trades  won {win:.0%}  avg {avg:+.2f}R")
+        stats = self.state.get("strategies", {})
+        for s in book:
+            r = stats.get(s.name)
+            if r:
+                print(f"  {s.name:<30} {r['status']:<9} {r['trades']:>5} trades  won {r['win_rate']:.0%}  "
+                      f"avg {r['avg_R']:+.2f}R")
+            else:
+                print(f"  {s.name:<30} {'on trial':<9}     0 trades  (not tested yet)")
+            print(f"      from {s.source}: {s.idea}")
 
     def chart(self, counts, sc, out):
         import matplotlib.pyplot as plt

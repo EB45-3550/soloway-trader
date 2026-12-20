@@ -1,6 +1,6 @@
 # Soloway-Style Stock Trader
 
-A Python program that trades stocks on its own using the rules Gareth Soloway describes publicly. It also reads the news, gives a short outlook for each stock and learns from its losing trades. It draws charts for everything it does.
+A Python program that trades stocks on its own using the rules Gareth Soloway describes publicly, plus a book of well-known strategies from other traders that it tests and learns from. It also reads the news, gives a short outlook for each stock and learns from its losing trades. It draws charts for everything it does.
 
 It trades a **pretend (paper) account by default**, starting with $25,000. This is an educational tool, not financial advice. No program can predict the market reliably, and past results don't guarantee future ones.
 
@@ -96,6 +96,31 @@ Every losing trade gets a diagnosis, written into `journal.csv`. Possible reason
 - the setup was a weaker one
 
 It also records how the price was moving when it entered: calm or wild price swings, the last 30 minutes with or against the trade, heavy or light volume, the opening gap, how far the day had already moved, the day of the week, and whether it was a buy or a short. It keeps a scorecard for each situation, such as each setup type, time of day, trend, news and stock. When a situation does clearly worse than its normal results over 16+ trades, it halves the size of those trades. After 20+ trades of doing much worse, it stops taking them, but it still tests 1 in 5 of them at quarter size, so it can notice if things change and lift the rule. If quick stop-outs keep happening, it widens the minimum stop a little, but never past your 0.5% cap. **Learning only ever makes it more careful, never riskier.** It learns after every single trade, during tests and live. Every test adds to what earlier tests learned, and when the autopilot starts trading live it begins with everything the tests taught it. Run `lessons` to see the reasons, the rules it has learned and a chart.
+
+## It studies many trading strategies, not just Soloway's
+
+Besides the Soloway setups, it has a **strategy book** (`strategies.py`) of well-known strategies from other traders and authors:
+
+| Strategy | Where it comes from |
+|---|---|
+| Opening-range breakout | Toby Crabel |
+| VWAP reclaim | professional day-trader practice |
+| Trend pullback ("Holy Grail") | Linda Bradford Raschke |
+| RSI-2 dip buy | Larry Connors |
+| Bollinger squeeze breakout | John Bollinger |
+| Channel breakout | Richard Dennis's Turtle Traders |
+| Gap fade | classic gap-fill trading |
+| Inside-bar breakout | price-action trading (Al Brooks, Nial Fuller) |
+| MACD trend cross | Gerald Appel |
+
+It studies each one by trading it on paper, on past charts and live, and keeps a separate track record for each:
+- **On trial:** a new strategy trades at **a quarter of the normal size** until it has 30 practice trades.
+- **Proven:** if its average result is positive, it earns normal size. It never goes above normal size.
+- **Retired:** if its last 40 trades lost on average, it stops taking them, apart from rare quarter-size tests so it can come back if markets change.
+
+When a new strategy is added, the **strategy lab** first tests it on the past days already studied, so it builds a track record over a weekend instead of over months. The live dashboard and REPORT.txt show the strategy book with each strategy's status, trades, win rate and average result.
+
+Every strategy goes through the same safety checks as the Soloway setups: stop of 0.5% or less, aim for 2x the risk, only with the daily trend, the 1% daily loss limit, and nothing held overnight. Long-term investing styles such as value investing or dividend investing don't fit a program that is in and out within the day, so they aren't in the book.
 
 ## Charts (in the `charts` folder)
 

@@ -6,6 +6,8 @@ Always-on mode: start it once and leave it running, day and night.
     trading them on paper bar by bar, so it learns from far more trades than live alone.
     Each stock-day is studied only once, so it never learns the same lesson twice.
     Every evening it adds the day that just finished.
+  * Strategy lab: when a new strategy is added to the strategy book (strategies.py), it is
+    first tested on the days already studied, so it builds a track record quickly.
   * Live trading and studying share one memory of lessons, so what it learns at night
     is used the next morning.
   * It writes REPORT.txt in this folder after every study batch and every trading day:
@@ -28,6 +30,7 @@ import pandas as pd
 
 import soloway_trader as st
 import autopilot as apm
+import strategies as sb
 from autopilot import Autopilot, ET, get_intraday
 import dashboard
 
@@ -39,6 +42,7 @@ STUDY_UNIVERSE = [
 ]
 LESSONS = "lessons.json"
 STUDIED = st.HERE / "studied.json"
+LAB = st.HERE / "lab_studied.json"
 LOG = st.HERE / "always_on_log.txt"
 REPORT = st.HERE / "REPORT.txt"
 
@@ -96,6 +100,23 @@ def study_batch(cfg, demo: bool, batch_size: int = 4) -> int:
                      if ts.date() >= start[t] and ts.date() < today})
     n_days = {t: len({ts.date() for ts in frames[t].index if start[t] <= ts.date() < today}) for t in frames}
     before = len(ap.learner.state["trades"])
+    _replay(ap, frames, stamps, start)
+    lab = load_lab()
+    for t in frames:
+        if t not in studied:
+            lab[t] = list(sb.NAMES)          # first study already used the whole strategy book
+        studied[t] = str(today - timedelta(days=1))
+    STUDIED.write_text(json.dumps(studied, indent=1))
+    LAB.write_text(json.dumps(lab, indent=1))
+    new = ap.learner.state["trades"][before:]
+    pnl = sum(x["pnl"] for x in new)
+    wins = sum(x["pnl"] > 0 for x in new)
+    log(f"Studied {', '.join(f'{t} ({n_days[t]} days)' for t in frames)}: {len(new)} practice trades, "
+        f"{wins} won, P&L {pnl:+,.2f}. Total trades learned from: {len(ap.learner.state['trades'])}")
+    return sum(n_days.values())
+
+
+def _replay(ap, frames, stamps, start, end=None):
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         prev = None
@@ -104,20 +125,62 @@ def study_batch(cfg, demo: bool, batch_size: int = 4) -> int:
                 ap.end_of_day(ts, None)
                 ap.day = None
             cur = {t: df.loc[:ts].tail(300) for t, df in frames.items()
-                   if ts in df.index and ts.date() >= start[t]}
+                   if ts in df.index and ts.date() >= start[t] and (end is None or ts.date() <= end[t])}
             ap.on_bar(ts, cur)
             prev = ts.date()
         if stamps:
             ap.end_of_day(stamps[-1], None)
-    for t in frames:
-        studied[t] = str(today - timedelta(days=1))
-    STUDIED.write_text(json.dumps(studied, indent=1))
-    new = ap.learner.state["trades"][before:]
-    pnl = sum(x["pnl"] for x in new)
-    wins = sum(x["pnl"] > 0 for x in new)
-    log(f"Studied {', '.join(f'{t} ({n_days[t]} days)' for t in frames)}: {len(new)} practice trades, "
-        f"{wins} won, P&L {pnl:+,.2f}. Total trades learned from: {len(ap.learner.state['trades'])}")
-    return sum(n_days.values())
+
+
+def load_lab() -> dict:
+    return json.loads(LAB.read_text()) if LAB.exists() else {}
+
+
+def lab_batch(cfg, demo: bool, batch_size: int = 4) -> int:
+    """Strategy lab: when a new strategy is added to the strategy book, test it on the past
+    days that were already studied, so it gets a track record quickly. Only the new strategies
+    trade here, so the Soloway setups are never counted twice. Returns stock-days tested."""
+    studied, lab = load_studied(), load_lab()
+    universe = cfg.get("study_universe", STUDY_UNIVERSE)
+    todo = {t: tuple(n for n in sb.NAMES if n not in lab.get(t, [])) for t in universe if t in studied}
+    todo = {t: m for t, m in todo.items() if m}
+    if not todo:
+        return 0
+    first_missing = next(iter(todo.values()))
+    batch = [t for t, m in todo.items() if m == first_missing][:batch_size]
+    names = set(first_missing)
+    dashboard.write_status("studying", f"Strategy lab: testing {len(names)} new strategies on past charts of "
+                           + ", ".join(batch))
+    ap = Autopilot(cfg, demo, sim=True, learn_file=LESSONS, sim_name="lab", only_strategies=names)
+    frames, start, end = {}, {}, {}
+    for t in batch:
+        df = get_intraday(t, cfg, demo, 59 if not demo else 70)
+        if df is None or len(df) < 200:
+            lab[t] = sorted(set(lab.get(t, [])) | names)
+            continue
+        frames[t] = st.add_indicators(df)
+        d = st.get_data(t, cfg, demo) if not demo else None
+        ap.daily_frames[t] = d if d is not None else apm.daily_from_intraday(df)
+        sessions = sorted({ts.date() for ts in df.index})
+        start[t] = sessions[min(6, len(sessions) - 1)]
+        end[t] = pd.Timestamp(studied[t]).date()
+    if "SPY" not in ap.daily_frames:
+        spy = st.get_data("SPY", cfg, demo)
+        if spy is not None:
+            ap.daily_frames["SPY"] = spy
+    n_days = 0
+    if frames:
+        stamps = sorted({ts for t, df in frames.items() for ts in df.index if start[t] <= ts.date() <= end[t]})
+        n_days = sum(len({ts.date() for ts in frames[t].index if start[t] <= ts.date() <= end[t]}) for t in frames)
+        before = len(ap.learner.state["trades"])
+        _replay(ap, frames, stamps, start, end)
+        new = ap.learner.state["trades"][before:]
+        log(f"Strategy lab: tested {', '.join(sorted(names))} on {', '.join(frames)}: {len(new)} practice trades, "
+            f"{sum(x['pnl'] > 0 for x in new)} won, {sum(x['R'] for x in new):+.1f}R")
+    for t in batch:
+        lab[t] = sorted(set(lab.get(t, [])) | names)
+    LAB.write_text(json.dumps(lab, indent=1))
+    return max(n_days, 1)
 
 
 # ----------------------------------------------------------------------------- report
@@ -242,7 +305,7 @@ def run(cfg, demo: bool = False, max_batches: int | None = None):
                 ap = live_day(cfg, demo)
                 write_report(cfg, ap)
                 continue
-            n = study_batch(cfg, demo)
+            n = study_batch(cfg, demo) or lab_batch(cfg, demo)
             batches += 1
             if n:
                 write_report(cfg, None)

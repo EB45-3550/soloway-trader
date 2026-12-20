@@ -54,6 +54,27 @@ def _tail(path: Path, n: int) -> list[str]:
         return []
 
 
+def _book(lessons: dict) -> list:
+    """Track record of each strategy in the strategy book, plus the Soloway core setups."""
+    try:
+        import strategies
+        from learner import CORE_SETUPS
+    except Exception:
+        return []
+    core = [t for t in lessons.get("trades", []) if t.get("ctx", {}).get("setup") in CORE_SETUPS]
+    rows = []
+    if core:
+        rows.append({"name": "Soloway setups", "source": "Gareth Soloway", "status": "core", "trades": len(core),
+                     "win_rate": round(sum(t["pnl"] > 0 for t in core) / len(core), 3),
+                     "avg_R": round(sum(t["R"] for t in core) / len(core), 3)})
+    st = lessons.get("strategies", {})
+    for s in strategies.BOOK:
+        r = st.get(s.name, {})
+        rows.append({"name": s.name, "source": s.source, "status": r.get("status", "on trial"),
+                     "trades": r.get("trades", 0), "win_rate": r.get("win_rate"), "avg_R": r.get("avg_R")})
+    return rows
+
+
 def state() -> dict:
     cfg = _load("config.json", {})
     start = cfg.get("starting_cash", 25000)
@@ -110,6 +131,7 @@ def state() -> dict:
         "practice_winrate": round(pwins / len(lt) * 100) if lt else None,
         "practice_curve": prac_curve,
         "rules": lessons.get("rules", {}),
+        "book": _book(lessons),
         "min_stop": lessons.get("min_stop_pct"),
         "learn_log": lessons.get("log", [])[-8:],
         "why": why_list[:8],
@@ -160,6 +182,7 @@ th{color:var(--mute);font-weight:500;font-size:12px}.up{color:var(--up)}.dn{colo
 <div class="card w6"><h2>Live activity</h2><div class="log" id="log"></div></div>
 <div class="card w6"><h2>Why trades lost</h2><div id="why"></div></div>
 <div class="card w6"><h2>What it has learned</h2><div id="rules"></div></div>
+<div class="card w12"><h2>Strategy book (ideas from many traders, tested on practice charts)</h2><div id="book"></div></div>
 <div class="card w12"><h2>Newest charts</h2><div class="gal" id="gal"></div></div>
 </main>
 <script>
@@ -189,6 +212,8 @@ $('log').innerHTML=s.log.length?s.log.map(l=>'<div class="'+(/P&L \+/.test(l)?'u
 const mx=Math.max(1,...s.why.map(w=>w[1]));$('why').innerHTML=s.why.length?s.why.map(w=>'<div class="bar"><span>'+w[1]+'</span><i style="width:'+(w[1]/mx*45)+'%"></i><b>'+w[0]+'</b></div>').join(''):'<div class="empty">No losing trades studied yet.</div>';
 const rules=Object.entries(s.rules);$('rules').innerHTML=(rules.length?rules.map(r=>'<div class="bar"><span class="tag">'+r[1]+'</span><b>'+r[0]+'</b></div>').join(''):'<div class="empty">No rules yet: it needs more trades first.</div>')
 +(s.min_stop?'<div class="sub" style="margin-top:8px">Minimum stop now '+s.min_stop+'%</div>':'')+(s.learn_log.length?'<div class="sub" style="margin-top:10px">'+s.learn_log.slice().reverse().join('<br>')+'</div>':'');
+$('book').innerHTML=table(s.book||[],[['Strategy',r=>'<b>'+r.name+'</b><div class="sub">'+r.source+'</div>'],['Status',r=>'<span class="tag">'+r.status+'</span>'],
+['Trades',r=>r.trades],['Won',r=>r.win_rate!=null?Math.round(r.win_rate*100)+'%':'-'],['Avg R',r=>r.avg_R!=null?(r.avg_R>0?'+':'')+r.avg_R.toFixed(2):'-',r=>cls(r.avg_R||0)]]);
 if(s.curve.length){$('c1e').textContent='';line('c1',[{t:0,v:s.start}].concat(s.curve),'#3fb950',s.start)}else{$('c1e').textContent='No live trades yet. Live trading runs weekdays 9:45 to 15:30.'}
 if(s.practice_curve.length)line('c2',[{t:0,v:0}].concat(s.practice_curve),'#58a6ff',0);else $('c2').innerHTML='<div class="empty">Studying starts outside market hours.</div>';
 const cj=s.charts.join();if(cj!==lastCharts){lastCharts=cj;$('gal').innerHTML=s.charts.length?s.charts.map(c=>'<a href="/charts/'+c+'?'+Date.now()+'" target="_blank"><img src="/charts/'+c+'?'+Date.now()+'" title="'+c+'"></a>').join(''):'<div class="empty">Charts appear after the first trading day.</div>'}
