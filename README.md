@@ -14,6 +14,10 @@ Open **"0 Always On"** (Control-click it and choose Open the first time) and lea
 
 If it hits an error, it waits 5 minutes and carries on. If the window gets closed, open "0 Always On" again; nothing it learned is lost.
 
+## Gold
+
+Besides stocks, it practice-trades **gold** using gold futures prices (Yahoo symbol `GC=F`), with pretend money. It only trades gold during US market hours, 9:45 to 3:30, with exactly the same rules as the stocks: a stop of 0.5% or less, the 1% daily loss limit, and everything closed by 3:50. Because one ounce of gold costs thousands of dollars, it trades gold in hundredths of an ounce. Gold is also part of the past charts it studies, next to the gold funds GLD and GDX. It is never sent to a real broker.
+
 ## Live dashboard
 
 While "0 Always On" is running, open **http://localhost:8050** in your browser. It opens by itself when the program starts, and "5 Open Live Dashboard" opens it too. It refreshes every 5 seconds and shows:

@@ -82,6 +82,11 @@ def get_intraday(ticker: str, cfg: dict, demo: bool, days: int) -> pd.DataFrame 
         df.index = df.index.tz_convert(ET)
         now = pd.Timestamp.now(tz=ET)
         df = df[df.index + pd.Timedelta(minutes=m) <= now]          # drop the bar still forming
+        if "=" in ticker:
+            # gold futures trade almost around the clock: keep only the US market hours,
+            # so it is traded with exactly the same daily rhythm and rules as the stocks
+            hm = df.index.strftime("%H:%M")
+            df = df[(hm >= "09:30") & (hm < "16:00") & (df.index.dayofweek < 5)]
         return df if len(df) else None
     except Exception as e:
         print(f"  could not get {m}-minute data for {ticker}: {e}")
@@ -360,7 +365,7 @@ class Autopilot:
             st.SKIPS["setup found, but it learned to skip this situation"] += 1
             return "skip"
         shares, risk_pct = st.size_position(sig, equity, self.broker.cash, ic)
-        shares = int(shares * self.mult.get(t, 1.0) * lmult)
+        shares = st.round_qty(shares * self.mult.get(t, 1.0) * lmult, t)
         if shares <= 0:
             st.SKIPS["setup found, but position size came out to zero shares"] += 1
             return "skip"

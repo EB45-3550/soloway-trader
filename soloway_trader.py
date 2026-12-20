@@ -508,12 +508,25 @@ class Discipline:
         return {"strikes": self.strikes, "streak": self.streak, "risk_today": self.risk_today}
 
 
-def size_position(sig: Signal, equity: float, cash: float, cfg) -> tuple[int, float]:
+def qty_step(ticker: str) -> float:
+    """Smallest amount it can trade: whole shares for stocks, 0.01 ounce for gold futures
+    (one ounce of gold costs thousands, so whole units would be too coarse)."""
+    return 0.01 if "=" in str(ticker) else 1
+
+
+def round_qty(q: float, ticker: str):
+    step = qty_step(ticker)
+    if step >= 1:
+        return int(math.floor(q))
+    return round(math.floor(q / step + 1e-9) * step, 2) if q > 0 else 0
+
+
+def size_position(sig: Signal, equity: float, cash: float, cfg) -> tuple[float, float]:
     risk_pct = cfg["risk_a_setup_pct"] if sig.a_setup else cfg["risk_per_trade_pct"]
-    shares = math.floor(equity * risk_pct / 100 / sig.risk_per_share)
-    max_by_value = math.floor(equity * cfg["max_position_pct"] / 100 / sig.entry)
-    shares = max(0, min(shares, max_by_value, math.floor(cash / sig.entry) if sig.side == "long" else shares))
-    return shares, risk_pct
+    shares = equity * risk_pct / 100 / sig.risk_per_share
+    max_by_value = equity * cfg["max_position_pct"] / 100 / sig.entry
+    shares = max(0, min(shares, max_by_value, cash / sig.entry if sig.side == "long" else shares))
+    return round_qty(shares, sig.ticker), risk_pct
 
 
 def manage_bar(pos: Position, bar, df, i, cfg):
@@ -534,8 +547,8 @@ def manage_bar(pos: Position, bar, df, i, cfg):
     # partial at 1R, stop to breakeven
     one_r = pos.entry + sgn * cfg["partial_at_R"] * pos.R
     if not pos.partial_done and ((h >= one_r) if sgn > 0 else (l <= one_r)):
-        n = max(1, int(pos.shares * cfg["partial_fraction"]))
-        if n < pos.shares:
+        n = max(qty_step(pos.ticker), round_qty(pos.shares * cfg["partial_fraction"], pos.ticker))
+        if n < pos.shares - 1e-9:
             exits.append((n, one_r, "partial at 1R"))
         else:
             exits.append((n, one_r, "1R target"))
@@ -770,7 +783,7 @@ def backtest(cfg, demo: bool):
             for shares, px, reason in manage_bar(pos, df.iloc[i], df, i, cfg):
                 close(pos, shares, px, dstr, reason)
                 last_reason, last_px = reason, px
-            if pos.shares <= 0:
+            if pos.shares <= 1e-9:
                 full_shares = trade_shares[t]
                 R = pos.realized / (pos.R * full_shares) if pos.R and full_shares else 0
                 trades.append({"ticker": t, "setup": pos.setup, "side": pos.side, "entry_date": pos.entry_date,
@@ -877,8 +890,8 @@ class PaperBroker:
         pnl = (px - pos.entry) * shares * pos.sign()
         self.cash += (px * shares) if pos.side == "long" else (pos.entry * shares + pnl)
         pos.realized += pnl
-        pos.shares -= shares
-        if pos.shares <= 0:
+        pos.shares = round(pos.shares - shares, 6)
+        if pos.shares <= 1e-9:
             full = self.full_shares.get(t, shares)
             rec = {"ticker": t, "setup": pos.setup, "side": pos.side, "entry_date": pos.entry_date,
                    "entry": round(pos.entry, 2), "exit_date": day, "exit": round(px, 2), "shares": full,

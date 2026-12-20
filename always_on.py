@@ -38,8 +38,11 @@ STUDY_UNIVERSE = [
     "SPY", "QQQ", "IWM", "DIA", "AAPL", "MSFT", "NVDA", "AMZN", "META", "GOOGL", "AMD", "TSLA",
     "GLD", "GDX", "SLV", "JPM", "BAC", "XOM", "CVX", "WMT", "COST", "NFLX", "CRM", "ORCL", "AVGO",
     "INTC", "MU", "UBER", "PLTR", "COIN", "DIS", "BA", "CAT", "UNH", "LLY", "KO", "PEP", "XLE",
-    "XLF", "SMH",
+    "XLF", "SMH", "GC=F",
 ]
+# extra markets it practice-trades live next to the stocks in config.json
+# (GC=F = gold futures prices, traded on paper during US market hours only)
+EXTRA_MARKETS = ["GC=F"]
 LESSONS = "lessons.json"
 STUDIED = st.HERE / "studied.json"
 LAB = st.HERE / "lab_studied.json"
@@ -230,7 +233,9 @@ def send_report(cfg, force=False):
 def live_day(cfg, demo: bool) -> Autopilot:
     """Trade live (paper) until the close, then return."""
     ap = Autopilot(cfg, demo, learn_file=LESSONS)
-    for t in cfg["watchlist"] + ["SPY"]:
+    extra = [] if cfg.get("broker") == "alpaca" else cfg.get("extra_markets", EXTRA_MARKETS)   # Alpaca can't trade futures
+    watch = cfg["watchlist"] + [t for t in extra if t not in cfg["watchlist"]]
+    for t in watch + ["SPY"]:
         df = st.get_data(t, cfg, demo)
         if df is not None:
             ap.daily_frames[t] = df
@@ -239,7 +244,7 @@ def live_day(cfg, demo: bool) -> Autopilot:
     while market_open(datetime.now(ET)):
         now = datetime.now(ET)
         frames = {}
-        for t in cfg["watchlist"]:
+        for t in watch:
             df = get_intraday(t, cfg, demo, 5)
             if df is not None and len(df) > 80:
                 frames[t] = st.add_indicators(df).tail(300)
