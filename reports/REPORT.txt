@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Sunday December 20, 2026 10:54 New York time
+SOLOWAY TRADER REPORT - Sunday December 20, 2026 11:26 New York time
 ======================================================================
 
 LIVE PAPER TRADING (real prices, pretend money)
@@ -7,55 +7,72 @@ LIVE PAPER TRADING (real prices, pretend money)
 
 STUDYING PAST CHARTS: 40 stocks studied so far
 
-LEARNING REPORT - 622 trades studied
+LEARNING REPORT - 793 trades studied
 
-Why the 340 losing trades lost (a trade can have several reasons):
-  169x  the overall market was in a downtrend / high-risk mode
-   99x  lower-quality B-setup (no extra confluence)
-   64x  went nowhere and was closed by the time stop: setup had no momentum
-   56x  was up at least half the risk, then reversed to the stop: should have locked gains sooner
-   56x  entered late in the day with little time to work
-   49x  entered in the first 30 minutes, when moves are erratic
-   46x  entry was far from the level, so the stop had to sit far away
-   46x  stopped out within 2 bars: entry too early or stop inside normal noise
+Why the 428 losing trades lost (a trade can have several reasons):
+  220x  the overall market was in a downtrend / high-risk mode
+  187x  lower-quality B-setup (no extra confluence)
+  104x  went nowhere and was closed by the time stop: setup had no momentum
+   80x  entry was far from the level, so the stop had to sit far away
+   68x  entered late in the day with little time to work
+   65x  entered in the first 30 minutes, when moves are erratic
+   64x  was up at least half the risk, then reversed to the stop: should have locked gains sooner
+   51x  stopped out within 2 bars: entry too early or stop inside normal noise
    34x  ordinary loss - setup just did not work
-   10x  bought after the move was already stretched (RSI above 65)
+   16x  bought after the move was already stretched (RSI above 65)
 
 Scorecard by situation (worst first):
-             trades  win_rate  avg_R
-bucket                              
-stock: AMD        4      0.25  -0.64
-stock: AMZN      22      0.23  -0.55
-stock: AVGO      16      0.25  -0.51
-stock: CAT       13      0.38  -0.44
-stock: IWM       18      0.28  -0.41
-stock: PLTR      12      0.33  -0.38
-stock: CVX       20      0.25  -0.34
-stock: GDX        8      0.25  -0.34
-stock: LLY       15      0.33  -0.30
-stock: TSLA      11      0.45  -0.20
-stock: CRM       13      0.38  -0.20
-stock: GLD       10      0.30  -0.19
+                                   trades  win_rate  avg_R
+bucket                                                    
+day so far: day moved against us        8      0.12  -0.76
+stock: AMD                              4      0.25  -0.64
+stock: AMZN                            22      0.23  -0.55
+setup: gap fade                        10      0.20  -0.52
+stock: AVGO                            16      0.25  -0.51
+stock: CAT                             13      0.38  -0.44
+stock: PLTR                            12      0.33  -0.38
+stock: CVX                             20      0.25  -0.34
+stock: GDX                              8      0.25  -0.34
+stock: LLY                             15      0.33  -0.30
+setup: Bollinger squeeze breakout       8      0.25  -0.27
+stock: TSLA                            11      0.45  -0.20
 
 Rules it has learned:
-  half size: stock: AMZN
-  half size: stock: AVGO
-  half size: stock: CAT
-  half size: stock: IWM
-  half size: stock: PLTR
+  none yet (needs 8+ trades in a situation that does clearly worse than the rest)
   minimum stop distance now 0.5%
 
+Strategy book (ideas from other traders, tested on practice charts):
+  Soloway setups                 core        622 trades  won 45%  avg -0.07R
+  opening-range breakout         on trial      9 trades  won 44%  avg +0.10R
+      from Toby Crabel, 'Day Trading with Short Term Price Patterns': trade the first break of the first 30 minutes' high or low
+  VWAP reclaim                   on trial      7 trades  won 57%  avg +0.15R
+      from institutional / professional day-trader practice: price crossing back over the volume-weighted average price shows who is in control
+  trend pullback (Holy Grail)    on trial     23 trades  won 35%  avg -0.13R
+      from Linda Bradford Raschke, 'Street Smarts': in a strong trend, buy the first pullback to the 20 EMA
+  RSI-2 dip buy                  on trial     27 trades  won 56%  avg +0.28R
+      from Larry Connors, 'Short Term Trading Strategies That Work': short sharp dips inside an uptrend tend to bounce
+  Bollinger squeeze breakout     on trial      8 trades  won 25%  avg -0.27R
+      from John Bollinger, 'Bollinger on Bollinger Bands': quiet periods are followed by big moves; trade the break out of the squeeze
+  channel breakout (Turtle)      on trial     15 trades  won 40%  avg -0.10R
+      from Richard Dennis and the Turtle Traders (Donchian channels): new highs on heavy volume tend to keep going
+  gap fade                       on trial     10 trades  won 20%  avg -0.52R
+      from classic gap-fill trading (e.g. Linda Raschke, Mark Fisher): a gap that cannot extend in the first half hour often fills back
+  inside-bar breakout            proven       36 trades  won 56%  avg +0.09R
+      from price-action trading (Al Brooks, Nial Fuller): a pause bar inside the bar before it, then a break in the trend direction
+  MACD trend cross               proven       36 trades  won 61%  avg +0.22R
+      from Gerald Appel, MACD: momentum turning back in the direction of the trend
+
 History of changes:
-  529 trades in: rule lifted for stock: LLY (results recovered)
-  531 trades in: new rule 'half size' for stock: CAT
-  531 trades in: rule lifted for stock: PLTR (results recovered)
-  541 trades in: new rule 'half size' for stock: PLTR
-  544 trades in: rule lifted for stock: PLTR (results recovered)
-  554 trades in: new rule 'half size' for stock: PLTR
-  555 trades in: rule lifted for stock: PLTR (results recovered)
-  557 trades in: new rule 'half size' for stock: PLTR
-  559 trades in: rule lifted for stock: PLTR (results recovered)
-  561 trades in: new rule 'half size' for stock: PLTR
+  623 trades in: rule lifted for stock: PLTR (results recovered)
+  623 trades in: rule lifted for stock: CAT (results recovered)
+  623 trades in: rule lifted for stock: IWM (results recovered)
+  623 trades in: rule lifted for stock: AVGO (results recovered)
+  684 trades in: new rule 'skip' for stock: AMZN
+  708 trades in: new rule 'half size' for stock: AMZN
+  711 trades in: new rule 'skip' for stock: AMZN
+  734 trades in: rule lifted for stock: AMZN (results recovered)
+  762 trades in: strategy 'inside-bar breakout' is now proven (30 trades, avg +0.14R)
+  775 trades in: strategy 'MACD trend cross' is now proven (30 trades, avg +0.17R)
 
 Chart: /Users/erikbedard/Downloads/soloway_trader 8/charts/lessons.png
 
