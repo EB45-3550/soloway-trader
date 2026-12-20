@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Sunday December 20, 2026 13:29 New York time
+SOLOWAY TRADER REPORT - Sunday December 20, 2026 14:00 New York time
 ======================================================================
 
 LIVE PAPER TRADING (real prices, pretend money)
@@ -7,23 +7,24 @@ LIVE PAPER TRADING (real prices, pretend money)
 
 STUDYING PAST CHARTS: 41 stocks studied so far
 
-LEARNING REPORT - 1954 trades studied
+LEARNING REPORT - 2065 trades studied
 
-Why the 1057 losing trades lost (a trade can have several reasons):
-  814x  lower-quality B-setup (no extra confluence)
-  539x  the overall market was in a downtrend / high-risk mode
-  300x  entry was far from the level, so the stop had to sit far away
-  237x  went nowhere and was closed by the time stop: setup had no momentum
-  184x  entered late in the day with little time to work
-  167x  was up at least half the risk, then reversed to the stop: should have locked gains sooner
-  154x  entered in the first 30 minutes, when moves are erratic
-  141x  stopped out within 2 bars: entry too early or stop inside normal noise
-   77x  bought after the move was already stretched (RSI above 65)
+Why the 1125 losing trades lost (a trade can have several reasons):
+  882x  lower-quality B-setup (no extra confluence)
+  574x  the overall market was in a downtrend / high-risk mode
+  338x  entry was far from the level, so the stop had to sit far away
+  273x  went nowhere and was closed by the time stop: setup had no momentum
+  188x  entered late in the day with little time to work
+  177x  entered in the first 30 minutes, when moves are erratic
+  174x  was up at least half the risk, then reversed to the stop: should have locked gains sooner
+  144x  stopped out within 2 bars: entry too early or stop inside normal noise
+   79x  bought after the move was already stretched (RSI above 65)
    34x  ordinary loss - setup just did not work
 
 Scorecard by situation (worst first):
                                    trades  win_rate  avg_R
 bucket                                                    
+setup: WaveTrend (LazyBear)            14      0.21  -0.41
 stock: AMZN                            74      0.31  -0.30
 stock: GDX                             43      0.33  -0.27
 stock: CAT                             42      0.38  -0.27
@@ -35,7 +36,6 @@ stock: META                            50      0.44  -0.19
 stock: GLD                             37      0.32  -0.17
 stock: LLY                             39      0.44  -0.17
 setup: double-bottom                   46      0.41  -0.16
-stock: SMH                             52      0.37  -0.16
 
 Rules it has learned:
   none yet (needs 8+ trades in a situation that does clearly worse than the rest)
@@ -43,27 +43,39 @@ Rules it has learned:
 
 Strategy book (ideas from other traders, tested on practice charts):
   Soloway setups                 core        634 trades  won 45%  avg -0.07R
-  opening-range breakout         retired     110 trades  won 49%  avg +0.08R
+  opening-range breakout         retired      110 trades  won 49%  avg +0.08R  | works on 58% of 19 stocks | new days: 0 trades +0.00R
       from Toby Crabel, 'Day Trading with Short Term Price Patterns': trade the first break of the first 30 minutes' high or low
-  VWAP reclaim                   retired      57 trades  won 39%  avg -0.12R
+  VWAP reclaim                   retired       57 trades  won 39%  avg -0.12R  | works on 25% of 8 stocks | new days: 0 trades +0.00R
       from institutional / professional day-trader practice: price crossing back over the volume-weighted average price shows who is in control
-  trend pullback (Holy Grail)    retired     191 trades  won 46%  avg +0.01R
+  trend pullback (Holy Grail)    retired      191 trades  won 46%  avg +0.01R  | works on 45% of 31 stocks | new days: 0 trades +0.00R
       from Linda Bradford Raschke, 'Street Smarts': in a strong trend, buy the first pullback to the 20 EMA
-  RSI-2 dip buy                  retired     222 trades  won 47%  avg -0.02R
+  RSI-2 dip buy                  retired      222 trades  won 47%  avg -0.02R  | works on 55% of 31 stocks | new days: 0 trades +0.00R
       from Larry Connors, 'Short Term Trading Strategies That Work': short sharp dips inside an uptrend tend to bounce
-  Bollinger squeeze breakout     retired      53 trades  won 34%  avg -0.26R
+  Bollinger squeeze breakout     retired       53 trades  won 34%  avg -0.26R  | works on 33% of 6 stocks | new days: 0 trades +0.00R
       from John Bollinger, 'Bollinger on Bollinger Bands': quiet periods are followed by big moves; trade the break out of the squeeze
-  channel breakout (Turtle)      on trial    100 trades  won 44%  avg -0.07R
+  channel breakout (Turtle)      on trial     100 trades  won 44%  avg -0.07R  | works on 44% of 16 stocks | new days: 0 trades +0.00R
       from Richard Dennis and the Turtle Traders (Donchian channels): new highs on heavy volume tend to keep going
-  gap fade                       retired      99 trades  won 34%  avg -0.22R
+  gap fade                       graveyard     99 trades  won 34%  avg -0.22R  | works on 31% of 16 stocks | new days: 0 trades +0.00R
       from classic gap-fill trading (e.g. Linda Raschke, Mark Fisher): a gap that cannot extend in the first half hour often fills back
-  inside-bar breakout            on trial    284 trades  won 49%  avg +0.02R
+  inside-bar breakout            on trial     284 trades  won 49%  avg +0.02R  | works on 56% of 36 stocks | new days: 0 trades +0.00R
       from price-action trading (Al Brooks, Nial Fuller): a pause bar inside the bar before it, then a break in the trend direction
-  MACD trend cross               retired     204 trades  won 52%  avg +0.06R
+  MACD trend cross               retired      204 trades  won 52%  avg +0.06R  | works on 58% of 36 stocks | new days: 0 trades +0.00R
       from Gerald Appel, MACD: momentum turning back in the direction of the trend
+  SuperTrend flip                on trial      40 trades  won 48%  avg +0.05R  | works on 75% of 4 stocks | new days: 0 trades +0.00R
+      from TradingView: SuperTrend by KivancOzbilgic: an ATR trailing line; trade when it flips from red to green or back
+  Squeeze Momentum (LazyBear)    on trial      20 trades  won 30%  avg -0.10R  | works on 25% of 4 stocks | new days: 0 trades +0.00R
+      from TradingView: Squeeze Momentum Indicator by LazyBear (John Carter's TTM Squeeze): trade the first bar a volatility squeeze releases, in the momentum direction
+  WaveTrend (LazyBear)           on trial      14 trades  won 21%  avg -0.41R  | works on 0% of 3 stocks | new days: 0 trades +0.00R
+      from TradingView: WaveTrend Oscillator by LazyBear: buy the cross up out of oversold, sell the cross down out of overbought
+  Williams VIX Fix bottom        on trial      16 trades  won 44%  avg -0.00R  | works on 33% of 3 stocks | new days: 0 trades +0.00R
+      from TradingView: CM_Williams_Vix_Fix by ChrisMoody (Larry Williams): a fear spike marks a likely low; buy when it fades
+  Bollinger + RSI (ChartArt)     on trial      21 trades  won 38%  avg -0.07R  | works on 50% of 4 stocks | new days: 0 trades +0.00R
+      from TradingView: Bollinger + RSI Double Strategy by ChartArt: buy back inside the lower band when RSI is oversold, and the mirror for shorts
+  overnight range breakout (gold) on trial      0 trades  (not tested yet)
+      from gold traders' Asian/London range breakout (MQL5 community, TradingView 'Gold Asia Session Breakout'): mark gold's overnight range, trade the first clean break of it after the New York open
+  Graveyard (never traded again): gap fade
 
 History of changes:
-  1824 trades in: strategy 'channel breakout (Turtle)' is now on trial (73 trades, avg -0.15R)
   1855 trades in: strategy 'MACD trend cross' is now on trial (200 trades, avg +0.07R)
   1858 trades in: strategy 'MACD trend cross' is now retired (202 trades, avg +0.07R)
   1873 trades in: strategy 'trend pullback (Holy Grail)' is now on trial (188 trades, avg +0.02R)
@@ -73,6 +85,7 @@ History of changes:
   1919 trades in: strategy 'opening-range breakout' is now proven (102 trades, avg +0.10R)
   1938 trades in: strategy 'opening-range breakout' is now on trial (109 trades, avg +0.08R)
   1951 trades in: strategy 'opening-range breakout' is now retired (110 trades, avg +0.08R)
+  1955 trades in: strategy 'gap fade' is now graveyard (99 trades, avg -0.22R) - lost too much over too many trades; never traded again
 
 Chart: /Users/erikbedard/Downloads/soloway_trader 8/charts/lessons.png
 
