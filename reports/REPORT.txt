@@ -1,56 +1,56 @@
-SOLOWAY TRADER REPORT - Monday December 21, 2026 16:00 New York time
+SOLOWAY TRADER REPORT - Monday December 21, 2026 16:15 New York time
 ======================================================================
 
 LIVE PAPER TRADING (real prices, pretend money)
-  Account: $24,998.57  (-0.01% since start)
+  Account value: $24,998.57  (-0.01% since start)
   Live trades: 1, won 0, total P&L -1.43
   Last 5 trading days:
     2026-12-21: 1 trades, 0 won, P&L -1.43
   Latest activity:
-    [2026-12-21 13:10] Report sent to GitHub.
-    [2026-12-21 13:30] Report sent to GitHub.
-    [2026-12-21 13:50] Report sent to GitHub.
-    [2026-12-21 14:10] Report sent to GitHub.
-    [2026-12-21 14:25] Report sent to GitHub.
-    [2026-12-21 14:45] Report sent to GitHub.
-    [2026-12-21 15:00] Report sent to GitHub.
-    [2026-12-21 15:20] Report sent to GitHub.
-    [2026-12-21 15:40] Report sent to GitHub.
-    [2026-12-21 15:55] Report sent to GitHub.
-    [2026-12-21 16:00] === Day 2026-12-21 done: 1 trades, P&L -1.43, account $24,998.57 ===
-    [2026-12-21 16:00] Market closed: live trading done for today.
+    [2026-12-11 14:45] PRACTICE DIA: strategy 'flag breakout' is on trial: quarter size
+    [2026-12-11 14:45] PRACTICE DIA: SELL SHORT 1 @ 491.84 (flag breakout)  stop 494.30 (-0.50%)  target 486.92 (+1.00%)  max loss $2.46 = 0.01% of account
+    [2026-12-11 15:45] PRACTICE DIA: time stop - sold 1 @ 491.37  P&L +0.47
+    [2026-12-14 09:30] PRACTICE === Day 2026-12-11 done: 2 trades, P&L -3.04, account $25,001.35 ===
+    [2026-12-14 14:45] PRACTICE DIA: strategy 'flag breakout' is on trial: quarter size
+    [2026-12-14 14:45] PRACTICE DIA: SELL SHORT 1 @ 487.40 (flag breakout)  stop 489.84 (-0.50%)  target 482.53 (+1.00%)  max loss $2.44 = 0.01% of account
+    [2026-12-14 15:05] PRACTICE QQQ: strategy 'head and shoulders break' is on trial: quarter size
+    [2026-12-14 15:05] PRACTICE QQQ: SELL SHORT 1 @ 636.39 (head and shoulders break)  stop 639.57 (-0.50%)  target 630.03 (+1.00%)  max loss $3.18 = 0.01% of accou
+    [2026-12-14 15:45] PRACTICE DIA: time stop - sold 1 @ 486.76  P&L +0.64
+    [2026-12-14 15:50] PRACTICE QQQ: end of day - no overnight risk - closed 1 @ 634.97  P&L +1.42
+    [2026-12-15 09:30] PRACTICE === Day 2026-12-14 done: 2 trades, P&L +2.06, account $25,003.41 ===
+    [2026-12-21 16:15] Strategy lab: tested double top/bottom break, flag breakout, head and shoulders break, triangle breakout on SPY, QQQ, DIA: 49 practice trades
 
 STUDYING PAST CHARTS: 41 stocks studied so far
 
-LEARNING REPORT - 2683 trades studied
+LEARNING REPORT - 2732 trades studied
 
-Why the 1451 losing trades lost (a trade can have several reasons):
-  1208x  lower-quality B-setup (no extra confluence)
-  739x  the overall market was in a downtrend / high-risk mode
-  490x  entry was far from the level, so the stop had to sit far away
-  355x  went nowhere and was closed by the time stop: setup had no momentum
-  276x  entered in the first 30 minutes, when moves are erratic
-  240x  entered late in the day with little time to work
-  227x  was up at least half the risk, then reversed to the stop: should have locked gains sooner
-  190x  stopped out within 2 bars: entry too early or stop inside normal noise
-   84x  bought after the move was already stretched (RSI above 65)
+Why the 1474 losing trades lost (a trade can have several reasons):
+  1231x  lower-quality B-setup (no extra confluence)
+  754x  the overall market was in a downtrend / high-risk mode
+  493x  entry was far from the level, so the stop had to sit far away
+  366x  went nowhere and was closed by the time stop: setup had no momentum
+  280x  entered in the first 30 minutes, when moves are erratic
+  242x  entered late in the day with little time to work
+  228x  was up at least half the risk, then reversed to the stop: should have locked gains sooner
+  191x  stopped out within 2 bars: entry too early or stop inside normal noise
+   86x  bought after the move was already stretched (RSI above 65)
    34x  ordinary loss - setup just did not work
 
 Scorecard by situation (worst first):
-                                        trades  win_rate  avg_R
-bucket                                                         
-news: mixed/neutral                          1      0.00  -0.79
-stock: AMZN                                108      0.32  -0.30
-stock: GDX                                  43      0.33  -0.27
-setup: Bollinger squeeze breakout           53      0.34  -0.26
-stock: CAT                                  70      0.39  -0.26
-stock: GLD                                  47      0.30  -0.24
-stock: CVX                                  55      0.35  -0.22
-setup: gap fade                             99      0.34  -0.22
-stock: META                                 69      0.43  -0.18
-setup: WaveTrend (LazyBear)                 99      0.37  -0.18
-setup: overnight range breakout (gold)       9      0.33  -0.18
-setup: double-bottom                        46      0.41  -0.16
+                                   trades  win_rate  avg_R
+bucket                                                    
+news: mixed/neutral                     1      0.00  -0.79
+setup: double top/bottom break          6      0.17  -0.45
+setup: triangle breakout                1      0.00  -0.42
+stock: AMZN                           108      0.32  -0.30
+stock: GDX                             43      0.33  -0.27
+setup: Bollinger squeeze breakout      53      0.34  -0.26
+stock: CAT                             70      0.39  -0.26
+stock: GLD                             47      0.30  -0.24
+stock: CVX                             55      0.35  -0.22
+setup: gap fade                        99      0.34  -0.22
+stock: META                            69      0.43  -0.18
+setup: WaveTrend (LazyBear)            99      0.37  -0.18
 
 Rules it has learned:
   none yet (needs 8+ trades in a situation that does clearly worse than the rest)
@@ -86,21 +86,29 @@ Strategy book (ideas from other traders, tested on practice charts):
       from TradingView: CM_Williams_Vix_Fix by ChrisMoody (Larry Williams): a fear spike marks a likely low; buy when it fades
   Bollinger + RSI (ChartArt)     on trial     225 trades  won 49%  avg -0.00R  | works on 57% of 28 stocks | new days: 0 trades +0.00R
       from TradingView: Bollinger + RSI Double Strategy by ChartArt: buy back inside the lower band when RSI is oversold, and the mirror for shorts
+  flag breakout                  on trial      37 trades  won 60%  avg +0.11R  | works on 67% of 3 stocks | new days: 0 trades +0.00R
+      from classic chart pattern (Gareth Soloway, Thomas Bulkowski's Encyclopedia of Chart Patterns): after a sharp move and a tight pause, trade the break out of the flag
+  double top/bottom break        on trial       6 trades  won 17%  avg -0.45R  | works on 0% of 1 stocks | new days: 0 trades +0.00R
+      from classic chart pattern (Bulkowski): trade the break of the neckline after a double top or double bottom
+  triangle breakout              on trial       1 trades  won 0%  avg -0.42R  | works on 0% of 0 stocks | new days: 0 trades +0.00R
+      from classic chart pattern (Bulkowski): flat top with higher lows breaks up; flat bottom with lower highs breaks down
+  head and shoulders break       on trial       5 trades  won 60%  avg +0.27R  | works on 0% of 1 stocks | new days: 0 trades +0.00R
+      from classic chart pattern (Bulkowski): sell when price breaks the neckline of a head and shoulders
   overnight range breakout (gold) on trial       9 trades  won 33%  avg -0.18R  | works on 0% of 1 stocks | new days: 1 trades -0.79R
       from gold traders' Asian/London range breakout (MQL5 community, TradingView 'Gold Asia Session Breakout'): mark gold's overnight range, trade the first clean break of it after the New York open
   Graveyard (never traded again): gap fade, Williams VIX Fix bottom, WaveTrend (LazyBear)
 
 History of changes:
-  2485 trades in: strategy 'WaveTrend (LazyBear)' is now on trial (78 trades, avg -0.15R)
-  2508 trades in: strategy 'Bollinger + RSI (ChartArt)' is now retired (141 trades, avg -0.01R)
-  2513 trades in: strategy 'Bollinger + RSI (ChartArt)' is now on trial (142 trades, avg -0.01R)
-  2549 trades in: strategy 'SuperTrend flip' is now retired (101 trades, avg -0.04R)
-  2572 trades in: strategy 'SuperTrend flip' is now on trial (103 trades, avg -0.03R)
   2577 trades in: strategy 'SuperTrend flip' is now retired (105 trades, avg -0.04R)
   2601 trades in: strategy 'WaveTrend (LazyBear)' is now graveyard (99 trades, avg -0.18R) - lost too much over too many trades; never traded again
   2666 trades in: strategy 'Bollinger + RSI (ChartArt)' is now retired (221 trades, avg -0.01R)
   2672 trades in: strategy 'Bollinger + RSI (ChartArt)' is now on trial (222 trades, avg -0.00R)
   2674 trades in: strategy 'SuperTrend flip' is now on trial (111 trades, avg -0.04R)
+  2684 trades in: stopped using RSI-2 dip buy on AMZN (avg -0.30R)
+  2684 trades in: stopped using Bollinger + RSI (ChartArt) on UNH (avg -0.29R)
+  2684 trades in: stopped using Bollinger + RSI (ChartArt) on XLF (avg -0.34R)
+  2684 trades in: stopped using Williams VIX Fix bottom on AAPL (avg -0.26R)
+  2684 trades in: stopped using RSI-2 dip buy on GDX (avg -0.36R)
 
 Chart: /Users/erikbedard/Downloads/soloway_trader 8/charts/lessons.png
 
