@@ -1,15 +1,12 @@
-SOLOWAY TRADER REPORT - Monday December 21, 2026 11:05 New York time
+SOLOWAY TRADER REPORT - Monday December 21, 2026 11:20 New York time
 ======================================================================
 
 LIVE PAPER TRADING (real prices, pretend money)
-  Account: $24,636.69  (-1.45% since start)
-  No live trades yet (it trades 9:45-15:30 on weekdays).
-  Open now:
-    GC=F: short 0.1 @ 3633.07, stop 3651.24, target 3596.74 (overnight range breakout (gold), since 10:12)
+  Account: $24,998.57  (-0.01% since start)
+  Live trades: 1, won 0, total P&L -1.43
+  Last 5 trading days:
+    2026-12-21: 1 trades, 0 won, P&L -1.43
   Latest activity:
-    [2026-12-21 10:12] Live dashboard: http://localhost:8050  (open it in your browser)
-    [2026-12-21 10:12] ALWAYS-ON started. Leave this window open; it keeps your Mac awake. Ctrl+C to stop.
-    [2026-12-21 10:12] Safety: stop <= 0.5% | daily loss limit 1.0% | flat by 15:50 | pretend money
     [2026-12-21 10:12] Trading only GC=F until 2026-12-27 (your request).
     [2026-12-21 10:12] Market open: live paper trading started.
     [2026-12-21 10:12] --- New trading day. Account $25,000.00 ---
@@ -19,17 +16,20 @@ LIVE PAPER TRADING (real prices, pretend money)
     [2026-12-21 10:12] GC=F: SELL SHORT 0.1 @ 3633.07 (overnight range breakout (gold))  stop 3651.24 (-0.50%)  target 3596.74 (+1.00%)  max loss $1.82 = 0.01% of a
     [2026-12-21 10:30] Report sent to GitHub.
     [2026-12-21 10:45] Report sent to GitHub.
+    [2026-12-21 11:05] Report sent to GitHub.
+    [2026-12-21 11:00] GC=F: why it lost: went nowhere and was closed by the time stop: setup had no momentum; the overall market was in a downtrend / high-risk mod
+    [2026-12-21 11:00] GC=F: time stop - sold 0.1 @ 3647.40  P&L -1.43
 
 STUDYING PAST CHARTS: 41 stocks studied so far
 
-LEARNING REPORT - 2682 trades studied
+LEARNING REPORT - 2683 trades studied
 
-Why the 1450 losing trades lost (a trade can have several reasons):
-  1207x  lower-quality B-setup (no extra confluence)
-  738x  the overall market was in a downtrend / high-risk mode
+Why the 1451 losing trades lost (a trade can have several reasons):
+  1208x  lower-quality B-setup (no extra confluence)
+  739x  the overall market was in a downtrend / high-risk mode
   490x  entry was far from the level, so the stop had to sit far away
-  354x  went nowhere and was closed by the time stop: setup had no momentum
-  275x  entered in the first 30 minutes, when moves are erratic
+  355x  went nowhere and was closed by the time stop: setup had no momentum
+  276x  entered in the first 30 minutes, when moves are erratic
   240x  entered late in the day with little time to work
   227x  was up at least half the risk, then reversed to the stop: should have locked gains sooner
   190x  stopped out within 2 bars: entry too early or stop inside normal noise
@@ -37,20 +37,20 @@ Why the 1450 losing trades lost (a trade can have several reasons):
    34x  ordinary loss - setup just did not work
 
 Scorecard by situation (worst first):
-                                   trades  win_rate  avg_R
-bucket                                                    
-stock: AMZN                           108      0.32  -0.30
-stock: GDX                             43      0.33  -0.27
-setup: Bollinger squeeze breakout      53      0.34  -0.26
-stock: CAT                             70      0.39  -0.26
-stock: GLD                             47      0.30  -0.24
-stock: CVX                             55      0.35  -0.22
-setup: gap fade                        99      0.34  -0.22
-stock: META                            69      0.43  -0.18
-setup: WaveTrend (LazyBear)            99      0.37  -0.18
-setup: double-bottom                   46      0.41  -0.16
-stock: LLY                             50      0.46  -0.16
-stock: SMH                             65      0.37  -0.15
+                                        trades  win_rate  avg_R
+bucket                                                         
+news: mixed/neutral                          1      0.00  -0.79
+stock: AMZN                                108      0.32  -0.30
+stock: GDX                                  43      0.33  -0.27
+setup: Bollinger squeeze breakout           53      0.34  -0.26
+stock: CAT                                  70      0.39  -0.26
+stock: GLD                                  47      0.30  -0.24
+stock: CVX                                  55      0.35  -0.22
+setup: gap fade                             99      0.34  -0.22
+stock: META                                 69      0.43  -0.18
+setup: WaveTrend (LazyBear)                 99      0.37  -0.18
+setup: overnight range breakout (gold)       9      0.33  -0.18
+setup: double-bottom                        46      0.41  -0.16
 
 Rules it has learned:
   none yet (needs 8+ trades in a situation that does clearly worse than the rest)
@@ -86,7 +86,7 @@ Strategy book (ideas from other traders, tested on practice charts):
       from TradingView: CM_Williams_Vix_Fix by ChrisMoody (Larry Williams): a fear spike marks a likely low; buy when it fades
   Bollinger + RSI (ChartArt)     on trial     225 trades  won 49%  avg -0.00R  | works on 57% of 28 stocks | new days: 0 trades +0.00R
       from TradingView: Bollinger + RSI Double Strategy by ChartArt: buy back inside the lower band when RSI is oversold, and the mirror for shorts
-  overnight range breakout (gold) on trial       8 trades  won 38%  avg -0.10R  | works on 0% of 1 stocks | new days: 0 trades +0.00R
+  overnight range breakout (gold) on trial       9 trades  won 33%  avg -0.18R  | works on 0% of 1 stocks | new days: 1 trades -0.79R
       from gold traders' Asian/London range breakout (MQL5 community, TradingView 'Gold Asia Session Breakout'): mark gold's overnight range, trade the first clean break of it after the New York open
   Graveyard (never traded again): gap fade, Williams VIX Fix bottom, WaveTrend (LazyBear)
 
