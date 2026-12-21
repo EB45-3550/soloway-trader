@@ -43,6 +43,10 @@ STUDY_UNIVERSE = [
 # extra markets it practice-trades live next to the stocks in config.json
 # (GC=F = gold futures prices, traded on paper during US market hours only)
 EXTRA_MARKETS = ["GC=F"]
+# Erik asked to trade only gold this week: until this date, live paper trading opens new
+# trades in these markets only (stocks are still studied on past charts, and any stock
+# trade already open is still managed and closed as usual)
+LIVE_ONLY = {"markets": ["GC=F"], "until": "2026-12-27"}
 LESSONS = "lessons.json"
 STUDIED = st.HERE / "studied.json"
 LAB = st.HERE / "lab_studied.json"
@@ -235,6 +239,11 @@ def live_day(cfg, demo: bool) -> Autopilot:
     ap = Autopilot(cfg, demo, learn_file=LESSONS)
     extra = [] if cfg.get("broker") == "alpaca" else cfg.get("extra_markets", EXTRA_MARKETS)   # Alpaca can't trade futures
     watch = cfg["watchlist"] + [t for t in extra if t not in cfg["watchlist"]]
+    only = cfg.get("live_only", LIVE_ONLY)
+    if only and datetime.now(ET).strftime("%Y-%m-%d") <= only.get("until", "") and cfg.get("broker") != "alpaca":
+        ap.entry_tickers = set(only["markets"])
+        watch = list(only["markets"]) + [t for t in ap.broker.positions if t not in only["markets"]]
+        log(f"Trading only {', '.join(only['markets'])} until {only['until']} (your request).")
     for t in watch + ["SPY"]:
         df = st.get_data(t, cfg, demo)
         if df is not None:
@@ -255,7 +264,7 @@ def live_day(cfg, demo: bool) -> Autopilot:
             log(f"error this cycle, will retry next bar: {e}")
         ap.broker.save()
         prices = {t: round(float(df["Close"].iat[-1]), 2) for t, df in frames.items()}
-        detail = f"Live paper trading {len(frames)} stocks" + (f" - stopped for today: {ap.halted}" if ap.halted else "")
+        detail = f"Live paper trading {len(frames)} markets" + (f" - stopped for today: {ap.halted}" if ap.halted else "")
         dashboard.write_status("live", detail, prices)
         if time.time() - last_report > 900:          # send Claude a live report every 15 minutes
             last_report = time.time()

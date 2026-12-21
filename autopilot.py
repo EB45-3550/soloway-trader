@@ -159,6 +159,7 @@ class Autopilot:
         # None = Soloway setups plus the whole strategy book; a set = only those book strategies
         # (used to test a newly added strategy on days that were already studied)
         self.only_strategies = only_strategies
+        self.entry_tickers: set | None = None     # if set, new trades only in these markets
         self.icfg = {**cfg, **cfg["intraday"]}
         self.charts = st.HERE / cfg["charts_dir"]
         if sim:
@@ -316,6 +317,8 @@ class Autopilot:
         equity = self.broker.equity(prices)
         for t, df in frames.items():
             if t in self.broker.positions or t in self.blocked or len(self.broker.positions) >= ic["max_positions"]:
+                continue
+            if self.entry_tickers is not None and t not in self.entry_tickers:
                 continue
             if df.index[-1].date() != now.date():
                 continue
