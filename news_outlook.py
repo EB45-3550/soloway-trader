@@ -227,9 +227,19 @@ def unfilled_gaps(df: pd.DataFrame, lookback: int = 120, min_atr: float = 0.3) -
     """Gaps (open beyond prior bar's range) that price has not come back to fill yet."""
     gaps = []
     start = max(1, len(df) - lookback)
+    # Gold futures trade through the night, but only US-hours bars are kept. The "gap" between
+    # yesterday's last bar and today's first bar is then not a real gap if the night's trading
+    # already covered it (ON_Low/ON_High) - only count it if price really jumped past the night.
+    night = "ON_High" in df.columns
     for i in range(start, len(df)):
         ph, pl = df["High"].iat[i - 1], df["Low"].iat[i - 1]
         lo, hi = df["Low"].iat[i], df["High"].iat[i]
+        if night and df.index[i].date() != df.index[i - 1].date():
+            on_lo, on_hi = df["ON_Low"].iat[i], df["ON_High"].iat[i]
+            if lo > ph and on_lo == on_lo and on_lo <= ph:
+                continue                                   # filled overnight
+            if hi < pl and on_hi == on_hi and on_hi >= pl:
+                continue                                   # filled overnight
         atr = df["ATR"].iat[i] if "ATR" in df else 0
         after = df.iloc[i + 1:]
         if lo > ph and (lo - ph) >= min_atr * (atr or 0):          # gap up -> fill level is ph

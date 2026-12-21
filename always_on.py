@@ -235,6 +235,19 @@ def write_report(cfg, live: Autopilot | None):
                 print("    " + l[:160])
         except Exception:
             pass
+        # setups it saw today but passed over, and why (so the evening review can see it)
+        pf = st.HERE / "passed_over.json"
+        try:
+            if live is not None and live.day is not None:
+                pf.write_text(json.dumps({"day": str(live.day), "passed": live.passed}, indent=1))
+            po = json.loads(pf.read_text()) if pf.exists() else {}
+            if po.get("passed"):
+                print(f"  Setups seen but passed over on {po['day']} (count of 5-minute checks):")
+                for t, d in po["passed"].items():
+                    for why, n in sorted(d.items(), key=lambda kv: -kv[1]):
+                        print(f"    {t}: {n:>3}x {why[:120]}")
+        except Exception:
+            pass
         studied = load_studied()
         print(f"\nSTUDYING PAST CHARTS: {len(studied)} stocks studied so far")
         learner = Learner(st.HERE / LESSONS, cfg)

@@ -237,6 +237,8 @@ class Learner:
                 status = "on trial"
             elif n >= retire_n and ravg < -0.1:
                 status = "retired"
+            elif prev == "retired" and ravg <= 0:
+                status = "retired"                   # only come back once its recent trades make money
             elif avg > 0.05 and ravg > 0 and robust:
                 if len(fwd) >= incubate_n and favg > 0:
                     status = "proven"

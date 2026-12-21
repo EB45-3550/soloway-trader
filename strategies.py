@@ -448,6 +448,52 @@ def overnight_range_breakout(df, i, ticker, cfg):
     return None
 
 
+def overnight_false_break(df, i, ticker, cfg):
+    """The mirror image of the overnight range breakout: gold often pokes just past its
+    overnight (Asian/London) high or low after the New York open, takes out the stops sitting
+    there, then snaps back inside the range. Trade the first 5-minute close back inside the
+    range after such a poke (within the last hour), with the stop just past the poke's extreme.
+    Before 11:30 only, first poke on each side only, one trade per day. Gold only."""
+    if "ON_High" not in df.columns or i < 30:
+        return None
+    hi, lo, nb = df["ON_High"].iat[i], df["ON_Low"].iat[i], df["ON_Bars"].iat[i]
+    if pd.isna(hi) or pd.isna(lo) or nb < 100:          # need most of the night's bars
+        return None
+    today = _today(df, i)
+    if len(today) < 3 or len(today) > 24:
+        return None
+    atr = float(df["ATR"].iat[i])
+    if not atr or not (2 * atr <= hi - lo <= 12 * atr):
+        return None
+    c, pc = float(df["Close"].iat[i]), float(df["Close"].iat[i - 1])
+    earlier = today.iloc[:-1]
+    recent = earlier.tail(12)
+    # failed break of the overnight HIGH -> sell back into the range
+    poked = recent["High"] > hi + 0.05 * atr
+    if poked.any() and c < hi <= pc + 0.5 * atr and _bear(df, i) and c > lo:
+        first = poked.idxmax()
+        before = earlier[earlier.index < first]
+        since = earlier[earlier.index >= first]
+        done = ((since["Close"] < hi) & (since["Close"] < since["Open"])).any()   # already signalled
+        if not done and not (before["High"] > hi + 0.05 * atr).any() and not (earlier["Close"] < lo).any() \
+                and cfg.get("allow_shorts"):
+            ext = float(today["High"][today.index >= first].max())
+            return _sig(ticker, df, i, "overnight false break (gold)", "short", ext + 0.05 * atr, hi,
+                        [f"poked above the overnight high {hi:.2f} and closed back inside"])
+    # failed break of the overnight LOW -> buy back into the range
+    poked = recent["Low"] < lo - 0.05 * atr
+    if poked.any() and c > lo >= pc - 0.5 * atr and _bull(df, i) and c < hi:
+        first = poked.idxmax()
+        before = earlier[earlier.index < first]
+        since = earlier[earlier.index >= first]
+        done = ((since["Close"] > lo) & (since["Close"] > since["Open"])).any()   # already signalled
+        if not done and not (before["Low"] < lo - 0.05 * atr).any() and not (earlier["Close"] > hi).any():
+            ext = float(today["Low"][today.index >= first].min())
+            return _sig(ticker, df, i, "overnight false break (gold)", "long", ext - 0.05 * atr, lo,
+                        [f"poked below the overnight low {lo:.2f} and closed back inside"])
+    return None
+
+
 # ----------------------------------------------------------------------------- chart patterns (Soloway-style)
 
 _PAT_CACHE: dict = {}
@@ -574,6 +620,8 @@ BOOK: list[Strategy] = [
     # gold
     Strategy("overnight range breakout (gold)", "gold traders' Asian/London range breakout (MQL5 community, TradingView 'Gold Asia Session Breakout')",
              "mark gold's overnight range, trade the first clean break of it after the New York open", overnight_range_breakout),
+    Strategy("overnight false break (gold)", "TradingView: 'XAUUSD Fake Breakout Reversal Strategy' by SunAlgo and 'Session Liquidity Reversion Strategy (Asia Range False Breakout)'",
+             "when gold pokes past its overnight high or low and then closes back inside, trade back into the range", overnight_false_break),
 ]
 
 NAMES = [s.name for s in BOOK]

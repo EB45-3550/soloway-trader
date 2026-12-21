@@ -183,6 +183,13 @@ class Autopilot:
         # simulations keep adding to what earlier simulations learned (delete sim_lessons.json to start fresh)
         self.broker.on_close = self._closed
         self._now = None
+        self.passed: dict = {}                    # today's passed-over setups, per market (live only)
+
+    def _skip(self, t, why):
+        st.SKIPS[why] += 1
+        if not self.sim:
+            d = self.passed.setdefault(t, {})
+            d[why] = d.get(why, 0) + 1
 
     def _closed(self, rec):
         msg = self.learner.record(rec)
@@ -203,6 +210,7 @@ class Autopilot:
     # ----- start of each day: trend, news, market backdrop
     def prepare_day(self, ts, frames):
         self.day = ts.date()
+        self.passed = {}
         self.halted = ""
         self.blocked, self.mult, self.daily_bias = {}, {}, {}
         prices = {t: df["Close"].iat[-1] for t, df in frames.items()}
@@ -341,7 +349,7 @@ class Autopilot:
         ic = self.icfg
         bias = self.daily_bias.get(t, "range")
         if (sig.side == "long" and bias == "down") or (sig.side == "short" and bias == "up"):
-            st.SKIPS["setup found, but it went against the daily trend"] += 1
+            self._skip(t, "setup found, but it went against the daily trend")
             return "skip"
         # --- hard stop-loss cap: never wider than max_stop_pct of the price
         sgn = 1 if sig.side == "long" else -1
@@ -349,7 +357,7 @@ class Autopilot:
         sig.entry += sgn * slip
         stop_pct = abs(sig.entry - sig.stop) / sig.entry * 100
         if stop_pct > ic["max_stop_pct"]:
-            st.SKIPS[f"setup found, but it needed a stop wider than your {ic['max_stop_pct']}% cap"] += 1
+            self._skip(t, f"setup found, but it needed a stop wider than your {ic['max_stop_pct']}% cap")
             return "skip"                               # chart needs a wider stop -> pass, don't widen
         min_stop = self.learner.min_stop_pct(ic["min_stop_pct"])
         if stop_pct < min_stop:
@@ -358,13 +366,13 @@ class Autopilot:
         quick = min(sig.entry * ic["target_pct"] / 100, 2 * R)
         sig.target = sig.entry + sgn * quick
         if quick < 2 * R * 0.999:
-            st.SKIPS["setup found, but couldn't aim for 2x the risk"] += 1
+            self._skip(t, "setup found, but couldn't aim for 2x the risk")
             return "skip"                               # Verified Investing: minimum 2:1 reward-to-risk
         # Soloway: an unfilled gap above acts as overhead resistance - don't buy right under it
         blockers = [g["fill"] for g in no.unfilled_gaps(df, lookback=200)
                     if 0 < sgn * (g["fill"] - sig.entry) < sgn * (sig.target - sig.entry)]
         if blockers:
-            st.SKIPS["setup found, but an unfilled gap sat in the way (ceiling)"] += 1
+            self._skip(t, "setup found, but an unfilled gap sat in the way (ceiling)")
             return "skip"
         row = df.iloc[-1]
         ctx = {"ticker": t, "setup": sig.setup, "side": sig.side, "a_setup": sig.a_setup,
@@ -382,16 +390,17 @@ class Autopilot:
             pass
         lmult, lwhy = self.learner.adjust(ctx)
         if lmult == 0:
-            st.SKIPS["setup found, but it learned to skip this situation"] += 1
+            self._skip(t, f"setup found, but skipped: {lwhy}" if lwhy else "setup found, but it learned to skip this situation")
             return "skip"
         shares, risk_pct = st.size_position(sig, equity, self.broker.cash, ic)
         shares = st.round_qty(shares * self.mult.get(t, 1.0) * lmult, t)
         if shares <= 0:
-            st.SKIPS["setup found, but position size came out to zero shares"] += 1
+            self._skip(t, "setup found, but position size came out to zero shares")
             return "skip"
         actual_risk = shares * R / equity * 100
         ok, why = self.broker.disc.can_trade(str(now.date()), sig.setup, actual_risk)
         if not ok:
+            self._skip(t, f"setup found, but the daily discipline rules said no ({why})")
             if "three strikes" in why:
                 self.halted = why
                 self.log(now, f"STOP: {why}")
