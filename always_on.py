@@ -212,6 +212,18 @@ def write_report(cfg, live: Autopilot | None):
                 print(f"    {day}: {len(g)} trades, {int((g['pnl'] > 0).sum())} won, P&L {g['pnl'].sum():+,.2f}")
         else:
             print("  No live trades yet (it trades 9:45-15:30 on weekdays).")
+        if broker.positions:
+            print("  Open now:")
+            for t, p in broker.positions.items():
+                print(f"    {t}: {p.side} {p.shares} @ {p.entry:.2f}, stop {p.stop:.2f}, target {p.target:.2f} "
+                      f"({p.setup}, since {p.entry_date[11:]})")
+        try:
+            recent = [l.rstrip() for l in open(LOG).readlines()[-12:]]
+            print("  Latest activity:")
+            for l in recent:
+                print("    " + l[:160])
+        except Exception:
+            pass
         studied = load_studied()
         print(f"\nSTUDYING PAST CHARTS: {len(studied)} stocks studied so far")
         learner = Learner(st.HERE / LESSONS, cfg)
