@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Monday December 21, 2026 10:30 New York time
+SOLOWAY TRADER REPORT - Monday December 21, 2026 10:45 New York time
 ======================================================================
 
 LIVE PAPER TRADING (real prices, pretend money)
@@ -7,7 +7,6 @@ LIVE PAPER TRADING (real prices, pretend money)
   Open now:
     GC=F: short 0.1 @ 3633.07, stop 3651.24, target 3596.74 (overnight range breakout (gold), since 10:12)
   Latest activity:
-    [2026-12-21 10:12] Updated to the newest version: always_on.py
     [2026-12-21 10:12] Restarting to use the new version...
     [2026-12-21 10:12] Live dashboard: http://localhost:8050  (open it in your browser)
     [2026-12-21 10:12] ALWAYS-ON started. Leave this window open; it keeps your Mac awake. Ctrl+C to stop.
@@ -19,6 +18,7 @@ LIVE PAPER TRADING (real prices, pretend money)
     [2026-12-21 10:12] GC=F: news check -> overall lean bearish
     [2026-12-21 10:12] GC=F: strategy 'overnight range breakout (gold)' is on trial: quarter size
     [2026-12-21 10:12] GC=F: SELL SHORT 0.1 @ 3633.07 (overnight range breakout (gold))  stop 3651.24 (-0.50%)  target 3596.74 (+1.00%)  max loss $1.82 = 0.01% of a
+    [2026-12-21 10:30] Report sent to GitHub.
 
 STUDYING PAST CHARTS: 41 stocks studied so far
 
