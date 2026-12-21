@@ -1,0 +1,11 @@
+{
+  "cash": 25000,
+  "positions": {},
+  "full_shares": {},
+  "discipline": {
+    "strikes": {},
+    "streak": {},
+    "risk_today": {}
+  },
+  "closed": []
+}
