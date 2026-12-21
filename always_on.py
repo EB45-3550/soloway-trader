@@ -241,6 +241,7 @@ def live_day(cfg, demo: bool) -> Autopilot:
             ap.daily_frames[t] = df
     m = cfg["intraday"]["bar_minutes"]
     log("Market open: live paper trading started.")
+    last_report = time.time()
     while market_open(datetime.now(ET)):
         now = datetime.now(ET)
         frames = {}
@@ -256,6 +257,12 @@ def live_day(cfg, demo: bool) -> Autopilot:
         prices = {t: round(float(df["Close"].iat[-1]), 2) for t, df in frames.items()}
         detail = f"Live paper trading {len(frames)} stocks" + (f" - stopped for today: {ap.halted}" if ap.halted else "")
         dashboard.write_status("live", detail, prices)
+        if time.time() - last_report > 900:          # send Claude a live report every 15 minutes
+            last_report = time.time()
+            try:
+                write_report(cfg, ap)
+            except Exception as e:
+                log(f"report failed: {e}")
         nxt = (now + timedelta(minutes=m - now.minute % m)).replace(second=20, microsecond=0)
         time.sleep(max(5, (nxt - datetime.now(ET)).total_seconds()))
     if ap.day is not None:
