@@ -201,7 +201,18 @@ def write_report(cfg, live: Autopilot | None):
         broker = live.broker if live else st.make_broker(cfg)
         print("\nLIVE PAPER TRADING (real prices, pretend money)")
         start = cfg["starting_cash"]
-        print(f"  Account: ${broker.cash:,.2f}  ({(broker.cash / start - 1) * 100:+.2f}% since start)")
+        # account value includes open trades (cash alone leaves out the money held in an open trade)
+        try:
+            prices = json.loads((st.HERE / "status.json").read_text()).get("prices", {})
+        except Exception:
+            prices = {}
+        prices = {t: prices.get(t, p.entry) for t, p in broker.positions.items()}
+        value = broker.equity(prices)
+        print(f"  Account value: ${value:,.2f}  ({(value / start - 1) * 100:+.2f}% since start)"
+              + (f", including open trades worth ${value - broker.cash:,.2f}" if broker.positions else ""))
+        for t, p in broker.positions.items():
+            sgn = 1 if p.side == "long" else -1
+            print(f"    {t} open trade: now {prices[t]:.2f}, profit/loss so far {(prices[t] - p.entry) * p.shares * sgn:+,.2f}")
         closed = broker.closed
         if closed:
             df = pd.DataFrame(closed)
