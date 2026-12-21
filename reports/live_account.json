@@ -11,11 +11,11 @@
       "initial_stop": 3651.2386552624507,
       "target": 3596.7425559301764,
       "shares": 0.1,
-      "bars_held": 4,
+      "bars_held": 7,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": false,
-      "last_bar": "2026-12-21 10:20",
+      "last_bar": "2026-12-21 10:35",
       "mfe_R": 0.0,
       "mae_R": 0.3647965139547811,
       "ctx": {
