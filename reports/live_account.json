@@ -1,11 +1,53 @@
 {
-  "cash": 25000,
-  "positions": {},
-  "full_shares": {},
+  "cash": 24636.692671118166,
+  "positions": {
+    "GC=F": {
+      "ticker": "GC=F",
+      "setup": "overnight range breakout (gold)",
+      "side": "short",
+      "entry_date": "2026-12-21 10:12",
+      "entry": 3633.0732888183593,
+      "stop": 3651.2386552624507,
+      "initial_stop": 3651.2386552624507,
+      "target": 3596.7425559301764,
+      "shares": 0.1,
+      "bars_held": 4,
+      "partial_done": false,
+      "realized": 0.0,
+      "a_setup": false,
+      "last_bar": "2026-12-21 10:20",
+      "mfe_R": 0.0,
+      "mae_R": 0.3647965139547811,
+      "ctx": {
+        "ticker": "GC=F",
+        "setup": "overnight range breakout (gold)",
+        "side": "short",
+        "a_setup": false,
+        "time": "10:00",
+        "bias": "down",
+        "rsi": 25.3,
+        "market": "high",
+        "news": "mixed/neutral",
+        "stop_pct": 0.5,
+        "dist_atr": 0.51,
+        "swing": "normal",
+        "last30": "flat",
+        "volume": "normal",
+        "gap": "gap with the trade",
+        "day_move": "day flat",
+        "weekday": "Monday"
+      }
+    }
+  },
+  "full_shares": {
+    "GC=F": 0.1
+  },
   "discipline": {
     "strikes": {},
     "streak": {},
-    "risk_today": {}
+    "risk_today": {
+      "2026-12-21": 0.007266146577636573
+    }
   },
   "closed": []
 }
