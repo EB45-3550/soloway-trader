@@ -373,6 +373,13 @@ class Autopilot:
                "stop_pct": round(abs(sig.entry - sig.stop) / sig.entry * 100, 3),
                "dist_atr": round(abs(sig.entry - sig.level) / row["ATR"], 2) if row["ATR"] else 0,
                **fluctuation(df, sig.side)}
+        try:
+            import patterns as pt
+            pats = pt.active_patterns(df)
+            if pats:
+                ctx["pattern"] = ", ".join(pats)       # chart patterns on screen at entry
+        except Exception:
+            pass
         lmult, lwhy = self.learner.adjust(ctx)
         if lmult == 0:
             st.SKIPS["setup found, but it learned to skip this situation"] += 1

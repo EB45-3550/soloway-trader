@@ -18,6 +18,10 @@ If it hits an error, it waits 5 minutes and carries on. If the window gets close
 
 Besides stocks, it practice-trades **gold** using gold futures prices (Yahoo symbol `GC=F`), with pretend money. It only trades gold during US market hours, 9:45 to 3:30, with exactly the same rules as the stocks: a stop of 0.5% or less, the 1% daily loss limit, and everything closed by 3:50. Because one ounce of gold costs thousands of dollars, it trades gold in hundredths of an ounce. Gold is also part of the past charts it studies, next to the gold funds GLD and GDX. It is never sent to a real broker.
 
+## Soloway-style charts
+
+The live page shows a 5-minute and a daily candlestick chart for each market it is trading, redrawn every 5 minutes. Like the charts in Gareth Soloway's videos, they show support and resistance levels, trend lines, the 20, 50 and 200 moving averages, Fibonacci levels, unfilled gaps (shaded yellow), the open trade's entry, stop and target, and chart patterns it finds: **bull and bear flags, double tops and bottoms, ascending and descending triangles, and head and shoulders**. The pattern breakouts are also strategies in the strategy book, and it keeps a record of each strategy on each stock, so it stops using a pattern on a stock where it keeps losing.
+
 ## Live dashboard
 
 While "0 Always On" is running, open **http://localhost:8050** in your browser. It opens by itself when the program starts, and "5 Open Live Dashboard" opens it too. It refreshes every 5 seconds and shows:
@@ -121,6 +125,10 @@ Besides the Soloway setups, it has a **strategy book** (`strategies.py`) of well
 | WaveTrend cross | TradingView script by LazyBear |
 | Williams VIX Fix bottom | TradingView script by ChrisMoody (Larry Williams) |
 | Bollinger + RSI | TradingView strategy by ChartArt |
+| Flag breakout (bull and bear flags) | classic chart pattern, as Gareth Soloway draws them |
+| Double top/bottom break | classic chart pattern (Thomas Bulkowski) |
+| Triangle breakout | classic chart pattern (Thomas Bulkowski) |
+| Head and shoulders break | classic chart pattern (Thomas Bulkowski) |
 | Overnight range breakout (gold only) | gold traders' Asian/London range breakout, moved to the New York open |
 
 It studies each one by trading it on paper, on past charts and live, and runs every strategy through the same steps, like a small trading desk:

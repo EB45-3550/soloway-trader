@@ -169,7 +169,11 @@ def state() -> dict:
         if i % max(1, len(lt) // 300) == 0 or i == len(lt) - 1:
             prac_curve.append({"t": i + 1, "v": round(r, 2)})
     charts_dir = HERE / cfg.get("charts_dir", "charts")
-    pngs = sorted(charts_dir.glob("*.png"), key=lambda p: p.stat().st_mtime, reverse=True)[:6] if charts_dir.exists() else []
+    allp = list(charts_dir.glob("*.png")) if charts_dir.exists() else []
+    live_ch = sorted([p for p in allp if p.name.startswith("live_")], key=lambda p: p.name) + \
+        sorted([p for p in allp if p.name.startswith("daily_")], key=lambda p: p.name)
+    pngs = sorted([p for p in allp if not p.name.startswith(("live_", "daily_"))],
+                  key=lambda p: p.stat().st_mtime, reverse=True)[:6]
     wins = sum(1 for c in closed if c["pnl"] > 0)
     pwins = sum(1 for tr in lt if tr.get("pnl", 0) > 0)
     return {
@@ -195,6 +199,7 @@ def state() -> dict:
         "studied": len(_load("studied.json", {})),
         "log": list(reversed(_tail(HERE / "always_on_log.txt", 80))),
         "charts": [p.name for p in pngs],
+        "live_charts": [{"name": p.name, "v": int(p.stat().st_mtime)} for p in live_ch],
         "safety": cfg.get("intraday", {}),
     }
 
@@ -232,6 +237,7 @@ th{color:var(--mute);font-weight:500;font-size:12px}.up{color:var(--up)}.dn{colo
 <div class="card k"><div class="l">Live trades / win rate</div><div class="v" id="live">-</div></div>
 <div class="card k"><div class="l">Practice trades learned</div><div class="v" id="prac">-</div><div class="sub" id="studied"></div></div>
 <div class="card k"><div class="l">Safety</div><div class="sub" id="safety" style="margin-top:6px"></div></div>
+<div class="card w12"><h2>Charts, Soloway style (levels, trend lines, gaps, flags and patterns; updated every 5 minutes)</h2><div id="lch"></div></div>
 <div class="card w12"><h2>Open trades</h2><div id="pos"></div></div>
 <div class="card w12"><h2>News <span class="sub" id="newsupd"></span></h2><div id="news"><div class="empty">Loading headlines...</div></div></div>
 <div class="card w6"><h2>Live account (real prices)</h2><div id="c1"></div><div id="c1e" class="empty"></div></div>
@@ -274,6 +280,7 @@ $('book').innerHTML=table(s.book||[],[['Strategy',r=>'<b>'+r.name+'</b><div clas
 ['Trades',r=>r.trades],['Won',r=>r.win_rate!=null?Math.round(r.win_rate*100)+'%':'-'],['Avg R',r=>r.avg_R!=null?(r.avg_R>0?'+':'')+r.avg_R.toFixed(2):'-',r=>cls(r.avg_R||0)]]);
 if(s.curve.length){$('c1e').textContent='';line('c1',[{t:0,v:s.start}].concat(s.curve),'#3fb950',s.start)}else{$('c1e').textContent='No live trades yet. Live trading runs weekdays 9:45 to 15:30.'}
 if(s.practice_curve.length)line('c2',[{t:0,v:0}].concat(s.practice_curve),'#58a6ff',0);else $('c2').innerHTML='<div class="empty">Studying starts outside market hours.</div>';
+const lc=(s.live_charts||[]).map(c=>c.name+c.v).join();if(lc!==window.lastLive){window.lastLive=lc;$('lch').innerHTML=(s.live_charts||[]).length?s.live_charts.map(c=>'<a href="/charts/'+c.name+'?'+c.v+'" target="_blank"><img style="width:100%;border-radius:6px;margin-bottom:10px" src="/charts/'+c.name+'?'+c.v+'"></a>').join(''):'<div class="empty">Charts appear within 5 minutes of the program starting.</div>'}
 const cj=s.charts.join();if(cj!==lastCharts){lastCharts=cj;$('gal').innerHTML=s.charts.length?s.charts.map(c=>'<a href="/charts/'+c+'?'+Date.now()+'" target="_blank"><img src="/charts/'+c+'?'+Date.now()+'" title="'+c+'"></a>').join(''):'<div class="empty">Charts appear after the first trading day.</div>'}
 }catch(e){console.log(e)}}
 const esc=t=>String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');

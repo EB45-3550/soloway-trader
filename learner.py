@@ -72,7 +72,7 @@ def buckets(ctx: dict) -> list[str]:
     ] + [f"{label}: {ctx[key]}" for key, label in (
         ("swing", "price swings"), ("last30", "last 30 min"), ("volume", "volume"),
         ("gap", "opening gap"), ("day_move", "day so far"), ("weekday", "day of week"),
-        ("side", "direction")) if ctx.get(key)]
+        ("side", "direction"), ("pattern", "chart pattern")) if ctx.get(key)]
 
 
 CORE_SETUPS = {"break-and-back", "double-bottom", "double-top", "range-fade"}
@@ -260,10 +260,26 @@ class Learner:
                 self.state["log"].append(f"{total} trades in: strategy '{name}' is now {status} "
                                          f"({n} trades, avg {avg:+.2f}R){why}")
         self.state["strategies"] = new
+        # which stocks each book strategy works on: stop using a strategy on a stock where it
+        # keeps losing (it keeps trading where it wins, so patterns stay on the stocks that suit them)
+        pair = {}
+        for name, ts in by.items():
+            per = {}
+            for t in ts:
+                per.setdefault(t.get("ticker") or t.get("ctx", {}).get("ticker"), []).append(t["R"])
+            for tk, rs in per.items():
+                if len(rs) >= 10 and sum(rs) / len(rs) < -0.25:
+                    pair[f"{name} | {tk}"] = round(sum(rs) / len(rs), 2)
+        oldp = self.state.get("skip_pairs", {})
+        for k in set(pair) - set(oldp):
+            self.state["log"].append(f"{total} trades in: stopped using {k.replace(' | ', ' on ')} (avg {pair[k]:+.2f}R)")
+        self.state["skip_pairs"] = pair
 
-    def strategy_mult(self, setup: str) -> tuple[float, str]:
+    def strategy_mult(self, setup: str, ticker: str | None = None) -> tuple[float, str]:
         if not setup or setup in CORE_SETUPS:
             return 1.0, ""
+        if ticker and f"{setup} | {ticker}" in self.state.get("skip_pairs", {}):
+            return 0.0, f"strategy '{setup}' keeps losing on {ticker}"
         trial_size = min(0.25, self.cfg.get("strategy_book", {}).get("trial_size", 0.25))
         if setup in self.state.get("graveyard", {}):
             return 0.0, f"strategy '{setup}' is in the graveyard"
@@ -292,7 +308,7 @@ class Learner:
 
     # ----- used before every entry
     def adjust(self, ctx: dict) -> tuple[float, str]:
-        smult, swhy = self.strategy_mult(ctx.get("setup"))
+        smult, swhy = self.strategy_mult(ctx.get("setup"), ctx.get("ticker"))
         if smult == 0:
             return 0.0, swhy
         mult, why = 1.0, []

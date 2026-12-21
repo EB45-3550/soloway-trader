@@ -257,6 +257,53 @@ def send_report(cfg, force=False):
 
 # ----------------------------------------------------------------------------- main loop
 
+def chart_name(kind: str, t: str) -> str:
+    return f"{kind}_{t.replace('=', '_').replace('^', '')}.png"
+
+
+def render_charts(cfg, frames: dict, daily: dict, positions: dict | None = None, closed: list | None = None,
+                  with_daily: bool = True):
+    """Soloway-style charts for the live page: 5-minute and daily candles with support and
+    resistance, trend lines, moving averages, Fibonacci, unfilled gaps, chart patterns
+    (flags, double tops/bottoms, triangles, head and shoulders) and the open trade."""
+    out = st.HERE / cfg["charts_dir"]
+    out.mkdir(exist_ok=True)
+    today = datetime.now(ET).strftime("%Y-%m-%d")
+    for t, df in frames.items():
+        try:
+            mine = [c for c in (closed or []) if c["ticker"] == t and c["exit_date"].startswith(today)]
+            name = "Gold (GC=F)" if t == "GC=F" else t
+            st.chart(df, name, out / chart_name("live", t), trades=mine, show_bars=120,
+                     title_extra=f"5-minute  {datetime.now(ET):%a %b %d %H:%M}", position=(positions or {}).get(t))
+        except Exception as e:
+            log(f"chart failed for {t}: {e}")
+    if with_daily:
+        for t, d in daily.items():
+            if t not in frames or d is None or len(d) < 60:
+                continue
+            try:
+                name = "Gold (GC=F)" if t == "GC=F" else t
+                st.chart(st.add_indicators(d), name, out / chart_name("daily", t), show_bars=130,
+                         title_extra="daily", position=(positions or {}).get(t))
+            except Exception as e:
+                log(f"daily chart failed for {t}: {e}")
+
+
+def charts_now(cfg, demo: bool):
+    """Draw the charts once outside market hours, so the live page always has them."""
+    only = cfg.get("live_only", LIVE_ONLY)
+    gold_only = only and datetime.now(ET).strftime("%Y-%m-%d") <= only.get("until", "")
+    names = list(only["markets"]) if gold_only else cfg["watchlist"] + EXTRA_MARKETS
+    frames, daily = {}, {}
+    for t in names:
+        df = get_intraday(t, cfg, demo, 5)
+        if df is not None and len(df) > 80:
+            frames[t] = st.add_indicators(df).tail(300)
+            daily[t] = st.get_data(t, cfg, demo)
+    broker = st.make_broker(cfg)
+    render_charts(cfg, frames, daily, broker.positions, broker.closed)
+
+
 def live_day(cfg, demo: bool) -> Autopilot:
     """Trade live (paper) until the close, then return."""
     ap = Autopilot(cfg, demo, learn_file=LESSONS)
@@ -274,6 +321,7 @@ def live_day(cfg, demo: bool) -> Autopilot:
     m = cfg["intraday"]["bar_minutes"]
     log("Market open: live paper trading started.")
     last_report = time.time()
+    last_daily = 0.0
     while market_open(datetime.now(ET)):
         now = datetime.now(ET)
         frames = {}
@@ -289,6 +337,13 @@ def live_day(cfg, demo: bool) -> Autopilot:
         prices = {t: round(float(df["Close"].iat[-1]), 2) for t, df in frames.items()}
         detail = f"Live paper trading {len(frames)} markets" + (f" - stopped for today: {ap.halted}" if ap.halted else "")
         dashboard.write_status("live", detail, prices)
+        try:
+            render_charts(cfg, frames, ap.daily_frames, ap.broker.positions, ap.broker.closed,
+                          with_daily=time.time() - last_daily > 1800)
+            if time.time() - last_daily > 1800:
+                last_daily = time.time()
+        except Exception as e:
+            log(f"charts failed: {e}")
         if time.time() - last_report > 900:          # send Claude a live report every 15 minutes
             last_report = time.time()
             try:
@@ -336,6 +391,11 @@ def run(cfg, demo: bool = False, max_batches: int | None = None):
     try_update(cfg)
     last_check = time.time()
     log("ALWAYS-ON started. Leave this window open; it keeps your Mac awake. Ctrl+C to stop.")
+    if not market_open(datetime.now(ET)):
+        try:
+            charts_now(cfg, demo)
+        except Exception as e:
+            log(f"charts failed: {e}")
     log(f"Safety: stop <= {ic['max_stop_pct']}% | daily loss limit {ic['daily_loss_limit_pct']}% | "
         f"flat by {ic['flatten_at']} | " + ("Alpaca account" if cfg["broker"] == "alpaca" else "pretend money"))
     batches = 0

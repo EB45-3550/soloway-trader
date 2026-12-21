@@ -594,7 +594,8 @@ def draw_candles(ax, df):
 
 
 def chart(df: pd.DataFrame, ticker: str, out: Path, trades=None, signal: Signal | None = None,
-          show_bars: int = 160, title_extra: str = ""):
+          show_bars: int = 160, title_extra: str = "", patterns: bool = True, position=None,
+          gaps: bool = True):
     d = df.tail(show_bars)
     off = len(df) - len(d)
     fig, (ax, ax2) = plt.subplots(2, 1, figsize=(14, 8), sharex=True,
@@ -602,6 +603,33 @@ def chart(df: pd.DataFrame, ticker: str, out: Path, trades=None, signal: Signal 
     x = draw_candles(ax, d)
     ax.plot(x, d["SMA20"], color="#2b83ba", lw=1.2, label="20 MA")
     ax.plot(x, d["SMA50"], color="#fdae61", lw=1.2, label="50 MA")
+    if len(df) >= 200:
+        ax.plot(x, df["Close"].rolling(200).mean().tail(len(d)), color="#7b3294", lw=1.4, label="200 MA")
+    if gaps:
+        # Soloway: unfilled gaps act like magnets and ceilings; shade them until filled
+        try:
+            from news_outlook import unfilled_gaps
+            for g in unfilled_gaps(df, lookback=len(d)):
+                gi = df.index.get_loc(g["date"]) - off
+                lo, hi = sorted((g["fill"], g["edge"]))
+                ax.add_patch(Rectangle((gi - 0.5, lo), len(d) - gi + 10, hi - lo, color="#fee08b", alpha=0.35, lw=0))
+                ax.text(len(d) + 1, g["fill"], f"gap fill {g['fill']:.2f}", fontsize=7, color="#b8860b", va="center")
+        except Exception:
+            pass
+    if patterns:
+        try:
+            import patterns as pt
+            pt.draw(ax, d, off, pt.find_patterns(df, lookback=len(d)))
+        except Exception:
+            pass
+    if position is not None:
+        ax.axhline(position.entry, color="#08519c", lw=1.2, ls="-.", alpha=0.8)
+        ax.axhline(position.stop, color="#d73027", lw=2)
+        ax.axhline(position.target, color="#1a9850", lw=2)
+        ax.text(len(d) + 1, position.entry, f"{'BUY' if position.side == 'long' else 'SHORT'} {position.entry:.2f}",
+                color="#08519c", fontsize=8, va="center", fontweight="bold")
+        ax.text(len(d) + 1, position.stop, f"stop {position.stop:.2f}", color="#d73027", fontsize=8, va="center")
+        ax.text(len(d) + 1, position.target, f"target {position.target:.2f}", color="#1a9850", fontsize=8, va="center")
     last = len(df) - 1
     atr = df["ATR"].iat[-1]
     highs, lows = pivots(df, 5)

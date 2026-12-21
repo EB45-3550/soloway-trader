@@ -448,6 +448,90 @@ def overnight_range_breakout(df, i, ticker, cfg):
     return None
 
 
+# ----------------------------------------------------------------------------- chart patterns (Soloway-style)
+
+_PAT_CACHE: dict = {}
+
+
+def _patterns_before(df, i, ticker):
+    """Patterns completed up to the bar before i (so bar i can be the breakout bar)."""
+    key = (ticker, df.index[i])
+    if key not in _PAT_CACHE:
+        if len(_PAT_CACHE) > 2000:
+            _PAT_CACHE.clear()
+        import patterns as pt
+        w = df.iloc[max(0, i - 160):i]
+        base = i - len(w)
+        pats = []
+        for p in pt.find_patterns(w, lookback=40):
+            lines = [(a + base, pa, b + base, pb, k) for a, pa, b, pb, k in p["lines"]]
+            pats.append({**p, "lines": lines, "end": p["end"] + base})
+        _PAT_CACHE[key] = pats
+    return _PAT_CACHE[key]
+
+
+def _line_at(line, x):
+    i1, p1, i2, p2, _ = line
+    return p1 if i2 == i1 else p1 + (p2 - p1) * (x - i1) / (i2 - i1)
+
+
+def _pattern_break(df, i, ticker, cfg, wanted: set, label: str):
+    if i < 60:
+        return None
+    c, pc = float(df["Close"].iat[i]), float(df["Close"].iat[i - 1])
+    atr = float(df["ATR"].iat[i])
+    low3, high3 = float(df["Low"].iloc[i - 2:i + 1].min()), float(df["High"].iloc[i - 2:i + 1].max())
+    for p in _patterns_before(df, i, ticker):
+        if p["name"] not in wanted or i - 1 - p["end"] > 8:
+            continue
+        lines = p["lines"]
+        if p["name"] == "bull flag":
+            lv = _line_at(lines[1], i)
+            if c > lv >= pc - 0.1 * atr and _bull(df, i):
+                return _sig(ticker, df, i, label, "long", low3 - 0.05 * atr, lv, ["broke out of a bull flag"])
+        elif p["name"] == "bear flag" and cfg.get("allow_shorts"):
+            lv = _line_at(lines[2], i)
+            if c < lv <= pc + 0.1 * atr and _bear(df, i):
+                return _sig(ticker, df, i, label, "short", high3 + 0.05 * atr, lv, ["broke down out of a bear flag"])
+        elif p["name"] == "double bottom":
+            neck = lines[1][1]
+            if c > neck >= pc and _bull(df, i):
+                return _sig(ticker, df, i, label, "long", low3 - 0.05 * atr, neck, [f"broke the double-bottom neckline {neck:.2f}"])
+        elif p["name"] == "double top" and cfg.get("allow_shorts"):
+            neck = lines[1][1]
+            if c < neck <= pc and _bear(df, i):
+                return _sig(ticker, df, i, label, "short", high3 + 0.05 * atr, neck, [f"broke the double-top neckline {neck:.2f}"])
+        elif p["name"] == "ascending triangle":
+            top = lines[0][1]
+            if c > top >= pc and _bull(df, i):
+                return _sig(ticker, df, i, label, "long", low3 - 0.05 * atr, top, [f"broke the triangle top {top:.2f}"])
+        elif p["name"] == "descending triangle" and cfg.get("allow_shorts"):
+            bot = lines[0][1]
+            if c < bot <= pc and _bear(df, i):
+                return _sig(ticker, df, i, label, "short", high3 + 0.05 * atr, bot, [f"broke the triangle bottom {bot:.2f}"])
+        elif p["name"] == "head and shoulders" and cfg.get("allow_shorts"):
+            neck = _line_at(lines[2], i)
+            if c < neck <= pc + 0.1 * atr and _bear(df, i):
+                return _sig(ticker, df, i, label, "short", high3 + 0.05 * atr, neck, ["broke the head-and-shoulders neckline"])
+    return None
+
+
+def flag_break(df, i, ticker, cfg):
+    return _pattern_break(df, i, ticker, cfg, {"bull flag", "bear flag"}, "flag breakout")
+
+
+def double_break(df, i, ticker, cfg):
+    return _pattern_break(df, i, ticker, cfg, {"double top", "double bottom"}, "double top/bottom break")
+
+
+def triangle_break(df, i, ticker, cfg):
+    return _pattern_break(df, i, ticker, cfg, {"ascending triangle", "descending triangle"}, "triangle breakout")
+
+
+def hs_break(df, i, ticker, cfg):
+    return _pattern_break(df, i, ticker, cfg, {"head and shoulders"}, "head and shoulders break")
+
+
 BOOK: list[Strategy] = [
     Strategy("opening-range breakout", "Toby Crabel, 'Day Trading with Short Term Price Patterns'",
              "trade the first break of the first 30 minutes' high or low", opening_range_breakout),
@@ -478,6 +562,15 @@ BOOK: list[Strategy] = [
              "a fear spike marks a likely low; buy when it fades", vix_fix_bottom),
     Strategy("Bollinger + RSI (ChartArt)", "TradingView: Bollinger + RSI Double Strategy by ChartArt",
              "buy back inside the lower band when RSI is oversold, and the mirror for shorts", bollinger_rsi),
+    # chart patterns, as Gareth Soloway draws them
+    Strategy("flag breakout", "classic chart pattern (Gareth Soloway, Thomas Bulkowski's Encyclopedia of Chart Patterns)",
+             "after a sharp move and a tight pause, trade the break out of the flag", flag_break),
+    Strategy("double top/bottom break", "classic chart pattern (Bulkowski)",
+             "trade the break of the neckline after a double top or double bottom", double_break),
+    Strategy("triangle breakout", "classic chart pattern (Bulkowski)",
+             "flat top with higher lows breaks up; flat bottom with lower highs breaks down", triangle_break),
+    Strategy("head and shoulders break", "classic chart pattern (Bulkowski)",
+             "sell when price breaks the neckline of a head and shoulders", hs_break),
     # gold
     Strategy("overnight range breakout (gold)", "gold traders' Asian/London range breakout (MQL5 community, TradingView 'Gold Asia Session Breakout')",
              "mark gold's overnight range, trade the first clean break of it after the New York open", overnight_range_breakout),
