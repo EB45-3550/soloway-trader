@@ -63,6 +63,8 @@ MACRO_QUERIES = ["stock market today", "Federal Reserve interest rates", "inflat
 
 # ----------------------------------------------------------------------------- fetching
 
+NEWS_QUERY = {"GC=F": "gold price", "SI=F": "silver price", "CL=F": "oil price"}
+
 def _google_news(query: str, limit: int = 12) -> list[dict]:
     import requests
     url = f"https://news.google.com/rss/search?q={quote_plus(query)}+when:7d&hl=en-US&gl=US&ceid=US:en"
@@ -116,7 +118,8 @@ def fetch_news(ticker: str, demo: bool = False) -> list[dict]:
     if demo:
         return demo_news(ticker)
     items = []
-    for fn in (lambda: _yahoo_news(ticker), lambda: _google_news(f"{ticker} stock")):
+    query = NEWS_QUERY.get(ticker, f"{ticker} stock")
+    for fn in (lambda: _yahoo_news(ticker), lambda: _google_news(query)):
         try:
             items += fn()
         except Exception:

@@ -75,6 +75,63 @@ def _book(lessons: dict) -> list:
     return rows
 
 
+# ----------------------------------------------------------------------------- news
+
+_NEWS = {"t": 0.0, "busy": False, "data": {"updated": "", "groups": []}}
+
+
+def _refresh_news():
+    import news_outlook as no
+    cfg = _load("config.json", {})
+    acct = _load(cfg.get("state_file", "paper_account.json"), {"positions": {}})
+    try:
+        import always_on
+        only = cfg.get("live_only", always_on.LIVE_ONLY)
+        gold_only = bool(only) and datetime.now(ET).strftime("%Y-%m-%d") <= only.get("until", "")
+    except Exception:
+        gold_only = False
+    names = ["GC=F"] + list(acct.get("positions", {}))
+    if not gold_only:
+        names += cfg.get("watchlist", [])
+    groups = []
+
+    def add(label, items):
+        if not items:
+            return
+        sm = no.summarize_news(items)
+        rows = sorted(sm["items"], key=lambda x: str(x.get("time") or ""), reverse=True)[:6]
+        groups.append({"name": label, "label": sm["label"], "high_impact": sm["high_impact"],
+                       "items": [{"title": r["title"], "source": str(r.get("source") or ""), "link": r.get("link"),
+                                  "time": str(r.get("time") or "")[:16], "score": r["score"]} for r in rows]})
+    try:
+        add("Whole market (Fed, inflation, jobs, tariffs)", no.fetch_macro_news())
+    except Exception:
+        pass
+    for t in dict.fromkeys(names):
+        try:
+            add("Gold" if t == "GC=F" else t, no.fetch_news(t))
+        except Exception:
+            pass
+    groups.sort(key=lambda g: (g["name"] != "Gold", not g["name"].startswith("Whole")))
+    _NEWS["data"] = {"updated": datetime.now(ET).strftime("%H:%M"), "groups": groups}
+
+
+def news_state() -> dict:
+    """Latest headlines, refreshed in the background every 15 minutes."""
+    import threading
+    import time as _t
+    if not _NEWS["busy"] and _t.time() - _NEWS["t"] > 900:
+        _NEWS["busy"], _NEWS["t"] = True, _t.time()
+
+        def run():
+            try:
+                _refresh_news()
+            finally:
+                _NEWS["busy"] = False
+        threading.Thread(target=run, daemon=True).start()
+    return {**_NEWS["data"], "loading": _NEWS["busy"]}
+
+
 def state() -> dict:
     cfg = _load("config.json", {})
     start = cfg.get("starting_cash", 25000)
@@ -176,6 +233,7 @@ th{color:var(--mute);font-weight:500;font-size:12px}.up{color:var(--up)}.dn{colo
 <div class="card k"><div class="l">Practice trades learned</div><div class="v" id="prac">-</div><div class="sub" id="studied"></div></div>
 <div class="card k"><div class="l">Safety</div><div class="sub" id="safety" style="margin-top:6px"></div></div>
 <div class="card w12"><h2>Open trades</h2><div id="pos"></div></div>
+<div class="card w12"><h2>News <span class="sub" id="newsupd"></span></h2><div id="news"><div class="empty">Loading headlines...</div></div></div>
 <div class="card w6"><h2>Live account (real prices)</h2><div id="c1"></div><div id="c1e" class="empty"></div></div>
 <div class="card w6"><h2>Practice results (total R, all study trades)</h2><div id="c2"></div></div>
 <div class="card w6"><h2>Today's trades</h2><div id="todays"></div></div>
@@ -218,7 +276,16 @@ if(s.curve.length){$('c1e').textContent='';line('c1',[{t:0,v:s.start}].concat(s.
 if(s.practice_curve.length)line('c2',[{t:0,v:0}].concat(s.practice_curve),'#58a6ff',0);else $('c2').innerHTML='<div class="empty">Studying starts outside market hours.</div>';
 const cj=s.charts.join();if(cj!==lastCharts){lastCharts=cj;$('gal').innerHTML=s.charts.length?s.charts.map(c=>'<a href="/charts/'+c+'?'+Date.now()+'" target="_blank"><img src="/charts/'+c+'?'+Date.now()+'" title="'+c+'"></a>').join(''):'<div class="empty">Charts appear after the first trading day.</div>'}
 }catch(e){console.log(e)}}
-tick();setInterval(tick,5000);
+const esc=t=>String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+async function news(){try{const n=await (await fetch('/api/news')).json();
+$('newsupd').textContent=n.updated?'updated '+n.updated+' (every 15 min)':'';
+if(!n.groups.length){$('news').innerHTML='<div class="empty">'+(n.loading?'Loading headlines...':'No headlines found.')+'</div>';return}
+$('news').innerHTML=n.groups.map(g=>'<div style="margin-bottom:12px"><b>'+esc(g.name)+'</b> <span class="tag">'+esc(g.label)+'</span>'
++(g.high_impact.length?' <span class="tag dn">big news: '+esc(g.high_impact.join(', '))+'</span>':'')
++g.items.map(i=>'<div class="sub" style="margin-top:4px"><span class="'+(i.score>0?'up':i.score<0?'dn':'')+'">'+(i.score>0?'+':i.score<0?'&minus;':'&bull;')+'</span> '
++(i.link&&/^https?:/.test(i.link)?'<a href="'+esc(i.link)+'" target="_blank" rel="noopener" style="color:inherit">'+esc(i.title)+'</a>':esc(i.title))
++' <span style="opacity:.6">'+esc(i.source)+' '+esc(i.time.slice(5,16))+'</span></div>').join('')+'</div>').join('')}catch(e){console.log(e)}}
+tick();setInterval(tick,5000);news();setInterval(news,60000);
 </script></body></html>"""
 
 
@@ -237,6 +304,11 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?")[0]
         if path in ("/", "/index.html"):
             return self._send(200, PAGE.encode(), "text/html; charset=utf-8")
+        if path == "/api/news":
+            try:
+                return self._send(200, json.dumps(news_state(), default=str).encode(), "application/json")
+            except Exception as e:
+                return self._send(500, json.dumps({"error": str(e)}).encode(), "application/json")
         if path == "/api/state":
             try:
                 return self._send(200, json.dumps(state(), default=str).encode(), "application/json")
