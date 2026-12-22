@@ -1,0 +1,26 @@
+AGREEMENT YARDSTICK (2026-12-22 17:11)
+Did trades do better when other strategies pointed the same way within about 10 minutes?
+A gap counts only if luck alone explains it less than 1% of the time AND it holds in both halves.
+
+OLDER days:
+  alone          1775 trades, won  42%, avg -0.092R
+  same family     420 trades, won  49%, avg +0.007R   vs alone: +0.099R, luck chance 0.046
+  other family    837 trades, won  53%, avg +0.096R   vs alone: +0.188R, luck chance 0.000
+  conflict       1240 trades, won  42%, avg -0.125R   vs alone: -0.033R, luck chance 0.344
+
+NEWER days (from 2026-11-12):
+  alone          1723 trades, won  44%, avg -0.109R
+  same family     338 trades, won  44%, avg -0.075R   vs alone: +0.034R, luck chance 0.520
+  other family    654 trades, won  43%, avg -0.127R   vs alone: -0.018R, luck chance 0.658
+  conflict       1082 trades, won  42%, avg -0.133R   vs alone: -0.024R, luck chance 0.500
+
+ALL:
+  alone          3498 trades, won  43%, avg -0.100R
+  same family     758 trades, won  47%, avg -0.030R   vs alone: +0.071R, luck chance 0.050
+  other family   1491 trades, won  48%, avg -0.002R   vs alone: +0.099R, luck chance 0.000
+  conflict       2322 trades, won  42%, avg -0.129R   vs alone: -0.028R, luck chance 0.255
+
+VERDICT:
+  same family: no reliable difference from trading alone
+  other family: no reliable difference from trading alone
+  conflict: no reliable difference from trading alone
