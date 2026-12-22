@@ -519,6 +519,24 @@ def try_update(cfg) -> None:
         sys.exit(3)                                     # the "0 Always On" window restarts it
 
 
+def random_yardstick(cfg):
+    """Once each evening: compare every strategy with random entries (measuring only)."""
+    mark = st.HERE / "benchmark.txt"
+    today = datetime.now(ET).strftime("%Y-%m-%d")
+    if mark.exists() and today in mark.read_text()[:60]:
+        return
+    try:
+        import benchmark
+        log("Comparing each strategy with random entries...")
+        watchdog.beat("random yardstick")
+        benchmark.run(cfg)
+        if cfg.get("github_token"):
+            import report_upload
+            report_upload._put(cfg, "reports/random_benchmark.txt", mark.read_bytes(), "Random-entry yardstick from the Mac")
+    except Exception as e:
+        log(f"Random-entry comparison failed: {e}")
+
+
 def run(cfg, demo: bool = False, max_batches: int | None = None):
     ic = cfg["intraday"]
     apm.LOG_FILE = LOG
@@ -560,6 +578,8 @@ def run(cfg, demo: bool = False, max_batches: int | None = None):
                 continue
             n = study_batch(cfg, demo) or lab_batch(cfg, demo)
             batches += 1
+            if not demo and not market_open(now) and now.hour >= 17:
+                random_yardstick(cfg)
             if n:
                 write_report(cfg, None)
             else:

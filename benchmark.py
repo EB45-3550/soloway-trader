@@ -1,0 +1,123 @@
+"""
+Random-entry yardstick: does each strategy pick better moments than chance?
+
+For every past trade it knows (lessons.json) whose day still has 5-minute data, it replays
+the trade's entry and 20 random entries on the same stock and day, with the same side, the
+same stop size, a target at 2x the stop, and the same 15:50 exit. Both use the same simple
+exit, so only the choice of entry moment is compared. A strategy "beats random" only if its
+edge over the random entries is bigger than luck would explain, after allowing for the fact
+that many strategies are being compared at once (Benjamini-Hochberg, 5% false-discovery rate).
+
+This only measures; it changes nothing in the trading. Run: python3 benchmark.py
+Writes benchmark.txt (and the Mac uploads it as reports/random_benchmark.txt).
+"""
+from __future__ import annotations
+
+import json
+import math
+import random
+from collections import defaultdict
+from datetime import datetime
+
+import soloway_trader as st
+
+HERE = st.HERE
+RANDOM_PER_TRADE = 20
+
+
+def _sim(day_bars, k, side, stop_pct):
+    """R result of entering at the close of bar k, stop stop_pct%, target 2R, out at 15:50."""
+    entry = float(day_bars["Close"].iat[k])
+    dist = entry * stop_pct / 100
+    if dist <= 0:
+        return None
+    sgn = 1 if side == "long" else -1
+    stop, target = entry - sgn * dist, entry + sgn * 2 * dist
+    hm = day_bars.index.strftime("%H:%M")
+    for j in range(k + 1, len(day_bars)):
+        hi, lo = float(day_bars["High"].iat[j]), float(day_bars["Low"].iat[j])
+        if (lo <= stop) if sgn > 0 else (hi >= stop):
+            return -1.0
+        if (hi >= target) if sgn > 0 else (lo <= target):
+            return 2.0
+        if hm[j] >= "15:50":
+            return (float(day_bars["Close"].iat[j]) - entry) * sgn / dist
+    return (float(day_bars["Close"].iat[-1]) - entry) * sgn / dist
+
+
+def run(cfg=None, demo=False, out="benchmark.txt") -> str:
+    from autopilot import get_intraday
+    cfg = cfg or st.load_config()
+    trades = json.loads((HERE / "lessons.json").read_text()).get("trades", [])
+    by_t = defaultdict(list)
+    for t in trades:
+        by_t[t["ticker"]].append(t)
+    rng = random.Random(7)
+    rows = defaultdict(list)                     # strategy -> [(actual R, mean random R)]
+    try:
+        import watchdog
+    except Exception:
+        watchdog = None
+    for ticker, ts in by_t.items():
+        if watchdog:
+            watchdog.beat("random yardstick")
+        df = get_intraday(ticker, cfg, demo, 59)
+        if df is None or not len(df):
+            continue
+        days = {d: g for d, g in df.groupby(df.index.date)}
+        for t in ts:
+            try:
+                when = datetime.strptime(t["entry_date"][:16], "%Y-%m-%d %H:%M")
+            except Exception:
+                continue
+            g = days.get(when.date())
+            if g is None or len(g) < 40:
+                continue
+            hm = list(g.index.strftime("%H:%M"))
+            k = next((i for i, h in enumerate(hm) if h >= when.strftime("%H:%M")), None)
+            stop_pct = float(t.get("ctx", {}).get("stop_pct") or 0.5)
+            if k is None:
+                continue
+            a = _sim(g, k, t["side"], stop_pct)
+            pool = [i for i, h in enumerate(hm) if "09:45" <= h <= "15:30"]
+            rs = [_sim(g, i, t["side"], stop_pct) for i in rng.sample(pool, min(RANDOM_PER_TRADE, len(pool)))]
+            rs = [r for r in rs if r is not None]
+            if a is None or not rs:
+                continue
+            rows[t["setup"]].append((a, sum(rs) / len(rs)))
+    res = []
+    for s, v in rows.items():
+        n = len(v)
+        d = [a - r for a, r in v]
+        m = sum(d) / n
+        sd = math.sqrt(sum((x - m) ** 2 for x in d) / (n - 1)) if n > 1 else 0
+        z = m / (sd / math.sqrt(n)) if sd > 0 else 0
+        p = 0.5 * math.erfc(z / math.sqrt(2))                # chance luck alone gives an edge this big
+        res.append({"strategy": s, "n": n, "actual": sum(a for a, _ in v) / n,
+                    "random": sum(r for _, r in v) / n, "edge": m, "p": p})
+    res.sort(key=lambda r: r["p"])
+    tested = [r for r in res if r["n"] >= 30]
+    # Benjamini-Hochberg: allow for many strategies being compared at once
+    cutoff = 0
+    for i, r in enumerate(tested, 1):
+        if r["p"] <= 0.05 * i / len(tested):
+            cutoff = i
+    for i, r in enumerate(tested, 1):
+        r["beats"] = i <= cutoff and r["edge"] > 0
+    lines = [f"RANDOM-ENTRY YARDSTICK ({datetime.now():%Y-%m-%d %H:%M})",
+             "Same stock, day, side and stop; target 2x stop; out at 15:50. Only the entry moment differs.",
+             f"{'strategy':34} {'trades':>6} {'strategy R':>10} {'random R':>9} {'edge':>7} {'luck p':>7}  verdict"]
+    for r in res:
+        verdict = ("BEATS RANDOM" if r.get("beats") else "no better than random") if r["n"] >= 30 else "too few trades"
+        if r["n"] >= 30 and r["edge"] < 0 and r["p"] > 0.95:
+            verdict = "WORSE than random"
+        lines.append(f"{r['strategy'][:34]:34} {r['n']:>6} {r['actual']:>+10.3f} {r['random']:>+9.3f} "
+                     f"{r['edge']:>+7.3f} {r['p']:>7.3f}  {verdict}")
+    text = "\n".join(lines)
+    (HERE / out).write_text(text)
+    return text
+
+
+if __name__ == "__main__":
+    import sys
+    print(run(demo="--demo" in sys.argv))
