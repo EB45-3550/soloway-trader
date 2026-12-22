@@ -1,47 +1,47 @@
-SOLOWAY TRADER REPORT - Tuesday December 22, 2026 14:40 New York time
+SOLOWAY TRADER REPORT - Tuesday December 22, 2026 15:00 New York time
 ======================================================================
 
 LIVE PAPER TRADING (real prices, pretend money)
-  Account value: $100,014.41  (+0.00% since start), including open trades worth $5,044.98
-    AMD open trade: now 473.61, profit/loss so far -0.28
-    PANW open trade: now 493.20, profit/loss so far +0.50
-    TTWO open trade: now 212.73, profit/loss so far -0.16
-    SNDK open trade: now 86.43, profit/loss so far -0.34
-    CIEN open trade: now 273.92, profit/loss so far +1.21
-    KLAC open trade: now 138.84, profit/loss so far -1.27
-    AVGO open trade: now 388.23, profit/loss so far +0.06
-    TSLA open trade: now 392.97, profit/loss so far -0.08
-    BE open trade: now 205.05, profit/loss so far -0.28
-    COIN open trade: now 94.12, profit/loss so far -0.06
-  Live trades: 15, won 9, total P&L +2.27
+  Account value: $100,007.28  (-0.01% since start), including open trades worth $4,073.37
+    PANW open trade: now 492.11, profit/loss so far -0.59
+    TTWO open trade: now 212.07, profit/loss so far +1.16
+    SNDK open trade: now 85.53, profit/loss so far +1.58
+    CIEN open trade: now 272.73, profit/loss so far -1.17
+    KLAC open trade: now 138.29, profit/loss so far +0.93
+    AVGO open trade: now 387.52, profit/loss so far -0.65
+    TSLA open trade: now 391.75, profit/loss so far -1.30
+    COIN open trade: now 93.94, profit/loss so far +0.48
+    AMD open trade: now 470.33, profit/loss so far -0.09
+    WDC open trade: now 348.04, profit/loss so far -0.07
+  Live trades: 17, won 9, total P&L -6.25
   Last 5 trading days:
     2026-12-21: 1 trades, 0 won, P&L -1.43
-    2026-12-22: 14 trades, 9 won, P&L +3.70
-  Practice account on live prices today (takes every setup, quarter size, to learn faster): 107 trades, 46 won, -10.7R, 7 open
+    2026-12-22: 16 trades, 9 won, P&L -4.82
+  Practice account on live prices today (takes every setup, quarter size, to learn faster): 108 trades, 47 won, -9.8R, 6 open
   Open now:
-    AMD: long 1 @ 473.89, stop 471.52, target 478.63 (flag breakout, since 14:30)
     PANW: long 1 @ 492.70, stop 490.24, target 497.63 (RSI-2 dip buy, since 14:30)
     TTWO: short 2 @ 212.65, stop 213.72, target 210.53 (Bollinger + RSI (ChartArt), since 14:30)
-    SNDK: short 3 @ 86.32, stop 86.75, target 85.45 (RSI-2 dip buy, since 14:35)
+    SNDK: short 2 @ 86.32, stop 86.32, target 85.45 (RSI-2 dip buy, since 14:35)
     CIEN: long 2 @ 273.31, stop 271.95, target 276.05 (flag breakout, since 14:35)
     KLAC: short 4 @ 138.52, stop 139.21, target 137.14 (RSI-2 dip buy, since 14:35)
     AVGO: long 1 @ 388.17, stop 386.23, target 392.05 (flag breakout, since 14:35)
     TSLA: long 1 @ 393.05, stop 391.08, target 396.98 (channel breakout (Turtle), since 14:40)
-    BE: long 6 @ 205.10, stop 204.07, target 207.15 (flag breakout, since 14:40)
     COIN: short 3 @ 94.10, stop 94.57, target 93.16 (range-fade, since 14:40)
+    AMD: short 1 @ 470.24, stop 472.59, target 465.53 (SuperTrend flip, since 15:00)
+    WDC: short 1 @ 347.97, stop 349.71, target 344.49 (inside-bar breakout, since 15:00)
   Latest activity:
-    [2026-12-22 14:35] AVGO: strategy 'flag breakout' is on trial: quarter size
-    [2026-12-22 14:35] AVGO: BUY 1 @ 388.17 (flag breakout)  stop 386.23 (-0.50%)  target 392.05 (+1.00%)  max loss $1.94 = 0.00% of account
-    [2026-12-22 14:30] PRACTICE ACN: target - sold 2 @ 220.04  P&L +4.45
-    [2026-12-22 14:40] TSLA: strategy 'channel breakout (Turtle)' is on trial: quarter size
-    [2026-12-22 14:40] TSLA: BUY 1 @ 393.05 (channel breakout (Turtle))  stop 391.08 (-0.50%)  target 396.98 (+1.00%)  max loss $1.97 = 0.00% of account
-    [2026-12-22 14:40] BE: strategy 'flag breakout' is on trial: quarter size
-    [2026-12-22 14:40] BE: BUY 6 @ 205.10 (flag breakout)  stop 204.07 (-0.50%)  target 207.15 (+1.00%)  max loss $6.15 = 0.01% of account
-    [2026-12-22 14:40] COIN: strategy 'range-fade' is on trial: quarter size
-    [2026-12-22 14:40] COIN: SELL SHORT 3 @ 94.10 (range-fade)  stop 94.57 (-0.50%)  target 93.16 (+1.00%)  max loss $1.41 = 0.00% of account
-    [2026-12-22 14:35] PRACTICE AVGO: partial at 1R - sold 1 @ 388.39  P&L +1.93
-    [2026-12-22 14:35] PRACTICE NVDA: why it lost: went nowhere and was closed by the time stop: setup had no momentum; the overall market was in a downtrend / high
     [2026-12-22 14:35] PRACTICE NVDA: time stop - sold 5 @ 135.55  P&L -0.98
+    [2026-12-22 14:40] Report sent to GitHub.
+    [2026-12-22 14:45] AMD: why it lost: the overall market was in a downtrend / high-risk mode; news was negative or high-impact when it entered; lower-quality B-s
+    [2026-12-22 14:45] AMD: stop - sold 1 @ 471.52  P&L -2.37
+    [2026-12-22 14:45] SNDK: partial at 1R - sold 1 @ 85.89  P&L +0.43
+    [2026-12-22 14:45] BE: why it lost: stopped out within 2 bars: entry too early or stop inside normal noise; bought after the move was already stretched (RSI abo
+    [2026-12-22 14:45] BE: stop - sold 6 @ 204.07  P&L -6.15
+    [2026-12-22 15:00] AMD: strategy 'SuperTrend flip' is on trial: quarter size
+    [2026-12-22 15:00] AMD: SELL SHORT 1 @ 470.24 (SuperTrend flip)  stop 472.59 (-0.50%)  target 465.53 (+1.00%)  max loss $2.35 = 0.00% of account
+    [2026-12-22 15:00] WDC: test trade at quarter size for retired strategy 'inside-bar breakout'
+    [2026-12-22 15:00] WDC: SELL SHORT 1 @ 347.97 (inside-bar breakout)  stop 349.71 (-0.50%)  target 344.49 (+1.00%)  max loss $1.74 = 0.00% of account
+    [2026-12-22 14:55] PRACTICE TSLA: trail/breakeven stop - sold 1 @ 391.68  P&L +1.58
   Setups seen but passed over on 2026-12-22 (count of 5-minute checks):
     SPY:   1x setup found, but position size came out to zero shares
     SPY:   1x setup found, but skipped: strategy 'trend pullback (Holy Grail)' is retired (it kept losing)
@@ -67,10 +67,12 @@ LIVE PAPER TRADING (real prices, pretend money)
     INTC:   4x setup found, but it needed a stop wider than your 0.5% cap
     STX:   3x setup found, but it needed a stop wider than your 0.5% cap
     STX:   1x setup found, but skipped: strategy 'RSI-2 dip buy' is retired (it kept losing)
+    STX:   1x setup found, but skipped: strategy 'Williams VIX Fix bottom' is in the graveyard
     DELL:   2x setup found, but it went against the daily trend
     DELL:   1x setup found, but it needed a stop wider than your 0.5% cap
     DELL:   1x setup found, but the daily discipline rules said no (flag breakout benched for 2026-12 after 3 straight losses)
     LRCX:   2x setup found, but it needed a stop wider than your 0.5% cap
+    LRCX:   1x setup found, but skipped: strategy 'WaveTrend (LazyBear)' is in the graveyard
     ON:   2x setup found, but it needed a stop wider than your 0.5% cap
     ON:   1x setup found, but skipped: strategy 'Williams VIX Fix bottom' is in the graveyard
     ON:   1x setup found, but the daily discipline rules said no (flag breakout benched for 2026-12 after 3 straight losses)
@@ -78,9 +80,9 @@ LIVE PAPER TRADING (real prices, pretend money)
     VRT:   2x setup found, but it needed a stop wider than your 0.5% cap
     AAPL:   7x setup found, but it went against the daily trend
     AAPL:   4x setup found, but skipped: strategy 'gap fade' is in the graveyard
+    AAPL:   2x setup found, but skipped: strategy 'MACD trend cross' is retired (it kept losing)
     AAPL:   1x setup found, but skipped: strategy 'WaveTrend (LazyBear)' is in the graveyard
     AAPL:   1x setup found, but position size came out to zero shares
-    AAPL:   1x setup found, but skipped: strategy 'MACD trend cross' is retired (it kept losing)
     META:   2x setup found, but it went against the daily trend
     META:   1x setup found, but skipped: strategy 'break-and-back' is retired (it kept losing)
     META:   1x setup found, but skipped: strategy 'Williams VIX Fix bottom' is in the graveyard
@@ -101,6 +103,7 @@ LIVE PAPER TRADING (real prices, pretend money)
     FFIV:   2x setup found, but it needed a stop wider than your 0.5% cap
     MSFT:   9x setup found, but it went against the daily trend
     MSFT:   1x setup found, but position size came out to zero shares
+    MSFT:   1x setup found, but an unfilled gap sat in the way (ceiling)
     BE:   3x setup found, but it needed a stop wider than your 0.5% cap
     BE:   1x setup found, but skipped: strategy 'RSI-2 dip buy' is retired (it kept losing)
     OKTA:   2x setup found, but skipped: strategy 'Williams VIX Fix bottom' is in the graveyard
@@ -120,6 +123,7 @@ LIVE PAPER TRADING (real prices, pretend money)
     AVGO:   1x setup found, but it needed a stop wider than your 0.5% cap
     SMCI:   3x setup found, but it needed a stop wider than your 0.5% cap
     SMCI:   1x setup found, but skipped: strategy 'break-and-back' is retired (it kept losing)
+    SMCI:   1x setup found, but skipped: strategy 'inside-bar breakout' is retired (it kept losing)
     ANET:   4x setup found, but it went against the daily trend
     ANET:   1x setup found, but skipped: strategy 'Williams VIX Fix bottom' is in the graveyard
     KLAC:   1x setup found, but it needed a stop wider than your 0.5% cap
@@ -129,51 +133,53 @@ LIVE PAPER TRADING (real prices, pretend money)
     AXON:   2x setup found, but it went against the daily trend
     AXON:   1x setup found, but skipped: strategy 'RSI-2 dip buy' is retired (it kept losing)
     TSLA:   2x setup found, but it went against the daily trend
-    ACN:   2x setup found, but it went against the daily trend
+    ACN:   3x setup found, but it went against the daily trend
     TTWO:   1x setup found, but skipped: strategy 'trend pullback (Holy Grail)' is retired (it kept losing)
     CRWD:   2x setup found, but skipped: strategy 'break-and-back' is retired (it kept losing)
-    FTNT:   1x setup found, but it went against the daily trend
+    FTNT:   2x setup found, but it went against the daily trend
     FTNT:   1x setup found, but skipped: strategy 'break-and-back' is retired (it kept losing)
     AMZN:   2x setup found, but skipped: strategy 'Williams VIX Fix bottom' is in the graveyard
     AMZN:   1x setup found, but skipped: strategy 'break-and-back' keeps losing on AMZN
     AMZN:   1x setup found, but skipped: strategy 'inside-bar breakout' is retired (it kept losing)
     NVDA:   1x setup found, but it went against the daily trend
+    NVDA:   1x setup found, but skipped: strategy 'inside-bar breakout' is retired (it kept losing)
+    GOOGL:   2x setup found, but it went against the daily trend
 
 DAILY SCORECARD (win rate, and average result per trade in R; the 5-day trend should rise)
   Main $100,000 account:
     2026-12-21:    1 trades  won   0%  avg -0.79R   | 5-day: won 0%, avg -0.79R
-    2026-12-22:   14 trades  won  64%  avg +0.24R   | 5-day: won 60%, avg +0.17R
+    2026-12-22:   16 trades  won  56%  avg +0.08R   | 5-day: won 53%, avg +0.03R
   Practice account (every setup, live prices):
-    2026-12-22:  106 trades  won  43%  avg -0.10R   | 5-day: won 43%, avg -0.10R
+    2026-12-22:  107 trades  won  43%  avg -0.10R   | 5-day: won 43%, avg -0.10R
 
 STUDYING PAST CHARTS: 41 stocks studied so far
 
-LEARNING REPORT - 3115 trades studied
+LEARNING REPORT - 3118 trades studied
 
-Why the 1683 losing trades lost (a trade can have several reasons):
-  1422x  lower-quality B-setup (no extra confluence)
-  909x  the overall market was in a downtrend / high-risk mode
-  533x  entry was far from the level, so the stop had to sit far away
-  406x  went nowhere and was closed by the time stop: setup had no momentum
+Why the 1686 losing trades lost (a trade can have several reasons):
+  1425x  lower-quality B-setup (no extra confluence)
+  912x  the overall market was in a downtrend / high-risk mode
+  534x  entry was far from the level, so the stop had to sit far away
+  407x  went nowhere and was closed by the time stop: setup had no momentum
   299x  entered in the first 30 minutes, when moves are erratic
   263x  entered late in the day with little time to work
   260x  was up at least half the risk, then reversed to the stop: should have locked gains sooner
-  211x  stopped out within 2 bars: entry too early or stop inside normal noise
-  100x  bought after the move was already stretched (RSI above 65)
+  212x  stopped out within 2 bars: entry too early or stop inside normal noise
+  101x  bought after the move was already stretched (RSI above 65)
    34x  ordinary loss - setup just did not work
-    5x  news was negative or high-impact when it entered
+    6x  news was negative or high-impact when it entered
 
 Scorecard by situation (worst first):
                                                   trades  win_rate  avg_R
 bucket                                                                   
 stock: LITE                                            4      0.00  -1.00
+chart pattern: double bottom, head and shoulders       1      0.00  -1.00
+stock: HPE                                             2      0.00  -1.00
+chart pattern: bear flag, double bottom                1      0.00  -1.00
+stock: KLAC                                            2      0.00  -1.00
+chart pattern: descending triangle                     3      0.00  -1.00
 stock: AXON                                            1      0.00  -1.00
 stock: CIEN                                            3      0.00  -1.00
-chart pattern: bear flag, double bottom                1      0.00  -1.00
-stock: HPE                                             2      0.00  -1.00
-chart pattern: descending triangle                     3      0.00  -1.00
-stock: KLAC                                            2      0.00  -1.00
-chart pattern: double bottom, head and shoulders       1      0.00  -1.00
 stock: VRT                                             2      0.00  -0.84
 stock: ON                                              5      0.20  -0.71
 stock: DELL                                            5      0.20  -0.68
@@ -194,7 +200,7 @@ Strategy book (ideas from other traders, tested on practice charts):
       from institutional / professional day-trader practice: price crossing back over the volume-weighted average price shows who is in control
   trend pullback (Holy Grail)    retired      199 trades  won 45%  avg -0.00R  | works on 45% of 31 stocks | new days: 8 trades -0.36R
       from Linda Bradford Raschke, 'Street Smarts': in a strong trend, buy the first pullback to the 20 EMA
-  RSI-2 dip buy                  retired      265 trades  won 46%  avg -0.05R  | works on 53% of 36 stocks | new days: 43 trades -0.20R
+  RSI-2 dip buy                  retired      266 trades  won 46%  avg -0.05R  | works on 53% of 36 stocks | new days: 44 trades -0.20R
       from Larry Connors, 'Short Term Trading Strategies That Work': short sharp dips inside an uptrend tend to bounce
   Bollinger squeeze breakout     retired       53 trades  won 34%  avg -0.26R  | works on 33% of 6 stocks | new days: 0 trades +0.00R
       from John Bollinger, 'Bollinger on Bollinger Bands': quiet periods are followed by big moves; trade the break out of the squeeze
@@ -216,7 +222,7 @@ Strategy book (ideas from other traders, tested on practice charts):
       from TradingView: CM_Williams_Vix_Fix by ChrisMoody (Larry Williams): a fear spike marks a likely low; buy when it fades
   Bollinger + RSI (ChartArt)     retired      232 trades  won 49%  avg -0.01R  | works on 53% of 30 stocks | new days: 7 trades -0.25R
       from TradingView: Bollinger + RSI Double Strategy by ChartArt: buy back inside the lower band when RSI is oversold, and the mirror for shorts
-  flag breakout                  on trial     185 trades  won 49%  avg +0.01R  | works on 48% of 23 stocks | new days: 23 trades -0.16R
+  flag breakout                  on trial     187 trades  won 48%  avg -0.00R  | works on 43% of 23 stocks | new days: 25 trades -0.23R
       from classic chart pattern (Gareth Soloway, Thomas Bulkowski's Encyclopedia of Chart Patterns): after a sharp move and a tight pause, trade the break out of the flag
   double top/bottom break        on trial      61 trades  won 49%  avg -0.01R  | works on 33% of 9 stocks | new days: 1 trades +0.83R
       from classic chart pattern (Bulkowski): trade the break of the neckline after a double top or double bottom
