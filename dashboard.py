@@ -244,7 +244,7 @@ th{color:var(--mute);font-weight:500;font-size:12px}.up{color:var(--up)}.dn{colo
 <span style="flex:1"></span><span class="sub">Pretend money &middot; updates every 5 s &middot; <span id="now"></span></span></header>
 <main>
 <div class="card w12" style="border-color:#58a6ff"><h2>Live trades - open now</h2><div id="pos"></div><h2 style="margin-top:14px">Live trades - finished today</h2><div id="todays"></div></div>
-<div class="card w12"><h2>Daily scorecard: win rate and average result per trade (the 5-day trend should rise)</h2><div id="score"></div></div>
+<div class="card w12"><h2>Daily scorecard: win rate and average result per trade (the 5-day trend should rise)</h2><div id="score"></div><p style="font-size:12px;opacity:.7">* before 2026-12-23 trades paid no exit cost, so those days look about 0.04R a trade better than later days. That is not a real drop.</p></div>
 <div class="card k"><div class="l">Account</div><div class="v" id="equity">-</div><div class="sub" id="since"></div></div>
 <div class="card k"><div class="l">Today P&amp;L</div><div class="v" id="today">-</div></div>
 <div class="card k"><div class="l">Open trades</div><div class="v" id="npos">-</div></div>
@@ -288,7 +288,7 @@ $('log').innerHTML=s.log.length?s.log.map(l=>'<div class="'+(/P&L \+/.test(l)?'u
 const mx=Math.max(1,...s.why.map(w=>w[1]));$('why').innerHTML=s.why.length?s.why.map(w=>'<div class="bar"><span>'+w[1]+'</span><i style="width:'+(w[1]/mx*45)+'%"></i><b>'+w[0]+'</b></div>').join(''):'<div class="empty">No losing trades studied yet.</div>';
 const rules=Object.entries(s.rules);$('rules').innerHTML=(rules.length?rules.map(r=>'<div class="bar"><span class="tag">'+r[1]+'</span><b>'+r[0]+'</b></div>').join(''):'<div class="empty">No rules yet: it needs more trades first.</div>')
 +(s.min_stop?'<div class="sub" style="margin-top:8px">Minimum stop now '+s.min_stop+'%</div>':'')+(s.learn_log.length?'<div class="sub" style="margin-top:10px">'+s.learn_log.slice().reverse().join('<br>')+'</div>':'');
-const sc=s.score||{main:[],practice:[]},scols=[['Day',r=>r.day],['Trades',r=>r.trades],['Won',r=>r.win_rate+'%'],['Avg R',r=>(r.avg_R>0?'+':'')+r.avg_R.toFixed(2),r=>cls(r.avg_R)],['5-day won',r=>r.win_rate_5d+'%'],['5-day avg R',r=>(r.avg_R_5d>0?'+':'')+r.avg_R_5d.toFixed(2),r=>cls(r.avg_R_5d)]];
+const sc=s.score||{main:[],practice:[]},scols=[['Day',r=>r.day+(r.old_costs?' *':'')],['Trades',r=>r.trades],['Won',r=>r.win_rate+'%'],['Avg R',r=>(r.avg_R>0?'+':'')+r.avg_R.toFixed(2),r=>cls(r.avg_R)],['5-day won',r=>r.win_rate_5d+'%'],['5-day avg R',r=>(r.avg_R_5d>0?'+':'')+r.avg_R_5d.toFixed(2),r=>cls(r.avg_R_5d)]];
 $('score').innerHTML='<div class="w6" style="display:inline-block;width:49%;vertical-align:top"><b>Main account</b>'+table(sc.main.slice().reverse(),scols)+'</div><div style="display:inline-block;width:49%;margin-left:2%;vertical-align:top"><b>Practice account (every setup)</b>'+table(sc.practice.slice().reverse(),scols)+'</div>';
 $('book').innerHTML=table(s.book||[],[['Strategy',r=>'<b>'+r.name+'</b><div class="sub">'+r.source+'</div>'],['Status',r=>'<span class="tag">'+r.status+'</span>'],
 ['Trades',r=>r.trades],['Won',r=>r.win_rate!=null?Math.round(r.win_rate*100)+'%':'-'],['Avg R',r=>r.avg_R!=null?(r.avg_R>0?'+':'')+r.avg_R.toFixed(2):'-',r=>cls(r.avg_R||0)]]);

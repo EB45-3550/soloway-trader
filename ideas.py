@@ -343,6 +343,89 @@ if __name__ == "__main__":
     print(run(demo="--demo" in sys.argv))
 
 
+def _group_stats(name, rows):
+    """rows: (day, % result). Luck judged on daily averages (same-day trades move together)."""
+    if not rows:
+        return [f"  {name}: no trades"]
+    byd = {}
+    for d, r in rows:
+        byd.setdefault(d, []).append(r)
+    dm = {d: sum(v) / len(v) for d, v in byd.items()}
+    p = _luck(list(dm.values()))
+    rs = [r for _, r in rows]
+    ok = "HOLDS UP (beats luck)" if p < LUCK_LIMIT and sum(rs) > 0 else "not proven"
+    return [f"  {name}: {len(rs)} trades on {len(dm)} days, won {sum(r > 0 for r in rs) / len(rs) * 100:.0f}%, "
+            f"avg {sum(rs) / len(rs):+.3f}% a trade, luck chance {p:.3f} -> {ok}"]
+
+
+def orb_busy(frames: dict, cfg, rvol_min=2.0):
+    """Two-sided 30-minute opening-range breakout on every stock, split by how busy the first
+    30 minutes were versus that stock's last 14 days (relative volume). Stop at the other side of
+    the range but no wider than 0.5%; out at the close; costs both ways."""
+    cost = _cost_pct(cfg)
+    busy, rest = [], []
+    for t, df in frames.items():
+        hmall = df.index.strftime("%H:%M")
+        df = df[(hmall >= "09:30") & (hmall < "16:00")]
+        hist = []
+        for day, g in df.groupby(df.index.date):
+            hm = list(g.index.strftime("%H:%M"))
+            first = g[[h < "10:00" for h in hm]]
+            if len(first) < 5 or len(g) < 60:
+                continue
+            v = float(first["Volume"].sum())
+            rvol = v / (sum(hist[-14:]) / len(hist[-14:])) if len(hist) >= 10 and sum(hist[-14:]) > 0 else None
+            hist.append(v)
+            if rvol is None:
+                continue
+            hi, lo = float(first["High"].max()), float(first["Low"].min())
+            for i in range(len(first), len(g)):
+                c = float(g["Close"].iat[i])
+                side = 1 if c > hi else -1 if c < lo else 0
+                if not side:
+                    continue
+                stop = max(lo, c * 0.995) if side > 0 else min(hi, c * 1.005)
+                r = (float(g["Close"].iat[-1]) / c - 1) * 100 * side
+                for j in range(i + 1, len(g)):
+                    if (side > 0 and float(g["Low"].iat[j]) <= stop) or (side < 0 and float(g["High"].iat[j]) >= stop):
+                        r = (stop / c - 1) * 100 * side
+                        break
+                (busy if rvol >= rvol_min else rest).append((day, r - 2 * cost))
+                break
+    return busy, rest
+
+
+def late_momentum(frames: dict, cfg, at="15:30"):
+    """Near the close, follow the day's direction: at the close of the 15:30 bar go the way the
+    day has moved since the open, out at the last bar; 0.5% stop; costs. Big days (move of 1% or
+    more for index funds, 2% for stocks) versus all days."""
+    cost = _cost_pct(cfg)
+    big, alld = [], []
+    for t, df in frames.items():
+        etf = t in ("SPY", "QQQ", "IWM", "DIA")
+        hmall = df.index.strftime("%H:%M")
+        df = df[(hmall >= "09:30") & (hmall < "16:00")]
+        for day, g in df.groupby(df.index.date):
+            hm = list(g.index.strftime("%H:%M"))
+            if at not in hm or len(g) < 70:
+                continue
+            k = hm.index(at)
+            op, c = float(g["Open"].iat[0]), float(g["Close"].iat[k])
+            move = c / op - 1
+            side = 1 if move > 0 else -1
+            stop = c * (1 - 0.005 * side)
+            r = (float(g["Close"].iat[-1]) / c - 1) * 100 * side
+            for j in range(k + 1, len(g)):
+                if (side > 0 and float(g["Low"].iat[j]) <= stop) or (side < 0 and float(g["High"].iat[j]) >= stop):
+                    r = -0.5
+                    break
+            r -= 2 * cost
+            alld.append((day, r))
+            if abs(move) >= (0.01 if etf else 0.02):
+                big.append((day, r))
+    return big, alld
+
+
 def _by_year(day_rets: dict) -> str:
     ys = {}
     for d, r in day_rets.items():
@@ -383,7 +466,6 @@ def run_long(cfg=None, out="ideas_long.txt", load=None) -> str:
     else:
         lines.append(f"  QQQ: {len(set(q.index.date))} days ({q.index[0]:%Y-%m-%d} to {q.index[-1]:%Y-%m-%d})")
         lines += _orb_block(q, cfg, by_year=True)
-    lines += ["", "2. TREND JOIN on the stored stocks (premarket high included)"]
     frames, daily = {}, {}
     for t in history.stored():
         if t in history.ETFS:
@@ -396,6 +478,32 @@ def run_long(cfg=None, out="ideas_long.txt", load=None) -> str:
         hm = full.index.strftime("%H:%M")
         frames[t] = full
         daily[t] = daily_from_intraday(full[(hm >= "09:30") & (hm < "16:00")])
+    lines += ["", "4. OPENING BREAKOUT ONLY ON UNUSUALLY BUSY STOCKS (first 30 minutes' volume 2x its usual)"]
+    lines += ["", "5. FOLLOW THE DAY'S DIRECTION NEAR THE CLOSE, ONLY ON BIG DAYS (from 15:30, out at the close)"]
+    if frames:
+        if watch:
+            watch.beat("idea tests (long)")
+        busy, rest = orb_busy(frames, cfg)
+        k4 = lines.index("4. OPENING BREAKOUT ONLY ON UNUSUALLY BUSY STOCKS (first 30 minutes' volume 2x its usual)")
+        add4 = _group_stats("busy stocks", busy) + _group_stats("all the other days", rest)
+        cutb = sorted({d for d, _ in busy})
+        if cutb:
+            mid = cutb[len(cutb) // 2]
+            add4 += _group_stats("  busy, older half", [x for x in busy if x[0] < mid])
+            add4 += _group_stats("  busy, newer half", [x for x in busy if x[0] >= mid])
+        lines[k4 + 1:k4 + 1] = add4
+        etfs = {t: load(t) for t in history.ETFS if t != "GLD"}
+        late_frames = {**{t: f for t, f in etfs.items() if f is not None}, **frames}
+        big, alld = late_momentum(late_frames, cfg)
+        lines += _group_stats("big days", big) + _group_stats("every day", alld)
+        cutg = sorted({d for d, _ in big})
+        if cutg:
+            mid = cutg[len(cutg) // 2]
+            lines += _group_stats("  big days, older half", [x for x in big if x[0] < mid])
+            lines += _group_stats("  big days, newer half", [x for x in big if x[0] >= mid])
+    else:
+        lines.append("  no long history stored yet")
+    lines += ["", "2. TREND JOIN on the stored stocks (premarket high included)"]
     if not frames:
         lines.append("  no long history stored yet")
     else:

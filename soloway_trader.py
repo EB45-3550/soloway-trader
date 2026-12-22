@@ -940,6 +940,9 @@ class PaperBroker:
 
     def sell(self, t, shares, px, day, reason):
         pos = self.positions[t]
+        # exit costs too (slippage was only charged on the way in before 2026-12-23)
+        slip = float(self.cfg.get("intraday", {}).get("slippage_pct", 0.02)) / 100
+        px = px * (1 - slip * pos.sign())
         pnl = (px - pos.entry) * shares * pos.sign()
         self.cash += (px * shares) if pos.side == "long" else (pos.entry * shares + pnl)
         pos.realized += pnl
@@ -950,7 +953,8 @@ class PaperBroker:
                    "entry": round(pos.entry, 2), "exit_date": day, "exit": round(px, 2), "shares": full,
                    "pnl": round(pos.realized, 2), "R": round(pos.realized / (pos.R * full), 2) if pos.R else 0,
                    "exit_reason": reason, "a_setup": pos.a_setup, "bars_held": pos.bars_held,
-                   "mfe_R": round(pos.mfe_R, 2), "mae_R": round(pos.mae_R, 2), "ctx": pos.ctx}
+                   "mfe_R": round(pos.mfe_R, 2), "mae_R": round(pos.mae_R, 2), "ctx": pos.ctx,
+                   "exit_cost": True}
             if self.on_close:
                 self.on_close(rec)
             self.closed.append(rec)

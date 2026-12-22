@@ -25,6 +25,22 @@ HERE = st.HERE
 RANDOM_PER_TRADE = 20
 
 
+def _run_to_close(day_bars, k, side, stop_pct, out_at="15:45"):
+    """Let it run: original stop only (no half-sale, target, break-even or time stop), out at the
+    close of the 15:45 bar. Result in R before costs."""
+    entry = float(day_bars["Close"].iat[k])
+    dist = entry * stop_pct / 100
+    sgn = 1 if side == "long" else -1
+    stop = entry - sgn * dist
+    hm = day_bars.index.strftime("%H:%M")
+    for j in range(k + 1, len(day_bars)):
+        if (float(day_bars["Low"].iat[j]) <= stop) if sgn > 0 else (float(day_bars["High"].iat[j]) >= stop):
+            return -1.0
+        if hm[j] >= out_at:
+            return (float(day_bars["Close"].iat[j]) - entry) * sgn / dist
+    return (float(day_bars["Close"].iat[-1]) - entry) * sgn / dist
+
+
 def _sim(day_bars, k, side, stop_pct):
     """R result of entering at the close of bar k, stop stop_pct%, target 2R, out at 15:50."""
     entry = float(day_bars["Close"].iat[k])
@@ -54,6 +70,7 @@ def run(cfg=None, demo=False, out="benchmark.txt") -> str:
         by_t[t["ticker"]].append(t)
     rng = random.Random(7)
     rows = defaultdict(list)                     # strategy -> [(actual R, mean random R)]
+    run_rows = []                                # (day, R as traded with full costs, R letting it run)
     try:
         import watchdog
     except Exception:
@@ -85,6 +102,9 @@ def run(cfg=None, demo=False, out="benchmark.txt") -> str:
             if a is None or not rs:
                 continue
             rows[t["setup"]].append((a, sum(rs) / len(rs)))
+            cost_R = 2 * 0.02 / max(stop_pct, 0.05)          # entry + exit slippage, in R
+            real = float(t.get("R", 0)) - (0 if t.get("exit_cost") else 0.02 / max(stop_pct, 0.05))
+            run_rows.append((when.date(), real, _run_to_close(g, k, t["side"], stop_pct) - cost_R))
     res = []
     for s, v in rows.items():
         n = len(v)
@@ -113,6 +133,32 @@ def run(cfg=None, demo=False, out="benchmark.txt") -> str:
             verdict = "WORSE than random"
         lines.append(f"{r['strategy'][:34]:34} {r['n']:>6} {r['actual']:>+10.3f} {r['random']:>+9.3f} "
                      f"{r['edge']:>+7.3f} {r['p']:>7.3f}  {verdict}")
+    lines += ["", "LET WINNERS RUN (idea): same entries and original stop, no half-sale, target, break-even",
+              "move or time stop, out at the close of the 15:45 bar; both with entry and exit costs.",
+              "Luck is judged on daily averages (trades on the same day move together)."]
+    if len(run_rows) < 100:
+        lines.append(f"  too few trades with price data ({len(run_rows)})")
+    else:
+        days = sorted({d for d, _, _ in run_rows})
+        cut = days[len(days) // 2]
+        for label, part in (("ALL", run_rows), (f"OLDER (before {cut})", [r for r in run_rows if r[0] < cut]),
+                            (f"NEWER (from {cut})", [r for r in run_rows if r[0] >= cut])):
+            if not part:
+                continue
+            n = len(part)
+            a = sum(r[1] for r in part) / n
+            b = sum(r[2] for r in part) / n
+            byd = defaultdict(list)
+            for d, x, y in part:
+                byd[d].append(y - x)
+            dd = [sum(v) / len(v) for v in byd.values()]
+            m = sum(dd) / len(dd)
+            sd = math.sqrt(sum((x - m) ** 2 for x in dd) / (len(dd) - 1)) if len(dd) > 1 else 0
+            z = m / (sd / math.sqrt(len(dd))) if sd else 0
+            p = 0.5 * math.erfc(z / math.sqrt(2))
+            lines.append(f"  {label}: {n} trades | as traded: won {sum(r[1] > 0 for r in part) / n * 100:.0f}%, avg {a:+.3f}R"
+                         f" | letting it run: won {sum(r[2] > 0 for r in part) / n * 100:.0f}%, avg {b:+.3f}R"
+                         f" | gap {b - a:+.3f}R, luck chance {p:.3f} over {len(dd)} days")
     text = "\n".join(lines)
     (HERE / out).write_text(text)
     return text

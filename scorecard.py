@@ -10,6 +10,8 @@ from __future__ import annotations
 
 from collections import defaultdict
 
+COSTS_FROM = "2026-12-23"     # first day trades are charged slippage on the exit as well as the entry
+
 
 def _days(rows):
     by = defaultdict(list)
@@ -18,7 +20,7 @@ def _days(rows):
     out = []
     for day in sorted(by):
         rs = by[day]
-        out.append({"day": day, "trades": len(rs), "win_rate": round(sum(r > 0 for r in rs) / len(rs) * 100),
+        out.append({"old_costs": day < COSTS_FROM, "day": day, "trades": len(rs), "win_rate": round(sum(r > 0 for r in rs) / len(rs) * 100),
                     "avg_R": round(sum(rs) / len(rs), 2)})
     # 5-day trend (all trades in the last 5 trading days)
     for k, d in enumerate(out):
@@ -37,17 +39,32 @@ def build(account: dict, lessons: dict, days: int = 10, practice_today: dict | N
     if practice_today and practice_today.get("date"):
         day = practice_today["date"]
         practice = [p for p in practice if p[0] != day] + [(day, c.get("R", 0)) for c in practice_today.get("closed", [])]
-    return {"main": _days(main)[-days:], "practice": _days(practice)[-days:]}
+    # what the older trades would have looked like with the exit cost too
+    old = [t for t in lessons.get("trades", []) if not t.get("exit_cost")][-3000:]
+    cc = None
+    if old:
+        slip = 0.02
+        adj = [t.get("R", 0) - slip / max(float(t.get("ctx", {}).get("stop_pct") or 0.5), 0.05) for t in old]
+        cc = {"n": len(old), "as_recorded": round(sum(t.get("R", 0) for t in old) / len(old), 3),
+              "with_exit_cost": round(sum(adj) / len(adj), 3)}
+    return {"main": _days(main)[-days:], "practice": _days(practice)[-days:], "cost_check": cc}
 
 
 def text(sc: dict) -> str:
-    lines = ["DAILY SCORECARD (win rate, and average result per trade in R; the 5-day trend should rise)"]
+    lines = ["DAILY SCORECARD (win rate, and average result per trade in R; the 5-day trend should rise)",
+             f"  From {COSTS_FROM} trades also pay the exit cost, so results are a little lower than before "
+             "that date (about 0.04R a trade) - not a real drop. Days before it are marked *."]
     for key, label in (("main", "Main $100,000 account"), ("practice", "Practice account (every setup, live prices)")):
         rows = sc.get(key, [])
         lines.append(f"  {label}:")
         if not rows:
             lines.append("    no trades yet")
         for d in rows:
-            lines.append(f"    {d['day']}: {d['trades']:>4} trades  won {d['win_rate']:>3}%  avg {d['avg_R']:+.2f}R"
+            mark = "*" if d["day"] < COSTS_FROM else " "
+            lines.append(f"   {mark}{d['day']}: {d['trades']:>4} trades  won {d['win_rate']:>3}%  avg {d['avg_R']:+.2f}R"
                          f"   | 5-day: won {d['win_rate_5d']}%, avg {d['avg_R_5d']:+.2f}R")
+    cc = sc.get("cost_check")
+    if cc:
+        lines.append(f"  Older trades without the exit cost ({cc['n']}): avg {cc['as_recorded']:+.3f}R as recorded, "
+                     f"{cc['with_exit_cost']:+.3f}R with the exit cost added (left as recorded in the files).")
     return "\n".join(lines)
