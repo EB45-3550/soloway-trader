@@ -193,6 +193,8 @@ class Autopilot:
 
     def _closed(self, rec):
         msg = self.learner.record(rec)
+        if not self.sim:
+            self.learner.flush()                 # live trades: learn and save right away
         rec["why_lost"] = self.learner.state["trades"][-1].get("why_lost", [])
         if msg and self._now is not None:
             self.log(self._now, f"{rec['ticker']}: {msg}")
@@ -429,6 +431,8 @@ class Autopilot:
         self.broker.save()
 
     def end_of_day(self, now, frames=None):
+        if getattr(self.learner, "_pending", 0):
+            self.learner.flush()
         day = str(self.day)
         todays = [x for x in self.broker.closed if x["exit_date"].startswith(day)]
         pnl = sum(x["pnl"] for x in todays)

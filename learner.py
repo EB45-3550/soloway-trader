@@ -131,14 +131,28 @@ class Learner:
         reasons = self.diagnose(rec) if rec["pnl"] < 0 else []
         rec = {**rec, "why_lost": reasons}
         self.state["trades"].append(rec)
+        keep = self.cfg.get("learn_keep_trades", 30000)
+        if len(self.state["trades"]) > keep:            # remember the newest trades only
+            del self.state["trades"][:len(self.state["trades"]) - keep]
         msg = ""
         if reasons:
             msg = "why it lost: " + "; ".join(REASONS.get(r, "ordinary loss, the setup just didn't work") for r in reasons)
+        # with many thousands of trades, re-working every rule after every single trade is slow,
+        # so once it has lots of history it updates its rules every 20 trades
+        self._pending = getattr(self, "_pending", 0) + 1
+        if len(self.state["trades"]) < 3000 or self._pending >= 20 or not self.cfg.get("_fast_learn", True):
+            self.flush()
+        return msg
+
+    def flush(self):
+        """Update rules, strategy statuses and the stop, then save."""
+        if not self.state["trades"]:
+            return
+        self._pending = 0
         self._update_rules()
         self._update_strategies()
         self._update_stop()
         self.save()
-        return msg
 
     def scorecard(self) -> pd.DataFrame:
         rows = []
@@ -167,8 +181,8 @@ class Learner:
                 continue
             if n < max(self.min_trades, 0.03 * total):   # too few to trust
                 continue
-            others = [t["R"] for t in trades if bucket not in buckets(t.get("ctx", {}))]
-            rest = sum(others) / len(others) if others else overall
+            # average of all other trades, without looping over them again
+            rest = (overall * total - r["avg_R"] * n) / (total - n) if total > n else overall
             gap = rest - r["avg_R"]                  # how much worse than everything else
             if n >= self.min_trades * 2.5 and gap >= 0.5 and r["avg_R"] <= -0.4:
                 rules[bucket] = "skip"

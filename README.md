@@ -8,7 +8,8 @@ It trades a **pretend (paper) account by default**, starting with $25,000. This 
 
 Open **"0 Always On"** (Control-click it and choose Open the first time) and leave the window open. Your Mac stays awake while it runs. It then works by itself day and night:
 - **Weekdays 9:30 to 4:00:** it paper trades live, using real prices and pretend money.
-- **All other times:** it studies the past 5-minute charts of 40 stocks and funds, trading them on paper bar by bar. Each day is studied only once, and every evening it adds the day that just finished.
+- **Every morning:** it scans all S&P 500 companies and picks the 40 that move the most among the most heavily traded, and paper trades those plus its usual watchlist and gold.
+- **All other times:** it studies the past 5-minute charts of all S&P 500 companies plus 40 other stocks, funds and gold, trading them on paper bar by bar. Each day is studied only once, and every evening it adds the day that just finished.
 - **Learning:** live trades and practice trades feed the same memory, so what it learns at night is used the next morning.
 - **Report:** it keeps a file called **REPORT.txt** in this folder up to date. To show Claude how it's going, drag REPORT.txt into the chat.
 

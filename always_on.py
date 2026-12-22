@@ -34,6 +34,7 @@ import strategies as sb
 from autopilot import Autopilot, ET, get_intraday
 import dashboard
 import watchdog
+from sp500 import SP500
 
 STUDY_UNIVERSE = [
     "SPY", "QQQ", "IWM", "DIA", "AAPL", "MSFT", "NVDA", "AMZN", "META", "GOOGL", "AMD", "TSLA",
@@ -41,13 +42,17 @@ STUDY_UNIVERSE = [
     "INTC", "MU", "UBER", "PLTR", "COIN", "DIS", "BA", "CAT", "UNH", "LLY", "KO", "PEP", "XLE",
     "XLF", "SMH", "GC=F",
 ]
+# Erik: practice on all S&P 500 companies too, to learn the chart patterns faster
+STUDY_UNIVERSE += [t for t in SP500 if t not in STUDY_UNIVERSE]
 # extra markets it practice-trades live next to the stocks in config.json
 # (GC=F = gold futures prices, traded on paper during US market hours only)
 EXTRA_MARKETS = ["GC=F"]
 # Erik asked to trade only gold this week: until this date, live paper trading opens new
 # trades in these markets only (stocks are still studied on past charts, and any stock
 # trade already open is still managed and closed as usual)
-LIVE_ONLY = {"markets": ["GC=F"], "until": "2026-12-27"}
+# (Erik lifted the gold-only week on 2026-12-22: live trading now covers S&P 500 stocks and gold)
+LIVE_ONLY: dict = {}
+LIVE_PICKS = 40          # S&P 500 stocks picked each morning for live trading
 LESSONS = "lessons.json"
 STUDIED = st.HERE / "studied.json"
 LAB = st.HERE / "lab_studied.json"
@@ -314,7 +319,7 @@ def charts_now(cfg, demo: bool):
     """Draw the charts once outside market hours, so the live page always has them."""
     only = cfg.get("live_only", LIVE_ONLY)
     gold_only = only and datetime.now(ET).strftime("%Y-%m-%d") <= only.get("until", "")
-    names = list(only["markets"]) if gold_only else cfg["watchlist"] + EXTRA_MARKETS
+    names = list(only["markets"]) if gold_only else cfg["watchlist"][:2] + EXTRA_MARKETS
     frames, daily = {}, {}
     for t in names:
         df = get_intraday(t, cfg, demo, 5)
@@ -325,11 +330,56 @@ def charts_now(cfg, demo: bool):
     render_charts(cfg, frames, daily, broker.positions, broker.closed)
 
 
+def morning_pick(cfg, demo: bool, n: int = LIVE_PICKS) -> list[str]:
+    """Each morning, scan all S&P 500 companies and pick the n that move the most among the
+    most heavily traded ones (day traders call these 'in play'). Watching all 500 live every
+    5 minutes would be too slow on a Mac, so it trades the best n and studies all 500 at night."""
+    cache = st.HERE / "picks.json"
+    today = datetime.now(ET).strftime("%Y-%m-%d")
+    try:
+        c = json.loads(cache.read_text())
+        if c.get("date") == today and c.get("picks"):
+            return c["picks"]
+    except Exception:
+        pass
+    if demo:
+        return SP500[:n]
+    rows = []
+    try:
+        import yfinance as yf
+        for k in range(0, len(SP500), 100):
+            watchdog.beat("morning scan of the S&P 500")
+            chunk = SP500[k:k + 100]
+            d = yf.download(chunk, period="1mo", interval="1d", auto_adjust=True, progress=False,
+                            group_by="ticker", threads=True, timeout=30)
+            for t in chunk:
+                try:
+                    x = d[t].dropna()
+                    if len(x) < 15:
+                        continue
+                    dollar_vol = float((x["Close"] * x["Volume"]).tail(20).mean())
+                    rng = float(((x["High"] - x["Low"]) / x["Close"]).tail(10).mean() * 100)
+                    rows.append((t, dollar_vol, rng))
+                except Exception:
+                    continue
+    except Exception as e:
+        log(f"S&P 500 scan failed ({e}); using the usual watchlist")
+        return []
+    liquid = sorted(rows, key=lambda r: -r[1])[:200]                 # the 200 most traded
+    picks = [t for t, _, _ in sorted(liquid, key=lambda r: -r[2])[:n]]  # the n that move most
+    cache.write_text(json.dumps({"date": today, "picks": picks}))
+    log(f"Morning scan of the S&P 500: trading {', '.join(picks)}")
+    return picks
+
+
 def live_day(cfg, demo: bool) -> Autopilot:
     """Trade live (paper) until the close, then return."""
     ap = Autopilot(cfg, demo, learn_file=LESSONS)
     extra = [] if cfg.get("broker") == "alpaca" else cfg.get("extra_markets", EXTRA_MARKETS)   # Alpaca can't trade futures
     watch = cfg["watchlist"] + [t for t in extra if t not in cfg["watchlist"]]
+    if cfg.get("live_sp500", True):
+        watch += [t for t in morning_pick(cfg, demo) if t not in watch]
+    watch += [t for t in ap.broker.positions if t not in watch]     # always manage open trades
     only = cfg.get("live_only", LIVE_ONLY)
     if only and datetime.now(ET).strftime("%Y-%m-%d") <= only.get("until", "") and cfg.get("broker") != "alpaca":
         ap.entry_tickers = set(only["markets"])
@@ -360,7 +410,9 @@ def live_day(cfg, demo: bool) -> Autopilot:
         detail = f"Live paper trading {len(frames)} markets" + (f" - stopped for today: {ap.halted}" if ap.halted else "")
         dashboard.write_status("live", detail, prices)
         try:
-            render_charts(cfg, frames, ap.daily_frames, ap.broker.positions, ap.broker.closed,
+            show = {t: f for t, f in frames.items() if t in ap.broker.positions or t in EXTRA_MARKETS
+                    or t in cfg["watchlist"][:2]}
+            render_charts(cfg, show, ap.daily_frames, ap.broker.positions, ap.broker.closed,
                           with_daily=time.time() - last_daily > 1800)
             if time.time() - last_daily > 1800:
                 last_daily = time.time()
