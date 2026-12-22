@@ -46,7 +46,7 @@ def _sim(day_bars, k, side, stop_pct):
 
 
 def run(cfg=None, demo=False, out="benchmark.txt") -> str:
-    from autopilot import get_intraday
+    import history
     cfg = cfg or st.load_config()
     trades = json.loads((HERE / "lessons.json").read_text()).get("trades", [])
     by_t = defaultdict(list)
@@ -61,7 +61,7 @@ def run(cfg=None, demo=False, out="benchmark.txt") -> str:
     for ticker, ts in by_t.items():
         if watchdog:
             watchdog.beat("random yardstick")
-        df = get_intraday(ticker, cfg, demo, 59)
+        df = history.bars(ticker, cfg, demo, 59)
         if df is None or not len(df):
             continue
         days = {d: g for d, g in df.groupby(df.index.date)}

@@ -149,6 +149,67 @@ def _replay(ap, frames, stamps, start, end=None):
             ap.end_of_day(stamps[-1], None)
 
 
+HIST_STUDIED = st.HERE / "history_studied.json"
+HIST_CHUNK_DAYS = 20
+
+
+def history_batch(cfg, demo: bool, batch_size: int = 4) -> int:
+    """Deep study: once the recent days are all studied, keep studying further back in time on the
+    long Alpaca price history (back to 2016), 20 trading days per stock at a time. Returns stock-days."""
+    if demo:
+        return 0
+    import history
+    have = history.stored()
+    if not have or not history.learning_allowed(cfg):
+        return 0                                  # e.g. Massive's terms: backtests only, no learning
+    done = json.loads(HIST_STUDIED.read_text()) if HIST_STUDIED.exists() else {}
+    # Yahoo study already covers about the last 59 days: start the deep study just before that
+    edge = str((datetime.now(ET) - timedelta(days=60)).date())
+    todo = [t for t in have if done.get(t, edge) > "2016-01-20"]
+    if not todo:
+        return 0
+    todo.sort(key=lambda t: done.get(t, edge), reverse=True)       # least-studied-back first
+    batch = todo[:batch_size]
+    dashboard.write_status("studying", "Studying older charts (years back): " + ", ".join(batch))
+    ap = Autopilot(cfg, demo, sim=True, learn_file=LESSONS, sim_name="study")
+    frames, start, end = {}, {}, {}
+    spy = history.load("SPY")
+    if spy is not None:
+        ap.daily_frames["SPY"] = apm.daily_from_intraday(spy)
+    for t in batch:
+        watchdog.beat(f"loading history {t}")
+        full = history.load(t)
+        upto = pd.Timestamp(done.get(t, edge)).date()
+        if full is None:
+            done[t] = "2016-01-01"
+            continue
+        days = sorted({d for d in full.index.date if d < upto})
+        if len(days) < HIST_CHUNK_DAYS + 7:
+            done[t] = "2016-01-01"
+            continue
+        chunk = days[-HIST_CHUNK_DAYS:]
+        warm = days[-HIST_CHUNK_DAYS - 7]
+        piece = full[(full.index.date >= warm) & (full.index.date <= chunk[-1])]
+        frames[t] = st.add_indicators(piece)
+        ap.daily_frames[t] = apm.daily_from_intraday(full[full.index.date <= chunk[-1]])
+        start[t], end[t] = chunk[0], chunk[-1]
+        done[t] = str(chunk[0])
+    if not frames:
+        HIST_STUDIED.write_text(json.dumps(done, indent=1))
+        return 0
+    stamps = sorted({ts for t, df in frames.items() for ts in df.index if start[t] <= ts.date() <= end[t]})
+    before = len(ap.learner.state["trades"])
+    _replay(ap, frames, stamps, start, end)
+    new = ap.learner.state["trades"][before:]
+    for x in new:
+        x.setdefault("ctx", {})["src"] = "history"
+    ap.learner.flush()
+    HIST_STUDIED.write_text(json.dumps(done, indent=1))
+    log(f"Studied older charts {', '.join(f'{t} ({start[t]} to {end[t]})' for t in frames)}: "
+        f"{len(new)} practice trades, {sum(x['pnl'] > 0 for x in new)} won.")
+    return len(frames) * HIST_CHUNK_DAYS
+
+
 def load_lab() -> dict:
     return json.loads(LAB.read_text()) if LAB.exists() else {}
 
@@ -214,6 +275,11 @@ def write_report(cfg, live: Autopilot | None):
             print("\nWARNING - times nothing ran:")
             for n in watchdog.sleeps[-5:]:
                 print("  " + n)
+        try:
+            import history
+            print(history.status(cfg))
+        except Exception:
+            pass
         print("\nLIVE PAPER TRADING (real prices, pretend money)")
         start = getattr(broker, "start_value", cfg["starting_cash"])
         # account value includes open trades (cash alone leaves out the money held in an open trade)
@@ -384,7 +450,8 @@ def morning_pick(cfg, demo: bool, n: int = LIVE_PICKS) -> list[str]:
     liquid = sorted(rows, key=lambda r: -r[1])[:250]                 # the most traded
     ranked = [t for t, _, _ in sorted(liquid, key=lambda r: -r[2])]   # the ones that move most first
     picks = ranked[:n]
-    cache.write_text(json.dumps({"date": today, "picks": picks, "ranked": ranked}))
+    cache.write_text(json.dumps({"date": today, "picks": picks, "ranked": ranked,
+                                 "liquid": [t for t, _, _ in liquid]}))
     log(f"Morning scan of the S&P 500: trading {', '.join(picks)}")
     return picks
 
@@ -524,6 +591,7 @@ YARDSTICKS = [   # (module, report name, what it is) - in the order they run eac
     ("ideas", "ideas.txt", "noise-band and Trend Join idea tests"),
     ("benchmark", "random_benchmark.txt", "strategies versus random entries"),
     ("agreement", "agreement.txt", "strategy agreement"),
+    ("ideas_long", "ideas_long.txt", "noise-band and Trend Join on the long price history"),
 ]
 
 
@@ -540,8 +608,16 @@ def random_yardstick(cfg):
         try:
             log(f"Evening test: {what}...")
             watchdog.beat("evening tests")
-            m = importlib.import_module(mod)
-            m.run(cfg) if mod != "health" else m.run()
+            if mod == "ideas_long":
+                import ideas, history
+                if not history.stored():
+                    out.write_text(f"LONG-HISTORY IDEA TESTS ({today}): no long price history yet "
+                                   "(run '7 Connect Price History').")
+                else:
+                    ideas.run_long(cfg)
+            else:
+                m = importlib.import_module(mod)
+                m.run(cfg) if mod != "health" else m.run()
         except Exception as e:
             out.write_text(f"{what.upper()} ({today}) failed: {e}")
             log(f"Evening test failed ({what}): {e}")
@@ -592,10 +668,22 @@ def run(cfg, demo: bool = False, max_batches: int | None = None):
                 ap = live_day(cfg, demo)
                 write_report(cfg, ap)
                 continue
+            if not demo and not market_open(now) and not (now.weekday() < 5 and 17 <= now.hour < 19):
+                try:                              # (17:00-19:00 is kept free for the evening tests)
+                    import history
+                    got = history.download_step(cfg, minutes=10, log=log)
+                    if got:
+                        log(f"Price history: saved {got} more stock-years. {history.status(cfg)}")
+                except Exception as e:
+                    log(f"Price history download failed: {e}")
             n = study_batch(cfg, demo) or lab_batch(cfg, demo)
+            if not n and not demo and not market_open(now) and now.hour < 17:
+                n = history_batch(cfg, demo)
             batches += 1
             if not demo and not market_open(now) and now.hour >= 17:
                 random_yardstick(cfg)
+                if not n:
+                    n = history_batch(cfg, demo)
             if n:
                 write_report(cfg, None)
             else:

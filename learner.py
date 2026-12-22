@@ -132,8 +132,19 @@ class Learner:
         rec = {**rec, "why_lost": reasons}
         self.state["trades"].append(rec)
         keep = self.cfg.get("learn_keep_trades", 30000)
-        if len(self.state["trades"]) > keep:            # remember the newest trades only
-            del self.state["trades"][:len(self.state["trades"]) - keep]
+        if len(self.state["trades"]) > keep:            # remember the newest trades only,
+            tr = self.state["trades"]                    # but never drop live trades before study ones
+            extra = len(tr) - keep
+            drop = set()
+            for k, x in enumerate(tr):
+                if len(drop) >= extra:
+                    break
+                if x.get("ctx", {}).get("acct") not in ("main", "practice"):
+                    drop.add(k)
+            k = 0
+            while len(drop) < extra:
+                drop.add(k); k += 1
+            self.state["trades"] = [x for k, x in enumerate(tr) if k not in drop]
         msg = ""
         if reasons:
             msg = "why it lost: " + "; ".join(REASONS.get(r, "ordinary loss, the setup just didn't work") for r in reasons)

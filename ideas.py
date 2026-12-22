@@ -270,3 +270,61 @@ def run(cfg=None, demo=False, out="ideas.txt") -> str:
 if __name__ == "__main__":
     import sys
     print(run(demo="--demo" in sys.argv))
+
+
+def _by_year(day_rets: dict) -> str:
+    ys = {}
+    for d, r in day_rets.items():
+        ys[d.year] = ys.get(d.year, 0) + r
+    return ", ".join(f"{y}: {v:+.1f}%" for y, v in sorted(ys.items()))
+
+
+def run_long(cfg=None, out="ideas_long.txt", load=None) -> str:
+    """The same two idea tests on the long stored price history (history.py), year by year."""
+    import history
+    from autopilot import daily_from_intraday
+    cfg = cfg or st.load_config()
+    load = load or history.load
+    try:
+        watch = __import__("watchdog")
+    except Exception:
+        watch = None
+    lines = [f"LONG-HISTORY IDEA TESTS ({datetime.now():%Y-%m-%d %H:%M})  - measuring only",
+             f"Costs {_cost_pct(cfg):.3f}% each way. A result counts only with a luck chance below {LUCK_LIMIT:.0%} "
+             "and a positive result in most years."]
+    lines += ["", "1. NOISE-BAND BREAKOUT (Zarattini, Aziz & Barbon 2024), 5-minute bars, checks every half hour"]
+    for t in ("SPY", "QQQ"):
+        df = load(t)
+        if df is None:
+            lines.append(f"  {t}: no long history stored yet")
+            continue
+        lines.append(f"  {t}: {len(set(df.index.date))} days ({df.index[0]:%Y-%m-%d} to {df.index[-1]:%Y-%m-%d})")
+        for tight, name in ((False, "study's exits"), (True, "with 0.5% stop and 1% daily limit")):
+            if watch:
+                watch.beat("idea tests (long)")
+            tr, dr = noise_band(df, cfg, (0, 30), tight)
+            lines += ["  " + x for x in _summ(name, tr, dr)]
+            lines.append(f"      by year: {_by_year(dr)}")
+    lines += ["", "2. TREND JOIN on the stored stocks (premarket high included)"]
+    frames, daily = {}, {}
+    for t in history.stored():
+        if t in history.ETFS:
+            continue
+        if watch:
+            watch.beat("idea tests (long)")
+        full = load(t, premarket=True)
+        if full is None:
+            continue
+        hm = full.index.strftime("%H:%M")
+        frames[t] = full
+        daily[t] = daily_from_intraday(full[(hm >= "09:30") & (hm < "16:00")])
+    if not frames:
+        lines.append("  no long history stored yet")
+    else:
+        tr, dr, pre = trend_join(frames, daily, cfg)
+        lines.append(f"  {len(frames)} stocks; premarket prices found on {pre} stock-days")
+        lines += _summ("0.5% stop, 1% target, out by 15:50", tr, dr)
+        lines.append(f"      by year: {_by_year(dr)}")
+    text = "\n".join(lines)
+    (HERE / out).write_text(text)
+    return text

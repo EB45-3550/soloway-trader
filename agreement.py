@@ -84,7 +84,7 @@ def _stats(rs):
 
 
 def run(cfg=None, demo=False, out="agreement.txt") -> str:
-    from autopilot import get_intraday
+    import history
     cfg = cfg or st.load_config()
     ic = {**cfg["intraday"]}
     trades = json.loads((HERE / "lessons.json").read_text()).get("trades", [])
@@ -99,7 +99,7 @@ def run(cfg=None, demo=False, out="agreement.txt") -> str:
     for ticker, ts in by_t.items():
         if watchdog:
             watchdog.beat("agreement test")
-        df = get_intraday(ticker, cfg, demo, 59)
+        df = history.bars(ticker, cfg, demo, 59)
         if df is None or len(df) < 100:
             continue
         df = st.add_indicators(df)
@@ -109,7 +109,8 @@ def run(cfg=None, demo=False, out="agreement.txt") -> str:
             k = where.get(t["entry_date"][:16])
             if k is None:
                 continue
-            others = [s for s in _signals_near(df, k, ticker, ic) if s.setup != t["setup"]]
+            lo = max(0, k - 800)                      # about 10 days before is plenty, and fast
+            others = [s for s in _signals_near(df.iloc[lo:k + 3], k - lo, ticker, ic) if s.setup != t["setup"]]
             same = [s for s in others if s.side == t["side"]]
             if any(s.side != t["side"] for s in others):
                 g = "conflict"

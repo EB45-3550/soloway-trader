@@ -184,3 +184,15 @@ Questrade, Wealthsimple and Interactive Brokers aren't connected yet.
 ## Other commands (daily-chart swing version)
 
 `backtest`, `scan`, `scan --execute` and `manage` run the same strategy on daily charts and hold trades for days instead of minutes.
+
+
+## Years of price history (optional)
+
+Yahoo gives only about 59 days of 5-minute prices. With a free Massive account (formerly
+Polygon.io), the program downloads about 2 years of 5-minute prices for SPY, QQQ, IWM, DIA, GLD and the
+most-traded S&P 500 stocks, slowly (5 requests a minute), outside market hours, and picks up where
+it left off. Run **7 Connect Price History** once and paste the key. It is price data only and never
+trades. The files stay in the `history` folder on this Mac and are never uploaded (Massive's terms:
+personal use only). Massive's terms also forbid training AI or machine-learning models on its data,
+so this history is used only for backtests and the evening tests, not by the learner. If you ever
+close the Massive account, delete the files within 30 days: `python3 history.py delete`.
