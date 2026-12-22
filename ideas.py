@@ -1,0 +1,272 @@
+"""
+Idea tests from Erik's videos (measuring only; nothing here trades):
+
+1. Noise-band breakout on SPY and QQQ - Zarattini, Aziz & Barbon (2024), "Beat the Market: An
+   Effective Intraday Momentum Strategy for S&P500 ETF (SPY)",
+   https://www.alexandria.unisg.ch/entities/publication/71ef0a23-34e3-4b37-a8d7-d98285579662
+   Each time of day has a normal move from the open (the average over the last 14 days). The band
+   is that move above max(open, yesterday's close) and below min(open, yesterday's close).
+   Checked every half hour: above the band -> long, below -> short. Study's exit: when price goes
+   back through the band or VWAP (whichever is closer), checked every half hour, and everything
+   closed at the end of the day. Tested twice: with the study's exits, and with Erik's rules
+   (0.5% stop and stop for the day after a 1% loss).
+   Run on 5-minute bars (about 59 days, checks at :00 and :30) and, as a rougher but longer
+   check, on 1-hour bars (about 2 years, checks on the hour).
+
+2. "Trend Join": after 10:00, buy a strong stock (up 2% or more on the day) that closed yesterday
+   above its 200-day average, when it breaks above yesterday's high, its premarket high and the
+   day's high so far. Usual rules: 0.5% stop, 1% target (2R), out by 15:50, once per stock a day.
+   All S&P 500 stocks, about 59 days of 5-minute bars (with premarket where Yahoo has it).
+
+Costs: 0.01% of the price each way plus the trader's slippage setting.
+Several ideas are tested tonight, so a result needs a luck chance below 1% to count.
+Run: python3 ideas.py   Writes ideas.txt (uploaded as reports/ideas.txt).
+"""
+from __future__ import annotations
+
+import math
+from datetime import datetime
+
+import pandas as pd
+
+import soloway_trader as st
+
+HERE = st.HERE
+LUCK_LIMIT = 0.01
+
+
+def _cost_pct(cfg):
+    return 0.01 + float(cfg.get("intraday", {}).get("slippage_pct", 0.02))      # % per side
+
+
+def _luck(xs):
+    if len(xs) < 5:
+        return 1.0
+    m = sum(xs) / len(xs)
+    sd = math.sqrt(sum((x - m) ** 2 for x in xs) / (len(xs) - 1))
+    if sd == 0:
+        return 1.0
+    z = m / (sd / math.sqrt(len(xs)))
+    return 0.5 * math.erfc(z / math.sqrt(2))            # chance of an average this good by luck
+
+
+def _summ(name, trades, day_rets):
+    if not trades:
+        return [f"  {name}: no trades"]
+    n = len(trades)
+    tot = sum(day_rets.values())
+    days = len(day_rets)
+    sharpe = 0
+    if days > 2:
+        m = tot / days
+        sd = math.sqrt(sum((x - m) ** 2 for x in day_rets.values()) / (days - 1))
+        sharpe = m / sd * math.sqrt(252) if sd else 0
+    p = _luck(list(day_rets.values()))
+    ok = "HOLDS UP (beats luck)" if p < LUCK_LIMIT and tot > 0 else "not proven"
+    return [f"  {name}: {n} trades on {days} days, won {sum(t > 0 for t in trades) / n * 100:.0f}%, "
+            f"avg {sum(trades) / n:+.3f}% a trade, total {tot:+.2f}% (about {tot / days * 252:+.0f}% a year), "
+            f"Sharpe {sharpe:.2f}, luck chance {p:.3f} -> {ok}"]
+
+
+# ----------------------------------------------------------------- 1. noise band
+def _download(tickers, period, interval, prepost=False):
+    import yfinance as yf
+    d = yf.download(tickers, period=period, interval=interval, auto_adjust=True, progress=False,
+                    prepost=prepost, group_by="ticker", threads=True, timeout=30)
+    out = {}
+    for t in tickers:
+        try:
+            x = d[t] if isinstance(d.columns, pd.MultiIndex) else d
+            x = x[["Open", "High", "Low", "Close", "Volume"]].dropna()
+            if x.index.tz is None:
+                x.index = x.index.tz_localize("UTC")
+            out[t] = x.tz_convert("America/New_York")
+        except Exception:
+            continue
+    return out
+
+
+def noise_band(df: pd.DataFrame, cfg, check_minutes=(0, 30), tight=False, lookback=14):
+    """Returns (list of trade % results, {day: day % result})."""
+    cost = _cost_pct(cfg)
+    df = df[(df.index.strftime("%H:%M") >= "09:30") & (df.index.strftime("%H:%M") < "16:00")]
+    days = [g for _, g in df.groupby(df.index.date)]
+    moves = []                                    # per day: {time: |close/open - 1|}
+    trades, day_rets = [], {}
+    for n, g in enumerate(days):
+        op = float(g["Open"].iat[0])
+        hm = list(g.index.strftime("%H:%M"))
+        move = {h: abs(float(c) / op - 1) for h, c in zip(hm, g["Close"])}
+        if n >= lookback and n > 0:
+            prev_close = float(days[n - 1]["Close"].iat[-1])
+            hist = moves[-lookback:]
+            up_ref, dn_ref = max(op, prev_close), min(op, prev_close)
+            tp = (g["High"] + g["Low"] + g["Close"]) / 3
+            vwap = (tp * g["Volume"]).cumsum() / g["Volume"].cumsum().replace(0, math.nan)
+            pos, entry, day_ret, stopped = 0, 0.0, 0.0, False
+            for i, h in enumerate(hm):
+                px = float(g["Close"].iat[i])
+                # tight version: 0.5% stop checked on every bar
+                if tight and pos:
+                    lo, hi = float(g["Low"].iat[i]), float(g["High"].iat[i])
+                    stop = entry * (1 - 0.005 * pos)
+                    if (pos > 0 and lo <= stop) or (pos < 0 and hi >= stop):
+                        r = -0.5 - 2 * cost
+                        trades.append(r); day_ret += r; pos = 0
+                        if day_ret <= -1.0:
+                            stopped = True
+                        continue
+                last = i == len(hm) - 1 or h >= "15:55"
+                if not last and int(h[3:]) not in check_minutes:
+                    continue
+                sig = [m.get(h) for m in hist if m.get(h) is not None]
+                if len(sig) < lookback // 2:
+                    continue
+                s = sum(sig) / len(sig)
+                upper, lower = up_ref * (1 + s), dn_ref * (1 - s)
+                vw = float(vwap.iat[i]) if not math.isnan(vwap.iat[i]) else px
+                if pos > 0 and (px < max(upper, vw) or last):
+                    r = (px / entry - 1) * 100 - 2 * cost; trades.append(r); day_ret += r; pos = 0
+                elif pos < 0 and (px > min(lower, vw) or last):
+                    r = (entry / px - 1) * 100 - 2 * cost; trades.append(r); day_ret += r; pos = 0
+                if tight and day_ret <= -1.0:
+                    stopped = True
+                if pos == 0 and not last and not stopped:
+                    if px > upper:
+                        pos, entry = 1, px
+                    elif px < lower:
+                        pos, entry = -1, px
+            day_rets[g.index[0].date()] = day_ret
+        moves.append(move)
+    return trades, day_rets
+
+
+# ----------------------------------------------------------------- 2. trend join
+def trend_join(frames: dict, daily: dict, cfg):
+    cost = _cost_pct(cfg)
+    trades, day_rets = [], {}
+    has_pre = 0
+    for t, df in frames.items():
+        d = daily.get(t)
+        if d is None or len(d) < 210:
+            continue
+        dc = d["Close"]
+        sma200 = dc.rolling(200).mean()
+        dmap = {ix.date(): k for k, ix in enumerate(d.index)}
+        for day, g in df.groupby(df.index.date):
+            k = dmap.get(day)
+            if not k or k < 200:
+                continue
+            prev_close, prev_high = float(dc.iat[k - 1]), float(d["High"].iat[k - 1])
+            if not prev_close > float(sma200.iat[k - 1]):
+                continue
+            hm = g.index.strftime("%H:%M")
+            pre = g[hm < "09:30"]
+            reg = g[(hm >= "09:30") & (hm < "16:00")]
+            if len(reg) < 60:
+                continue
+            if len(pre):
+                has_pre += 1
+            pre_high = float(pre["High"].max()) if len(pre) else 0.0
+            rhm = list(reg.index.strftime("%H:%M"))
+            for i in range(1, len(reg)):
+                if rhm[i] < "10:00" or rhm[i] > "15:30":
+                    continue
+                px = float(reg["Close"].iat[i])
+                high_so_far = float(reg["High"].iloc[:i].max())
+                if px / prev_close - 1 < 0.02:
+                    continue
+                if px > max(prev_high, pre_high, high_so_far):
+                    entry, stop, target = px, px * 0.995, px * 1.01
+                    r = None
+                    for j in range(i + 1, len(reg)):
+                        if float(reg["Low"].iat[j]) <= stop:
+                            r = -0.5; break
+                        if float(reg["High"].iat[j]) >= target:
+                            r = 1.0; break
+                        if rhm[j] >= "15:50":
+                            r = (float(reg["Close"].iat[j]) / entry - 1) * 100; break
+                    if r is None:
+                        r = (float(reg["Close"].iat[-1]) / entry - 1) * 100
+                    r -= 2 * cost
+                    trades.append((day, r))
+                    day_rets[day] = day_rets.get(day, 0) + r / 10     # spread over 10 slots, as the trader would
+                    break
+    trades.sort(key=lambda x: x[0])
+    return [r for _, r in trades], day_rets, has_pre
+
+
+def run(cfg=None, demo=False, out="ideas.txt") -> str:
+    cfg = cfg or st.load_config()
+    lines = [f"IDEA TESTS ({datetime.now():%Y-%m-%d %H:%M})  - measuring only",
+             f"Costs {_cost_pct(cfg):.3f}% each way. Five ideas tested tonight, so a result counts only with a luck chance below {LUCK_LIMIT:.0%}."]
+    try:
+        watch = __import__("watchdog")
+    except Exception:
+        watch = None
+    # 1. noise band
+    lines += ["", "1. NOISE-BAND BREAKOUT (Zarattini, Aziz & Barbon 2024)"]
+    try:
+        for interval, period, checks, label in (("5m", "59d", (0, 30), "5-minute bars, checks every half hour"),
+                                                 ("60m", "729d", (0, 30), "1-hour bars, checks every hour (rougher, longer)")):
+            if watch:
+                watch.beat("idea tests")
+            data = {} if demo else _download(["SPY", "QQQ"], period, interval)
+            if demo:
+                from autopilot import demo_intraday
+                data = {t: demo_intraday(t, 59, 5) for t in ("SPY", "QQQ")}
+            for t, df in data.items():
+                ndays = len(set(df.index.date))
+                lines.append(f"  {t}, {label}: {ndays} days of data ({df.index[0]:%Y-%m-%d} to {df.index[-1]:%Y-%m-%d})")
+                for tight, name in ((False, "study's exits"), (True, "with 0.5% stop and 1% daily limit")):
+                    tr, dr = noise_band(df, cfg, checks, tight)
+                    lines += ["  " + x for x in _summ(name, tr, dr)]
+                bh = (float(df["Close"].iat[-1]) / float(df["Open"].iat[0]) - 1) * 100
+                lines.append(f"    (holding {t} the whole time: {bh:+.1f}%)")
+            if demo:
+                break
+    except Exception as e:
+        lines.append(f"  failed: {e}")
+    # 2. trend join
+    lines += ["", "2. TREND JOIN (buy strong stocks breaking above yesterday's high, premarket high and today's high)"]
+    try:
+        from sp500 import SP500
+        from autopilot import get_daily_many, demo_intraday
+        tickers = list(SP500)
+        if demo:
+            tickers = tickers[:20]
+            frames = {t: demo_intraday(t, 59, 5) for t in tickers}
+            daily = {t: st.get_data(t, {**cfg, "history_days": 400}, True) for t in tickers}
+        else:
+            frames = {}
+            for k in range(0, len(tickers), 50):
+                if watch:
+                    watch.beat("idea tests")
+                frames.update(_download(tickers[k:k + 50], "59d", "5m", prepost=True))
+            daily = {}
+            for k in range(0, len(tickers), 100):
+                if watch:
+                    watch.beat("idea tests")
+                for t, x in _download(tickers[k:k + 100], "2y", "1d").items():
+                    x.index = x.index.tz_localize(None)
+                    daily[t] = x
+            for t in daily:
+                daily[t].index = pd.to_datetime([ix.date() for ix in daily[t].index])
+        tr, dr, pre = trend_join(frames, daily, cfg)
+        nd = len({d for f in frames.values() for d in set(f.index.date)})
+        lines.append(f"  {len(frames)} stocks, {nd} days of 5-minute data; premarket data found on {pre} stock-days"
+                     + ("" if pre else " (NONE: premarket high could not be used)"))
+        lines += _summ("0.5% stop, 1% target, out by 15:50", tr, dr)
+        if tr:
+            cut = len(tr) // 2
+            lines.append(f"  older half of trades (by date) avg {sum(tr[:cut]) / max(cut, 1):+.3f}%, newer half avg {sum(tr[cut:]) / max(len(tr) - cut, 1):+.3f}%")
+    except Exception as e:
+        lines.append(f"  failed: {e}")
+    text = "\n".join(lines)
+    (HERE / out).write_text(text)
+    return text
+
+
+if __name__ == "__main__":
+    import sys
+    print(run(demo="--demo" in sys.argv))

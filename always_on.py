@@ -519,34 +519,38 @@ def try_update(cfg) -> None:
         sys.exit(3)                                     # the "0 Always On" window restarts it
 
 
+YARDSTICKS = [   # (module, report name, what it is) - in the order they run each evening
+    ("health", "market_health.txt", "market-health score"),
+    ("ideas", "ideas.txt", "noise-band and Trend Join idea tests"),
+    ("benchmark", "random_benchmark.txt", "strategies versus random entries"),
+    ("agreement", "agreement.txt", "strategy agreement"),
+]
+
+
 def random_yardstick(cfg):
-    """Once each evening: compare every strategy with random entries (measuring only)."""
-    mark = st.HERE / "benchmark.txt"
+    """Once each evening: the measuring-only tests (they change nothing in the trading)."""
+    import importlib
     today = datetime.now(ET).strftime("%Y-%m-%d")
-    if mark.exists() and today in mark.read_text()[:60]:
-        return
-    try:
-        import benchmark
-        log("Comparing each strategy with random entries...")
-        watchdog.beat("random yardstick")
-        benchmark.run(cfg)
-        if cfg.get("github_token"):
-            import report_upload
-            report_upload._put(cfg, "reports/random_benchmark.txt", mark.read_bytes(), "Random-entry yardstick from the Mac")
-    except Exception as e:
-        log(f"Random-entry comparison failed: {e}")
-        mark.write_text(f"RANDOM-ENTRY YARDSTICK ({today}) failed: {e}")
-    try:
-        import health
-        log("Testing the market-health score...")
-        watchdog.beat("market health")
-        health.run()
-        if cfg.get("github_token"):
-            import report_upload
-            report_upload._put(cfg, "reports/market_health.txt", (st.HERE / "health.txt").read_bytes(),
-                               "Market-health yardstick from the Mac")
-    except Exception as e:
-        log(f"Market-health test failed: {e}")
+    for mod, report, what in YARDSTICKS:
+        if market_open(datetime.now(ET)):
+            return
+        out = st.HERE / (mod + ".txt") if mod != "benchmark" else st.HERE / "benchmark.txt"
+        if out.exists() and today in out.read_text()[:80]:
+            continue
+        try:
+            log(f"Evening test: {what}...")
+            watchdog.beat("evening tests")
+            m = importlib.import_module(mod)
+            m.run(cfg) if mod != "health" else m.run()
+        except Exception as e:
+            out.write_text(f"{what.upper()} ({today}) failed: {e}")
+            log(f"Evening test failed ({what}): {e}")
+        try:
+            if cfg.get("github_token"):
+                import report_upload
+                report_upload._put(cfg, "reports/" + report, out.read_bytes(), f"Evening test from the Mac: {what}")
+        except Exception:
+            pass
 
 
 def run(cfg, demo: bool = False, max_batches: int | None = None):
