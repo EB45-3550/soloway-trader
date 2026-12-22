@@ -1,21 +1,76 @@
 {
-  "cash": 24998.567338647463,
-  "positions": {},
+  "cash": 24225.458462071703,
+  "positions": {
+    "GC=F": {
+      "ticker": "GC=F",
+      "setup": "break-and-back",
+      "side": "short",
+      "entry_date": "2026-12-22 10:01",
+      "entry": 3627.174322363281,
+      "stop": 3645.3101939750973,
+      "initial_stop": 3645.3101939750973,
+      "target": 3590.902579139649,
+      "shares": 0.21,
+      "bars_held": 4,
+      "partial_done": false,
+      "realized": 0.0,
+      "a_setup": true,
+      "last_bar": "2026-12-22 10:10",
+      "mfe_R": 0.3845622278701013,
+      "mae_R": 0.04552732035117123,
+      "ctx": {
+        "ticker": "GC=F",
+        "setup": "break-and-back",
+        "side": "short",
+        "a_setup": true,
+        "time": "09:50",
+        "bias": "down",
+        "rsi": 47.2,
+        "market": "high",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 0.54,
+        "swing": "normal",
+        "last30": "flat",
+        "volume": "light",
+        "gap": "gap with the trade",
+        "day_move": "day flat",
+        "weekday": "Tuesday"
+      }
+    }
+  },
   "full_shares": {
-    "GC=F": 0.1
+    "GC=F": 0.21,
+    "TTWO": 7,
+    "MSFT": 1,
+    "ORCL": 3
   },
   "discipline": {
     "strikes": {
-      "2026-12-21": 1
+      "2026-12-21": 1,
+      "2026-12-22": 3
     },
     "streak": {
       "overnight range breakout (gold)": [
         "2026-12",
         1
+      ],
+      "break-and-back": [
+        "2026-12",
+        1
+      ],
+      "double-top": [
+        "2026-12",
+        1
+      ],
+      "flag breakout": [
+        "2026-12",
+        1
       ]
     },
     "risk_today": {
-      "2026-12-21": 0.007266146577636573
+      "2026-12-21": 0.007266146577636573,
+      "2026-12-22": 0.060849484945716896
     }
   },
   "closed": [
@@ -57,6 +112,136 @@
       "why_lost": [
         "no_follow_through",
         "against_market",
+        "opening_chop",
+        "b_setup"
+      ]
+    },
+    {
+      "ticker": "TTWO",
+      "setup": "break-and-back",
+      "side": "short",
+      "entry_date": "2026-12-22 10:01",
+      "entry": 209.89,
+      "exit_date": "2026-12-22 10:05",
+      "exit": 210.94,
+      "shares": 7,
+      "pnl": -7.35,
+      "R": -1.0,
+      "exit_reason": "stop",
+      "a_setup": true,
+      "bars_held": 2,
+      "mfe_R": 0.75,
+      "mae_R": 2.04,
+      "ctx": {
+        "ticker": "TTWO",
+        "setup": "break-and-back",
+        "side": "short",
+        "a_setup": true,
+        "time": "09:55",
+        "bias": "range",
+        "rsi": 45.4,
+        "market": "high",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 0.82,
+        "swing": "wild",
+        "last30": "flat",
+        "volume": "normal",
+        "gap": "no gap",
+        "day_move": "day flat",
+        "weekday": "Tuesday",
+        "pattern": "double top"
+      },
+      "why_lost": [
+        "instant_stop",
+        "gave_back",
+        "against_market",
+        "news_headwind",
+        "opening_chop"
+      ]
+    },
+    {
+      "ticker": "MSFT",
+      "setup": "double-top",
+      "side": "short",
+      "entry_date": "2026-12-22 10:05",
+      "entry": 459.41,
+      "exit_date": "2026-12-22 10:15",
+      "exit": 461.71,
+      "shares": 1,
+      "pnl": -2.3,
+      "R": -1.0,
+      "exit_reason": "stop",
+      "a_setup": true,
+      "bars_held": 3,
+      "mfe_R": 0.21,
+      "mae_R": 1.41,
+      "ctx": {
+        "ticker": "MSFT",
+        "setup": "double-top",
+        "side": "short",
+        "a_setup": true,
+        "time": "10:00",
+        "bias": "down",
+        "rsi": 51.3,
+        "market": "high",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 0.75,
+        "swing": "normal",
+        "last30": "against the trade",
+        "volume": "normal",
+        "gap": "no gap",
+        "day_move": "day flat",
+        "weekday": "Tuesday",
+        "pattern": "double top"
+      },
+      "why_lost": [
+        "against_market",
+        "news_headwind",
+        "opening_chop"
+      ]
+    },
+    {
+      "ticker": "ORCL",
+      "setup": "flag breakout",
+      "side": "short",
+      "entry_date": "2026-12-22 10:15",
+      "entry": 117.28,
+      "exit_date": "2026-12-22 10:15",
+      "exit": 117.86,
+      "shares": 3,
+      "pnl": -1.76,
+      "R": -1.0,
+      "exit_reason": "stop",
+      "a_setup": false,
+      "bars_held": 1,
+      "mfe_R": 0.1,
+      "mae_R": 1.37,
+      "ctx": {
+        "ticker": "ORCL",
+        "setup": "flag breakout",
+        "side": "short",
+        "a_setup": false,
+        "time": "10:10",
+        "bias": "range",
+        "rsi": 29.9,
+        "market": "high",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 0.11,
+        "swing": "wild",
+        "last30": "flat",
+        "volume": "light",
+        "gap": "gap with the trade",
+        "day_move": "day flat",
+        "weekday": "Tuesday",
+        "pattern": "bear flag"
+      },
+      "why_lost": [
+        "instant_stop",
+        "against_market",
+        "news_headwind",
         "opening_chop",
         "b_setup"
       ]
