@@ -103,6 +103,71 @@ def get_intraday(ticker: str, cfg: dict, demo: bool, days: int) -> pd.DataFrame 
         return None
 
 
+def get_intraday_many(tickers: list[str], cfg: dict, demo: bool, days: int) -> dict:
+    """5-minute bars for many stocks in a few big downloads (much faster than one by one).
+    Futures such as gold (GC=F) still go through get_intraday for their overnight range."""
+    out = {}
+    plain = [t for t in tickers if "=" not in t]
+    for t in tickers:
+        if "=" in t or demo:
+            df = get_intraday(t, cfg, demo, days)
+            if df is not None:
+                out[t] = df
+    if demo or not plain:
+        return out
+    m = cfg["intraday"]["bar_minutes"]
+    now = pd.Timestamp.now(tz=ET)
+    try:
+        import yfinance as yf
+    except Exception:
+        return out
+    for k in range(0, len(plain), 50):
+        chunk = plain[k:k + 50]
+        try:
+            d = yf.download(chunk, period=f"{min(days, 59)}d", interval=f"{m}m", auto_adjust=True,
+                            progress=False, prepost=False, group_by="ticker", threads=True, timeout=30)
+        except Exception as e:
+            print(f"  could not get {m}-minute data for {len(chunk)} stocks: {e}")
+            continue
+        for t in chunk:
+            try:
+                x = d[t] if isinstance(d.columns, pd.MultiIndex) else d
+                x = x[["Open", "High", "Low", "Close", "Volume"]].dropna()
+                if x.index.tz is None:
+                    x.index = x.index.tz_localize("UTC")
+                x.index = x.index.tz_convert(ET)
+                x = x[x.index + pd.Timedelta(minutes=m) <= now]
+                if len(x):
+                    out[t] = x
+            except Exception:
+                continue
+    return out
+
+
+def get_daily_many(tickers: list[str], cfg: dict, demo: bool) -> dict:
+    """Daily bars for many stocks at once (for the daily trend)."""
+    if demo:
+        return {}
+    out = {}
+    try:
+        import yfinance as yf
+        for k in range(0, len(tickers), 100):
+            chunk = tickers[k:k + 100]
+            d = yf.download(chunk, period="1y", interval="1d", auto_adjust=True, progress=False,
+                            group_by="ticker", threads=True, timeout=30)
+            for t in chunk:
+                try:
+                    x = d[t][["Open", "High", "Low", "Close", "Volume"]].dropna()
+                    if len(x) > 60:
+                        x.index = x.index.tz_localize(None) if x.index.tz is not None else x.index
+                        out[t] = x
+                except Exception:
+                    continue
+    except Exception as e:
+        print(f"  could not get daily data: {e}")
+    return out
+
+
 def daily_from_intraday(df: pd.DataFrame) -> pd.DataFrame:
     d = df.resample("1D").agg({"Open": "first", "High": "max", "Low": "min", "Close": "last", "Volume": "sum"}).dropna()
     d.index = d.index.tz_localize(None)
@@ -386,6 +451,10 @@ class Autopilot:
                "stop_pct": round(abs(sig.entry - sig.stop) / sig.entry * 100, 3),
                "dist_atr": round(abs(sig.entry - sig.level) / row["ATR"], 2) if row["ATR"] else 0,
                **fluctuation(df, sig.side)}
+        if self.practice_all:
+            ctx["acct"] = "practice"                 # practice account on live prices
+        elif not self.sim:
+            ctx["acct"] = "main"
         try:
             import patterns as pt
             pats = pt.active_patterns(df)
@@ -399,8 +468,12 @@ class Autopilot:
         if lmult == 0:
             self._skip(t, f"setup found, but skipped: {lwhy}" if lwhy else "setup found, but it learned to skip this situation")
             return "skip"
-        shares, risk_pct = st.size_position(sig, equity, self.broker.cash, ic)
+        # the practice account isn't limited by cash: every setup gets traded and scored
+        cash = float("inf") if self.practice_all else self.broker.cash
+        shares, risk_pct = st.size_position(sig, equity, cash, ic)
         shares = st.round_qty(shares * self.mult.get(t, 1.0) * lmult, t)
+        if shares <= 0 and self.practice_all:
+            shares = st.qty_step(t)                  # at least the smallest amount, so it still counts
         if shares <= 0:
             self._skip(t, "setup found, but position size came out to zero shares")
             return "skip"

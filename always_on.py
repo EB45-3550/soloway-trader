@@ -31,7 +31,7 @@ import pandas as pd
 import soloway_trader as st
 import autopilot as apm
 import strategies as sb
-from autopilot import Autopilot, ET, get_intraday
+from autopilot import Autopilot, ET, get_intraday, get_intraday_many, get_daily_many
 import dashboard
 import watchdog
 from sp500 import SP500
@@ -53,6 +53,7 @@ EXTRA_MARKETS = ["GC=F"]
 # (Erik lifted the gold-only week on 2026-12-22: live trading now covers S&P 500 stocks and gold)
 LIVE_ONLY: dict = {}
 LIVE_PICKS = 40
+PRACTICE_PICKS = 150     # S&P 500 stocks the practice account watches during market hours
 LIVE_MAX_POSITIONS = 10  # trades the main paper account may hold at once (Erik, 2026-12-22)          # S&P 500 stocks picked each morning for live trading
 LESSONS = "lessons.json"
 STUDIED = st.HERE / "studied.json"
@@ -268,6 +269,12 @@ def write_report(cfg, live: Autopilot | None):
                         print(f"    {t}: {n:>3}x {why[:120]}")
         except Exception:
             pass
+        try:
+            import scorecard
+            print("\n" + scorecard.text(scorecard.build({"closed": broker.closed},
+                                                      json.loads((st.HERE / LESSONS).read_text()))))
+        except Exception as e:
+            print(f"\n(scorecard unavailable: {e})")
         studied = load_studied()
         print(f"\nSTUDYING PAST CHARTS: {len(studied)} stocks studied so far")
         learner = Learner(st.HERE / LESSONS, cfg)
@@ -372,11 +379,22 @@ def morning_pick(cfg, demo: bool, n: int = LIVE_PICKS) -> list[str]:
     except Exception as e:
         log(f"S&P 500 scan failed ({e}); using the usual watchlist")
         return []
-    liquid = sorted(rows, key=lambda r: -r[1])[:200]                 # the 200 most traded
-    picks = [t for t, _, _ in sorted(liquid, key=lambda r: -r[2])[:n]]  # the n that move most
-    cache.write_text(json.dumps({"date": today, "picks": picks}))
+    liquid = sorted(rows, key=lambda r: -r[1])[:250]                 # the most traded
+    ranked = [t for t, _, _ in sorted(liquid, key=lambda r: -r[2])]   # the ones that move most first
+    picks = ranked[:n]
+    cache.write_text(json.dumps({"date": today, "picks": picks, "ranked": ranked}))
     log(f"Morning scan of the S&P 500: trading {', '.join(picks)}")
     return picks
+
+
+def practice_pick(cfg, demo: bool, n: int = PRACTICE_PICKS) -> list[str]:
+    """The wider list the practice account watches: the n most active S&P 500 stocks."""
+    morning_pick(cfg, demo)
+    try:
+        c = json.loads((st.HERE / "picks.json").read_text())
+        return (c.get("ranked") or c.get("picks") or [])[:n]
+    except Exception:
+        return SP500[:n] if demo else []
 
 
 def live_day(cfg, demo: bool) -> Autopilot:
@@ -410,7 +428,8 @@ def live_day(cfg, demo: bool) -> Autopilot:
     shadow = None
     if cfg.get("live_practice", True):
         pcfg = json.loads(json.dumps(cfg))
-        pcfg["intraday"].update({"max_positions": 20, "daily_loss_limit_pct": 100.0, "max_daily_risk_pct": 100.0})
+        pcfg["intraday"].update({"max_positions": 100, "daily_loss_limit_pct": 100.0, "max_daily_risk_pct": 100.0,
+                                 "skip_midday_from": "99:99", "skip_midday_to": "00:00"})
         pcfg["three_strikes_per_day"] = 999
         pcfg["bench_after_consecutive_failures"] = 999
         shadow = Autopilot(pcfg, demo, sim=True, learn_file=LESSONS, sim_name="live_practice", practice_all=True)
@@ -418,6 +437,11 @@ def live_day(cfg, demo: bool) -> Autopilot:
         shadow.daily_frames = ap.daily_frames
         shadow.market_risk = ap.market_risk
         ap.shadow = shadow
+        practice_extra = [t for t in practice_pick(cfg, demo) if t not in watch]
+        for t, d in get_daily_many(practice_extra, cfg, demo).items():
+            ap.daily_frames[t] = d
+    else:
+        practice_extra = []
     m = cfg["intraday"]["bar_minutes"]
     log("Market open: live paper trading started" + (" (plus a practice account that takes every setup)" if shadow else "") + ".")
     last_report = time.time()
@@ -425,18 +449,18 @@ def live_day(cfg, demo: bool) -> Autopilot:
     while market_open(datetime.now(ET)):
         watchdog.beat("live trading")
         now = datetime.now(ET)
-        frames = {}
-        for t in watch:
-            df = get_intraday(t, cfg, demo, 5)
-            if df is not None and len(df) > 80:
-                frames[t] = st.add_indicators(df).tail(300)
+        all_frames = {}
+        for t, df in get_intraday_many(watch + practice_extra, cfg, demo, 5).items():
+            if len(df) > 80:
+                all_frames[t] = st.add_indicators(df).tail(300)
+        frames = {t: f for t, f in all_frames.items() if t in watch}
         try:
             ap.on_bar(pd.Timestamp(now), frames)
         except Exception as e:
             log(f"error this cycle, will retry next bar: {e}")
         if shadow is not None:
             try:
-                shadow.on_bar(pd.Timestamp(now), frames)
+                shadow.on_bar(pd.Timestamp(now), all_frames)
             except Exception as e:
                 log(f"practice account error this cycle: {e}")
         ap.broker.save()
@@ -463,7 +487,8 @@ def live_day(cfg, demo: bool) -> Autopilot:
     if ap.day is not None:
         ap.end_of_day(pd.Timestamp(datetime.now(ET)), None)
     if shadow is not None and shadow.day is not None:
-        shadow.flatten(pd.Timestamp(datetime.now(ET)), {t: f["Close"].iat[-1] for t, f in frames.items()}, "end of day")
+        px = {t: (all_frames[t]["Close"].iat[-1] if t in all_frames else p.entry) for t, p in shadow.broker.positions.items()}
+        shadow.flatten(pd.Timestamp(datetime.now(ET)), px, "end of day")
         shadow.end_of_day(pd.Timestamp(datetime.now(ET)), None)
     log("Market closed: live trading done for today.")
     return ap
