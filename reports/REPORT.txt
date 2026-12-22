@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Tuesday December 22, 2026 14:10 New York time
+SOLOWAY TRADER REPORT - Tuesday December 22, 2026 14:25 New York time
 ======================================================================
 
 LIVE PAPER TRADING (real prices, pretend money)
@@ -7,20 +7,20 @@ LIVE PAPER TRADING (real prices, pretend money)
   Last 5 trading days:
     2026-12-21: 1 trades, 0 won, P&L -1.43
     2026-12-22: 14 trades, 9 won, P&L +3.70
-  Practice account on live prices today (takes every setup, quarter size, to learn faster): 101 trades, 42 won, -14.0R, 13 open
+  Practice account on live prices today (takes every setup, quarter size, to learn faster): 105 trades, 45 won, -12.1R, 9 open
   Latest activity:
-    [2026-12-22 13:45] PRACTICE LITE: stop - sold 1 @ 630.74  P&L -3.21
-    [2026-12-22 13:50] PRACTICE CRWD: partial at 1R - sold 1 @ 254.06  P&L +1.26
-    [2026-12-22 13:55] Report sent to GitHub.
-    [2026-12-22 13:55] PRACTICE TTWO: why it lost: was up at least half the risk, then reversed to the stop: should have locked gains sooner; the overall market was
-    [2026-12-22 13:55] PRACTICE TTWO: stop - sold 3 @ 211.32  P&L -3.15
-    [2026-12-22 13:55] PRACTICE TSLA: partial at 1R - sold 1 @ 392.05  P&L +1.95
     [2026-12-22 13:55] PRACTICE ON: partial at 1R - sold 5 @ 68.15  P&L +1.70
     [2026-12-22 14:00] PRACTICE APP: 1R target - sold 1 @ 497.20  P&L +2.47
     [2026-12-22 14:00] PRACTICE WDC: target - sold 1 @ 350.61  P&L +3.47
     [2026-12-22 14:00] PRACTICE HOOD: why it lost: the overall market was in a downtrend / high-risk mode; lower-quality B-setup (no extra confluence)
     [2026-12-22 14:00] PRACTICE HOOD: stop - sold 10 @ 74.41  P&L -3.70
     [2026-12-22 14:00] PRACTICE COHR: partial at 1R - sold 1 @ 247.68  P&L +1.23
+    [2026-12-22 14:10] Report sent to GitHub.
+    [2026-12-22 14:10] PRACTICE FTNT: trail/breakeven stop - sold 2 @ 195.78  P&L +1.83
+    [2026-12-22 14:10] PRACTICE CRWD: trail/breakeven stop - sold 2 @ 253.68  P&L +1.75
+    [2026-12-22 14:15] PRACTICE AAPL: why it lost: went nowhere and was closed by the time stop: setup had no momentum; the overall market was in a downtrend / high
+    [2026-12-22 14:15] PRACTICE AAPL: time stop - sold 2 @ 341.59  P&L -0.67
+    [2026-12-22 14:15] PRACTICE COHR: trail/breakeven stop - sold 2 @ 246.45  P&L +0.00
   Setups seen but passed over on 2026-12-22 (count of 5-minute checks):
     SPY:   1x setup found, but position size came out to zero shares
     SPY:   1x setup found, but skipped: strategy 'trend pullback (Holy Grail)' is retired (it kept losing)
