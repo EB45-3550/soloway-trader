@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Tuesday December 22, 2026 12:45 New York time
+SOLOWAY TRADER REPORT - Tuesday December 22, 2026 13:00 New York time
 ======================================================================
 
 LIVE PAPER TRADING (real prices, pretend money)
@@ -7,20 +7,20 @@ LIVE PAPER TRADING (real prices, pretend money)
   Last 5 trading days:
     2026-12-21: 1 trades, 0 won, P&L -1.43
     2026-12-22: 14 trades, 9 won, P&L +3.70
-  Practice account on live prices today (takes every setup, quarter size, to learn faster): 51 trades, 28 won, +8.4R, 22 open
+  Practice account on live prices today (takes every setup, quarter size, to learn faster): 52 trades, 28 won, +7.4R, 34 open
   Latest activity:
-    [2026-12-22 12:35] PRACTICE AKAM: partial at 1R - sold 3 @ 119.82  P&L +1.79
-    [2026-12-22 12:40] PRACTICE SNDK: test trade at quarter size for retired strategy 'break-and-back'
-    [2026-12-22 12:40] PRACTICE SNDK: SELL SHORT 9 @ 85.00 (break-and-back)  stop 85.43 (-0.50%)  target 84.15 (+1.00%)  max loss $3.83 = 0.02% of account
-    [2026-12-22 12:40] PRACTICE AMZN: why it lost: went nowhere and was closed by the time stop: setup had no momentum; the overall market was in a downtrend / high
-    [2026-12-22 12:40] PRACTICE AMZN: time stop - sold 2 @ 270.87  P&L -0.99
-    [2026-12-22 12:40] PRACTICE LRCX: trail/breakeven stop - sold 2 @ 176.46  P&L +0.88
-    [2026-12-22 12:40] PRACTICE BE: why it lost: was up at least half the risk, then reversed to the stop: should have locked gains sooner; the overall market was i
-    [2026-12-22 12:40] PRACTICE BE: stop - sold 3 @ 201.24  P&L -3.00
-    [2026-12-22 12:45] PRACTICE CIEN: strategy 'RSI-2 dip buy' is on trial: quarter size
-    [2026-12-22 12:45] PRACTICE CIEN: SELL SHORT 2 @ 269.10 (RSI-2 dip buy)  stop 270.44 (-0.50%)  target 266.41 (+1.00%)  max loss $2.69 = 0.01% of account
-    [2026-12-22 12:45] PRACTICE LITE: strategy 'RSI-2 dip buy' is on trial: quarter size
-    [2026-12-22 12:45] PRACTICE LITE: SELL SHORT 1 @ 619.55 (RSI-2 dip buy)  stop 622.64 (-0.50%)  target 613.35 (+1.00%)  max loss $3.10 = 0.01% of account
+    [2026-12-22 12:50] PRACTICE LRCX: strategy 'RSI-2 dip buy' is on trial: quarter size
+    [2026-12-22 12:50] PRACTICE LRCX: SELL SHORT 4 @ 176.83 (RSI-2 dip buy)  stop 177.72 (-0.50%)  target 175.07 (+1.00%)  max loss $3.54 = 0.01% of account
+    [2026-12-22 12:55] PRACTICE QQQ: SELL SHORT 1 @ 664.94 (trend pullback (Holy Grail))  stop 668.26 (-0.50%)  target 658.29 (+1.00%)  max loss $3.32 = 0.01% of ac
+    [2026-12-22 12:55] PRACTICE TER: SELL SHORT 3 @ 221.95 (trend pullback (Holy Grail))  stop 223.06 (-0.50%)  target 219.73 (+1.00%)  max loss $3.33 = 0.01% of ac
+    [2026-12-22 12:55] PRACTICE AMAT: SELL SHORT 2 @ 294.44 (trend pullback (Holy Grail))  stop 295.91 (-0.50%)  target 291.50 (+1.00%)  max loss $2.94 = 0.01% of a
+    [2026-12-22 13:00] PRACTICE NVDA: strategy 'flag breakout' is on trial: quarter size
+    [2026-12-22 13:00] PRACTICE NVDA: SELL SHORT 5 @ 134.50 (flag breakout)  stop 135.18 (-0.50%)  target 133.16 (+1.00%)  max loss $3.36 = 0.01% of account
+    [2026-12-22 13:00] PRACTICE SNDK: SELL SHORT 9 @ 85.10 (break-and-back)  stop 85.52 (-0.50%)  target 84.25 (+1.00%)  max loss $3.83 = 0.02% of account
+    [2026-12-22 13:00] PRACTICE MU: SELL SHORT 1 @ 767.69 (inside-bar breakout)  stop 771.53 (-0.50%)  target 760.01 (+1.00%)  max loss $3.84 = 0.02% of account
+    [2026-12-22 13:00] PRACTICE CRWD: BUY 3 @ 252.80 (VWAP reclaim)  stop 251.54 (-0.50%)  target 255.33 (+1.00%)  max loss $3.79 = 0.02% of account
+    [2026-12-22 13:00] PRACTICE ANET: strategy 'Squeeze Momentum (LazyBear)' is on trial: quarter size
+    [2026-12-22 13:00] PRACTICE ANET: BUY 3 @ 224.83 (Squeeze Momentum (LazyBear))  stop 223.71 (-0.50%)  target 227.08 (+1.00%)  max loss $3.37 = 0.01% of account
   Setups seen but passed over on 2026-12-22 (count of 5-minute checks):
     SPY:   1x setup found, but position size came out to zero shares
     SPY:   1x setup found, but skipped: strategy 'trend pullback (Holy Grail)' is retired (it kept losing)
