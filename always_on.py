@@ -592,7 +592,7 @@ YARDSTICKS = [   # (module, report name, what it is) - in the order they run eac
     ("benchmark", "random_benchmark.txt", "strategies versus random entries"),
     ("agreement", "agreement.txt", "strategy agreement"),
     ("ideas_long", "ideas_long.txt", "noise-band and Trend Join on the long price history"),
-    ("tail", "bottoming_tail.txt", "bottoming-tail next-day test (10 years of daily bars)"),
+    ("tail", "bottoming_tail.txt", "bottoming-tail next-day test (20 years of daily bars)"),
 ]
 
 

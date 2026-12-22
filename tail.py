@@ -3,7 +3,7 @@
 sharply and then recovers by the close (long lower wick, close near the high). Does buying at the
 next day's open and selling at that day's close do better than an ordinary next day?
 
-Daily bars from Yahoo, 10 years, SPY/QQQ/IWM/DIA and all S&P 500 stocks. A bottoming tail day:
+Daily bars from Yahoo, 20 years, SPY/QQQ/IWM/DIA and all S&P 500 stocks. A bottoming tail day:
 lower wick (lower of open/close minus the low) at least 1x the 14-day average range (ATR), and the
 close in the top 30% of the day's range. Costs 0.03% each way. Compared with every ordinary next
 day of the same stocks. Judged in the older and newer halves of the years, and year by year;
@@ -32,7 +32,7 @@ def _download(tickers, demo):
     out = {}
     for k in range(0, len(tickers), 100):
         try:
-            d = yf.download(tickers[k:k + 100], period="10y", interval="1d", auto_adjust=True,
+            d = yf.download(tickers[k:k + 100], period="20y", interval="1d", auto_adjust=True,
                             progress=False, group_by="ticker", threads=True, timeout=30)
         except Exception:
             continue
@@ -77,7 +77,7 @@ def run(cfg=None, demo=False, out="tail.txt") -> str:
                 continue
             (tail if bool(is_tail.iat[k]) else normal).append((d.index[k + 1], r))
     lines = [f"BOTTOMING-TAIL TEST ({datetime.now():%Y-%m-%d %H:%M})  - measuring only",
-             f"{len(data)} stocks and index funds, daily bars about 10 years. Next day: buy at the open, sell at the close, "
+             f"{len(data)} stocks and index funds, daily bars about 20 years. Next day: buy at the open, sell at the close, "
              f"costs {COST}% each way."]
     if len(tail) < 30:
         lines.append(f"Too few bottoming-tail days ({len(tail)}).")
