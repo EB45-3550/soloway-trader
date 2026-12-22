@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Monday December 21, 2026 19:00 New York time
+SOLOWAY TRADER REPORT - Monday December 21, 2026 19:16 New York time
 ======================================================================
 
 LIVE PAPER TRADING (real prices, pretend money)
@@ -7,18 +7,18 @@ LIVE PAPER TRADING (real prices, pretend money)
   Last 5 trading days:
     2026-12-21: 1 trades, 0 won, P&L -1.43
   Latest activity:
-    [2026-12-18 10:00] PRACTICE GC=F: SELL SHORT 0.21 @ 3645.07 (flag breakout)  stop 3663.30 (-0.50%)  target 3608.62 (+1.00%)  max loss $3.83 = 0.02% of account
-    [2026-12-18 11:00] PRACTICE GC=F: why it lost: went nowhere and was closed by the time stop: setup had no momentum; the overall market was in a downtrend / high
-    [2026-12-18 11:00] PRACTICE GC=F: time stop - sold 0.21 @ 3655.50  P&L -2.19
-    [2026-12-18 15:55] PRACTICE === Day 2026-12-18 done: 1 trades, P&L -2.19, account $25,042.25 ===
-    [2026-12-21 16:34] Strategy lab: tested double top/bottom break, flag breakout, head and shoulders break, triangle breakout on GC=F: 19 practice trades, 12 won,
-    [2026-12-21 16:34] All available days studied. Waiting for new market data...
-    [2026-12-21 18:59] Updated to the newest version: always_on.py, autopilot.py, learner.py, news_outlook.py, strategies.py
-    [2026-12-21 18:59] Restarting to use the new version...
     [2026-12-21 18:59] Live dashboard: http://localhost:8050  (open it in your browser)
     [2026-12-21 18:59] ALWAYS-ON started. Leave this window open; it keeps your Mac awake. Ctrl+C to stop.
     [2026-12-21 19:00] Safety: stop <= 0.5% | daily loss limit 1.0% | flat by 15:50 | pretend money
     [2026-12-21 19:00] Strategy lab: tested overnight false break (gold) on SPY, QQQ, IWM: 0 practice trades, 0 won, +0.0R
+    [2026-12-21 19:00] Report sent to GitHub.
+    [2026-12-21 19:00] Strategy lab: tested overnight false break (gold) on AAPL, MSFT, NVDA, AMZN: 0 practice trades, 0 won, +0.0R
+    [2026-12-21 19:00] Strategy lab: tested overnight false break (gold) on META, GOOGL, AMD, TSLA: 0 practice trades, 0 won, +0.0R
+    [2026-12-21 19:01] Strategy lab: tested overnight false break (gold) on GLD, GDX, SLV, JPM: 0 practice trades, 0 won, +0.0R
+    [2026-12-21 19:01] Strategy lab: tested overnight false break (gold) on BAC, XOM, CVX, WMT: 0 practice trades, 0 won, +0.0R
+    [2026-12-21 19:01] Strategy lab: tested overnight false break (gold) on COST, NFLX, CRM, ORCL: 0 practice trades, 0 won, +0.0R
+    [2026-12-21 19:01] Strategy lab: tested overnight false break (gold) on AVGO, INTC, MU, UBER: 0 practice trades, 0 won, +0.0R
+    [2026-12-21 19:16] Strategy lab: tested overnight false break (gold) on PLTR, DIS, BA: 0 practice trades, 0 won, +0.0R
 
 STUDYING PAST CHARTS: 41 stocks studied so far
 
