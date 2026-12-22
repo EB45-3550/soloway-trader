@@ -1,0 +1,33 @@
+IDEA TESTS (2026-12-22 17:01)  - measuring only
+Costs 0.030% each way. Seven ideas tested in all, so a result counts only with a luck chance below 1%.
+
+1. NOISE-BAND BREAKOUT (Zarattini, Aziz & Barbon 2024)
+  SPY, 5-minute bars, checks every half hour: 59 days of data (2026-09-30 to 2026-12-22)
+    study's exits: 55 trades on 45 days, won 29%, avg +0.057% a trade, total +3.13% (about +18% a year), Sharpe 1.41, luck chance 0.276 -> not proven
+    with 0.5% stop and 1% daily limit: 54 trades on 45 days, won 28%, avg +0.045% a trade, total +2.42% (about +14% a year), Sharpe 1.06, luck chance 0.327 -> not proven
+    (holding SPY the whole time: -4.9%)
+  QQQ, 5-minute bars, checks every half hour: 59 days of data (2026-09-30 to 2026-12-22)
+    study's exits: 57 trades on 45 days, won 37%, avg +0.089% a trade, total +5.07% (about +28% a year), Sharpe 1.81, luck chance 0.222 -> not proven
+    with 0.5% stop and 1% daily limit: 56 trades on 45 days, won 32%, avg +0.084% a trade, total +4.71% (about +26% a year), Sharpe 1.68, luck chance 0.239 -> not proven
+    (holding QQQ the whole time: -9.6%)
+  SPY, 1-hour bars, checks every hour (rougher, longer): 729 days of data (2024-01-29 to 2026-12-22)
+    study's exits: 507 trades on 715 days, won 34%, avg -0.058% a trade, total -29.63% (about -10% a year), Sharpe -1.71, luck chance 0.998 -> not proven
+    with 0.5% stop and 1% daily limit: 509 trades on 715 days, won 32%, avg -0.069% a trade, total -34.94% (about -12% a year), Sharpe -2.14, luck chance 1.000 -> not proven
+    (holding SPY the whole time: +49.4%)
+  QQQ, 1-hour bars, checks every hour (rougher, longer): 729 days of data (2024-01-29 to 2026-12-22)
+    study's exits: 469 trades on 715 days, won 42%, avg -0.001% a trade, total -0.36% (about -0% a year), Sharpe -0.01, luck chance 0.509 -> not proven
+    with 0.5% stop and 1% daily limit: 471 trades on 715 days, won 41%, avg +0.002% a trade, total +0.87% (about +0% a year), Sharpe 0.03, luck chance 0.477 -> not proven
+    (holding QQQ the whole time: +57.7%)
+
+3. QQQ OPENING-RANGE BREAKOUT (first 30 minutes), costs included
+  QQQ: 59 days of 5-minute data (far too few to confirm the video's 61%)
+  buy-only, stop at the range low (video): 32 trades on 32 days, won 50%, avg -0.026% a trade, total -0.82% (about -6% a year), Sharpe -0.52, luck chance 0.573 -> not proven
+  buy-only, stop no wider than 0.5%: 32 trades on 32 days, won 50%, avg +0.036% a trade, total +1.17% (about +9% a year), Sharpe 0.85, luck chance 0.381 -> not proven
+  two-sided (buys and short sales), stop at the other side: 56 trades on 56 days, won 46%, avg +0.048% a trade, total +2.70% (about +12% a year), Sharpe 0.77, luck chance 0.359 -> not proven
+  two-sided, stop no wider than 0.5%: 56 trades on 56 days, won 41%, avg +0.065% a trade, total +3.62% (about +16% a year), Sharpe 1.12, luck chance 0.299 -> not proven
+  just buy at 10:00 every day, sell at the close: 58 trades on 58 days, won 48%, avg -0.321% a trade, total -18.60% (about -81% a year), Sharpe -3.85, luck chance 0.968 -> not proven
+
+2. TREND JOIN (buy strong stocks breaking above yesterday's high, premarket high and today's high)
+  503 stocks, 59 days of 5-minute data; premarket data found on 9860 stock-days
+  0.5% stop, 1% target, out by 15:50: 270 trades on 40 days, won 4%, avg -0.506% a trade, total -13.67% (about -86% a year), Sharpe -19.18, luck chance 1.000 -> not proven
+  older half of trades (by date) avg -0.495%, newer half avg -0.517%
