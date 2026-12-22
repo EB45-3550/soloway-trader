@@ -52,7 +52,8 @@ EXTRA_MARKETS = ["GC=F"]
 # trade already open is still managed and closed as usual)
 # (Erik lifted the gold-only week on 2026-12-22: live trading now covers S&P 500 stocks and gold)
 LIVE_ONLY: dict = {}
-LIVE_PICKS = 40          # S&P 500 stocks picked each morning for live trading
+LIVE_PICKS = 40
+LIVE_MAX_POSITIONS = 10  # trades the main paper account may hold at once (Erik, 2026-12-22)          # S&P 500 stocks picked each morning for live trading
 LESSONS = "lessons.json"
 STUDIED = st.HERE / "studied.json"
 LAB = st.HERE / "lab_studied.json"
@@ -381,6 +382,10 @@ def morning_pick(cfg, demo: bool, n: int = LIVE_PICKS) -> list[str]:
 def live_day(cfg, demo: bool) -> Autopilot:
     """Trade live (paper) until the close, then return."""
     ap = Autopilot(cfg, demo, learn_file=LESSONS)
+    # Erik (2026-12-22): hold at least 10 trades at once. Each trade is capped at 10% of the
+    # account (was 25%) so 10 fit in the money available; stops and daily limits are unchanged.
+    ap.icfg["max_positions"] = max(LIVE_MAX_POSITIONS, ap.icfg["max_positions"])
+    ap.icfg["max_position_pct"] = min(ap.icfg["max_position_pct"], 100 / ap.icfg["max_positions"])
     extra = [] if cfg.get("broker") == "alpaca" else cfg.get("extra_markets", EXTRA_MARKETS)   # Alpaca can't trade futures
     watch = cfg["watchlist"] + [t for t in extra if t not in cfg["watchlist"]]
     if cfg.get("live_sp500", True):
