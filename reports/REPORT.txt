@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Monday December 21, 2026 19:16 New York time
+SOLOWAY TRADER REPORT - Tuesday December 22, 2026 03:15 New York time
 ======================================================================
 
 LIVE PAPER TRADING (real prices, pretend money)
@@ -7,29 +7,29 @@ LIVE PAPER TRADING (real prices, pretend money)
   Last 5 trading days:
     2026-12-21: 1 trades, 0 won, P&L -1.43
   Latest activity:
-    [2026-12-21 18:59] Live dashboard: http://localhost:8050  (open it in your browser)
-    [2026-12-21 18:59] ALWAYS-ON started. Leave this window open; it keeps your Mac awake. Ctrl+C to stop.
-    [2026-12-21 19:00] Safety: stop <= 0.5% | daily loss limit 1.0% | flat by 15:50 | pretend money
-    [2026-12-21 19:00] Strategy lab: tested overnight false break (gold) on SPY, QQQ, IWM: 0 practice trades, 0 won, +0.0R
-    [2026-12-21 19:00] Report sent to GitHub.
-    [2026-12-21 19:00] Strategy lab: tested overnight false break (gold) on AAPL, MSFT, NVDA, AMZN: 0 practice trades, 0 won, +0.0R
-    [2026-12-21 19:00] Strategy lab: tested overnight false break (gold) on META, GOOGL, AMD, TSLA: 0 practice trades, 0 won, +0.0R
-    [2026-12-21 19:01] Strategy lab: tested overnight false break (gold) on GLD, GDX, SLV, JPM: 0 practice trades, 0 won, +0.0R
-    [2026-12-21 19:01] Strategy lab: tested overnight false break (gold) on BAC, XOM, CVX, WMT: 0 practice trades, 0 won, +0.0R
-    [2026-12-21 19:01] Strategy lab: tested overnight false break (gold) on COST, NFLX, CRM, ORCL: 0 practice trades, 0 won, +0.0R
-    [2026-12-21 19:01] Strategy lab: tested overnight false break (gold) on AVGO, INTC, MU, UBER: 0 practice trades, 0 won, +0.0R
-    [2026-12-21 19:16] Strategy lab: tested overnight false break (gold) on PLTR, DIS, BA: 0 practice trades, 0 won, +0.0R
+    [2026-12-21 10:00] PRACTICE IWM: SELL SHORT 2 @ 266.28 (SuperTrend flip)  stop 267.61 (-0.50%)  target 263.62 (+1.00%)  max loss $2.66 = 0.01% of account
+    [2026-12-21 11:00] PRACTICE QQQ: why it lost: went nowhere and was closed by the time stop: setup had no momentum; the overall market was in a downtrend / high-
+    [2026-12-21 11:00] PRACTICE QQQ: time stop - sold 4 @ 677.00  P&L -11.65
+    [2026-12-21 11:00] PRACTICE IWM: why it lost: went nowhere and was closed by the time stop: setup had no momentum; the overall market was in a downtrend / high-
+    [2026-12-21 11:00] PRACTICE IWM: time stop - sold 2 @ 267.38  P&L -2.20
+    [2026-12-21 11:05] PRACTICE QQQ: SELL SHORT 4 @ 676.58 (break-and-back, A-setup)  stop 679.96 (-0.50%)  target 669.82 (+1.00%)  max loss $13.53 = 0.05% of accou
+    [2026-12-21 14:50] PRACTICE DIA: SELL SHORT 6 @ 496.72 (break-and-back, A-setup)  stop 499.20 (-0.50%)  target 491.75 (+1.00%)  max loss $14.90 = 0.06% of accou
+    [2026-12-21 15:50] PRACTICE DIA: why it lost: went nowhere and was closed by the time stop: setup had no momentum; the overall market was in a downtrend / high-
+    [2026-12-21 15:50] PRACTICE DIA: time stop - sold 6 @ 497.61  P&L -5.34
+    [2026-12-21 15:50] PRACTICE QQQ: end of day - no overnight risk - closed 4 @ 676.01  P&L +2.28
+    [2026-12-21 15:55] PRACTICE === Day 2026-12-21 done: 4 trades, P&L -16.91, account $24,983.09 ===
+    [2026-12-22 03:15] Studied SPY (1 days), QQQ (1 days), IWM (1 days), DIA (1 days): 4 practice trades, 1 won, P&L -16.91. Total trades learned from: 2957
 
 STUDYING PAST CHARTS: 41 stocks studied so far
 
-LEARNING REPORT - 2951 trades studied
+LEARNING REPORT - 2957 trades studied
 
-Why the 1587 losing trades lost (a trade can have several reasons):
-  1344x  lower-quality B-setup (no extra confluence)
-  813x  the overall market was in a downtrend / high-risk mode
-  498x  entry was far from the level, so the stop had to sit far away
-  394x  went nowhere and was closed by the time stop: setup had no momentum
-  287x  entered in the first 30 minutes, when moves are erratic
+Why the 1590 losing trades lost (a trade can have several reasons):
+  1345x  lower-quality B-setup (no extra confluence)
+  816x  the overall market was in a downtrend / high-risk mode
+  499x  entry was far from the level, so the stop had to sit far away
+  397x  went nowhere and was closed by the time stop: setup had no momentum
+  289x  entered in the first 30 minutes, when moves are erratic
   260x  entered late in the day with little time to work
   247x  was up at least half the risk, then reversed to the stop: should have locked gains sooner
   197x  stopped out within 2 bars: entry too early or stop inside normal noise
@@ -57,7 +57,7 @@ Rules it has learned:
   minimum stop distance now 0.5%
 
 Strategy book (ideas from other traders, tested on practice charts):
-  Soloway setups                 core        634 trades  won 45%  avg -0.07R
+  Soloway setups                 core        637 trades  won 45%  avg -0.07R
   opening-range breakout         retired      110 trades  won 49%  avg +0.08R  | works on 58% of 19 stocks | new days: 0 trades +0.00R
       from Toby Crabel, 'Day Trading with Short Term Price Patterns': trade the first break of the first 30 minutes' high or low
   VWAP reclaim                   retired       57 trades  won 39%  avg -0.12R  | works on 25% of 8 stocks | new days: 0 trades +0.00R
@@ -76,7 +76,7 @@ Strategy book (ideas from other traders, tested on practice charts):
       from price-action trading (Al Brooks, Nial Fuller): a pause bar inside the bar before it, then a break in the trend direction
   MACD trend cross               retired      204 trades  won 52%  avg +0.06R  | works on 58% of 36 stocks | new days: 0 trades +0.00R
       from Gerald Appel, MACD: momentum turning back in the direction of the trend
-  SuperTrend flip                on trial     113 trades  won 47%  avg -0.05R  | works on 36% of 14 stocks | new days: 0 trades +0.00R
+  SuperTrend flip                on trial     114 trades  won 46%  avg -0.06R  | works on 36% of 14 stocks | new days: 1 trades -0.83R
       from TradingView: SuperTrend by KivancOzbilgic: an ATR trailing line; trade when it flips from red to green or back
   Squeeze Momentum (LazyBear)    on trial     191 trades  won 50%  avg +0.03R  | works on 52% of 27 stocks | new days: 0 trades +0.00R
       from TradingView: Squeeze Momentum Indicator by LazyBear (John Carter's TTM Squeeze): trade the first bar a volatility squeeze releases, in the momentum direction
@@ -96,7 +96,7 @@ Strategy book (ideas from other traders, tested on practice charts):
       from classic chart pattern (Bulkowski): sell when price breaks the neckline of a head and shoulders
   overnight range breakout (gold) on trial       9 trades  won 33%  avg -0.18R  | works on 0% of 1 stocks | new days: 1 trades -0.79R
       from gold traders' Asian/London range breakout (MQL5 community, TradingView 'Gold Asia Session Breakout'): mark gold's overnight range, trade the first clean break of it after the New York open
-  overnight false break (gold)   on trial      0 trades  (not tested yet)
+  overnight false break (gold)   on trial       2 trades  won 100%  avg +0.65R  | works on 0% of 0 stocks | new days: 0 trades +0.00R
       from TradingView: 'XAUUSD Fake Breakout Reversal Strategy' by SunAlgo and 'Session Liquidity Reversion Strategy (Asia Range False Breakout)': when gold pokes past its overnight high or low and then closes back inside, trade back into the range
   Graveyard (never traded again): gap fade, Williams VIX Fix bottom, WaveTrend (LazyBear)
 
