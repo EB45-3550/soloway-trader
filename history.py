@@ -31,10 +31,10 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 DIR = HERE / "history"
 ALPACA_API = "https://data.alpaca.markets/v2/stocks/bars"
-FIRST_YEAR = 2016
+FIRST_YEAR = 2000
 ETFS = ["SPY", "QQQ", "IWM", "DIA", "GLD"]
 STEP = 100                    # stocks added per round
-HISTORY_MAX_GB = 4.0
+HISTORY_MAX_GB = 8.0
 MIN_FREE_GB = 10.0
 ET = "America/New_York"
 _last_call = [0.0]
@@ -137,7 +137,51 @@ def _massive_fetch(cfg, ticker: str, start: datetime, end: datetime) -> pd.DataF
     return df.rename(columns={"o": "Open", "h": "High", "l": "Low", "c": "Close", "v": "Volume"})
 
 
+# ------------------------------------------------------------------ provider: Alpha Vantage (paid premium plan)
+# 5-minute history back to January 2000, one month per request, 75 requests a minute on the
+# cheapest premium plan. Terms (alphavantage.co/terms_of_service): personal, non-commercial use,
+# including research and testing; nothing against learning from it; never shared with others.
+AV_API = "https://www.alphavantage.co/query"
+AV_GAP = 0.85
+
+
+def _av_fetch(cfg, ticker: str, start: datetime, end: datetime) -> pd.DataFrame:
+    import requests
+    key = settings(cfg)["key_id"]
+    parts = []
+    m = datetime(start.year, start.month, 1)
+    while m < end.replace(tzinfo=None):
+        for attempt in range(5):
+            wait = AV_GAP - (time.time() - _last_call[0])
+            if wait > 0:
+                time.sleep(wait)
+            _last_call[0] = time.time()
+            r = requests.get(AV_API, params={"function": "TIME_SERIES_INTRADAY", "symbol": ticker.replace("-", "."),
+                                             "interval": "5min", "month": m.strftime("%Y-%m"), "outputsize": "full",
+                                             "extended_hours": "true", "adjusted": "true", "datatype": "csv",
+                                             "apikey": key}, timeout=60)
+            text = r.text
+            if r.status_code == 200 and text.startswith("timestamp"):
+                x = pd.read_csv(io.StringIO(text), index_col=0)
+                x.index = pd.to_datetime(x.index).tz_localize(ET, ambiguous="NaT", nonexistent="NaT")
+                x = x[x.index.notna()]
+                parts.append(x.rename(columns=str.title))
+                break
+            if "rate limit" in text.lower() or "frequency" in text.lower() or r.status_code == 429:
+                time.sleep(20)
+                continue
+            if "invalid api call" in text.lower() or "no data" in text.lower():
+                break                                   # e.g. the stock didn't trade yet that month
+            raise RuntimeError(f"Alpha Vantage said: {text[:200]}")
+        m = datetime(m.year + (m.month == 12), m.month % 12 + 1, 1)
+    if not parts:
+        return pd.DataFrame(columns=["Open", "High", "Low", "Close", "Volume"])
+    df = pd.concat(parts).sort_index()
+    return df[~df.index.duplicated()]
+
+
 SOURCES = {   # name -> (fetch function, first year it has, may the learner study it?)
+    "alphavantage": (_av_fetch, 2000, True),
     "massive": (_massive_fetch, datetime.now().year - 2, False),
     "alpaca": (_alpaca_fetch, 2016, True),           # on hold: sign-up not open to Canada
 }
@@ -269,8 +313,8 @@ def download_step(cfg, minutes: float = 10.0, log=print) -> int:
     this_year = now.year
     t0, saved = time.time(), 0
     first_year = SOURCES[settings(cfg)["source"]][1]
-    if settings(cfg)["source"] == "massive":
-        minutes = max(minutes, 30)               # slow plan: give it longer turns
+    if settings(cfg)["source"] in ("massive", "alphavantage"):
+        minutes = max(minutes, 30)               # long downloads: give them longer turns
     for t in wanted(cfg):
         for year in range(max(FIRST_YEAR, first_year), this_year + 1):
             f = _file(t, year)
@@ -338,5 +382,15 @@ def delete():
 
 if __name__ == "__main__":
     import sys
-    arg = sys.argv[1] if len(sys.argv) > 1 else "massive"
-    delete() if arg == "delete" else connect(arg)
+    arg = sys.argv[1] if len(sys.argv) > 1 else ""
+    if not arg:
+        print("Which price-history provider is this key for?")
+        print("  1 = Massive (free plan, 2 years, testing only)")
+        print("  2 = Alpha Vantage (paid plan, back to 2000, the program can learn from it)")
+        arg = {"1": "massive", "2": "alphavantage"}.get(input("Type 1 or 2 and press Return: ").strip(), "")
+    if arg == "delete":
+        delete()
+    elif arg:
+        connect(arg)
+    else:
+        print("Nothing changed.")

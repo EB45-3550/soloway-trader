@@ -165,7 +165,7 @@ def history_batch(cfg, demo: bool, batch_size: int = 4) -> int:
     done = json.loads(HIST_STUDIED.read_text()) if HIST_STUDIED.exists() else {}
     # Yahoo study already covers about the last 59 days: start the deep study just before that
     edge = str((datetime.now(ET) - timedelta(days=60)).date())
-    todo = [t for t in have if done.get(t, edge) > "2016-01-20"]
+    todo = [t for t in have if done.get(t, edge) > "2000-01-20"]
     if not todo:
         return 0
     todo.sort(key=lambda t: done.get(t, edge), reverse=True)       # least-studied-back first
@@ -181,11 +181,11 @@ def history_batch(cfg, demo: bool, batch_size: int = 4) -> int:
         full = history.load(t)
         upto = pd.Timestamp(done.get(t, edge)).date()
         if full is None:
-            done[t] = "2016-01-01"
+            done[t] = "2000-01-01"
             continue
         days = sorted({d for d in full.index.date if d < upto})
         if len(days) < HIST_CHUNK_DAYS + 7:
-            done[t] = "2016-01-01"
+            done[t] = "2000-01-01"
             continue
         chunk = days[-HIST_CHUNK_DAYS:]
         warm = days[-HIST_CHUNK_DAYS - 7]

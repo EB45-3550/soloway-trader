@@ -196,3 +196,7 @@ trades. The files stay in the `history` folder on this Mac and are never uploade
 personal use only). Massive's terms also forbid training AI or machine-learning models on its data,
 so this history is used only for backtests and the evening tests, not by the learner. If you ever
 close the Massive account, delete the files within 30 days: `python3 history.py delete`.
+
+If you'd rather have 5-minute prices back to 2000 that the program may also learn from, an Alpha
+Vantage premium plan (from $49.99 a month) works too: run **7 Connect Price History**, choose 2 and
+paste its key. Then the older charts are also studied (deep study), not only used in tests.
