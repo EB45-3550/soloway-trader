@@ -145,7 +145,7 @@ def get_data(ticker: str, cfg: dict, demo: bool) -> pd.DataFrame | None:
     try:
         import yfinance as yf
         df = yf.download(ticker, period=f"{int(cfg['history_days'] * 1.5)}d", interval="1d",
-                         auto_adjust=True, progress=False)
+                         auto_adjust=True, progress=False, timeout=30)
         if isinstance(df.columns, pd.MultiIndex):
             df.columns = df.columns.get_level_values(0)
         df = df[["Open", "High", "Low", "Close", "Volume"]].dropna()

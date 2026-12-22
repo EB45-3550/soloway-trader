@@ -73,7 +73,7 @@ def get_intraday(ticker: str, cfg: dict, demo: bool, days: int) -> pd.DataFrame 
     try:
         import yfinance as yf
         df = yf.download(ticker, period=f"{min(days, 59)}d", interval=f"{m}m", auto_adjust=True,
-                         progress=False, prepost=False)
+                         progress=False, prepost=False, timeout=30)
         if isinstance(df.columns, pd.MultiIndex):
             df.columns = df.columns.get_level_values(0)
         df = df[["Open", "High", "Low", "Close", "Volume"]].dropna()

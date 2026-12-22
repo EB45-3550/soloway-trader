@@ -8,7 +8,7 @@ done
 "$PY" -m pip install -q -r requirements.txt >/dev/null 2>&1
 # keep the Mac awake, and restart automatically if anything ever crashes
 while true; do
-  caffeinate -i "$PY" soloway_trader.py always-on
+  caffeinate -ims "$PY" soloway_trader.py always-on
   code=$?
   [ $code -eq 0 ] && break
   if [ $code -eq 3 ]; then echo "Restarting with the new version..."; sleep 2; continue; fi

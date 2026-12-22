@@ -12,7 +12,7 @@ Open **"0 Always On"** (Control-click it and choose Open the first time) and lea
 - **Learning:** live trades and practice trades feed the same memory, so what it learns at night is used the next morning.
 - **Report:** it keeps a file called **REPORT.txt** in this folder up to date. To show Claude how it's going, drag REPORT.txt into the chat.
 
-If it hits an error, it waits 5 minutes and carries on. If the window gets closed, open "0 Always On" again; nothing it learned is lost.
+If it hits an error, it waits 5 minutes and carries on. A watchdog restarts it by itself if it ever gets stuck for 30 minutes, for example on a download that never finishes. It keeps the Mac awake while it runs, but a MacBook still sleeps when its lid is closed, so keep it plugged in with the lid open. If the Mac was asleep anyway, it shows a notification when it wakes up and writes the times in REPORT.txt. If the window gets closed, open "0 Always On" again; nothing it learned is lost.
 
 ## Gold
 

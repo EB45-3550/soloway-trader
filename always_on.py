@@ -33,6 +33,7 @@ import autopilot as apm
 import strategies as sb
 from autopilot import Autopilot, ET, get_intraday
 import dashboard
+import watchdog
 
 STUDY_UNIVERSE = [
     "SPY", "QQQ", "IWM", "DIA", "AAPL", "MSFT", "NVDA", "AMZN", "META", "GOOGL", "AMD", "TSLA",
@@ -85,6 +86,7 @@ def study_batch(cfg, demo: bool, batch_size: int = 4) -> int:
     ap = Autopilot(cfg, demo, sim=True, learn_file=LESSONS, sim_name="study")
     frames, start = {}, {}
     for t in batch:
+        watchdog.beat(f"downloading {t}")
         df = get_intraday(t, cfg, demo, 59 if not demo else 70)
         if df is None or len(df) < 200:
             studied[t] = str(today)           # no data: don't keep retrying today
@@ -131,6 +133,7 @@ def _replay(ap, frames, stamps, start, end=None):
             if prev and ts.date() != prev:
                 ap.end_of_day(ts, None)
                 ap.day = None
+                watchdog.beat("studying past charts")
             cur = {t: df.loc[:ts].tail(300) for t, df in frames.items()
                    if ts in df.index and ts.date() >= start[t] and (end is None or ts.date() <= end[t])}
             ap.on_bar(ts, cur)
@@ -161,6 +164,7 @@ def lab_batch(cfg, demo: bool, batch_size: int = 4) -> int:
     ap = Autopilot(cfg, demo, sim=True, learn_file=LESSONS, sim_name="lab", only_strategies=names)
     frames, start, end = {}, {}, {}
     for t in batch:
+        watchdog.beat(f"downloading {t}")
         df = get_intraday(t, cfg, demo, 59 if not demo else 70)
         if df is None or len(df) < 200:
             lab[t] = sorted(set(lab.get(t, [])) | names)
@@ -199,6 +203,10 @@ def write_report(cfg, live: Autopilot | None):
         print(f"SOLOWAY TRADER REPORT - {datetime.now(ET):%A %B %d, %Y %H:%M} New York time")
         print("=" * 70)
         broker = live.broker if live else st.make_broker(cfg)
+        if watchdog.sleeps:
+            print("\nWARNING - times nothing ran:")
+            for n in watchdog.sleeps[-5:]:
+                print("  " + n)
         print("\nLIVE PAPER TRADING (real prices, pretend money)")
         start = cfg["starting_cash"]
         # account value includes open trades (cash alone leaves out the money held in an open trade)
@@ -336,6 +344,7 @@ def live_day(cfg, demo: bool) -> Autopilot:
     last_report = time.time()
     last_daily = 0.0
     while market_open(datetime.now(ET)):
+        watchdog.beat("live trading")
         now = datetime.now(ET)
         frames = {}
         for t in watch:
@@ -397,6 +406,16 @@ def try_update(cfg) -> None:
 def run(cfg, demo: bool = False, max_batches: int | None = None):
     ic = cfg["intraday"]
     apm.LOG_FILE = LOG
+    watchdog.start(log, ET)
+    import os
+    import sys
+    if sys.platform == "darwin":
+        # keep the Mac from sleeping for as long as this program runs (on top of the launcher's own)
+        try:
+            import subprocess
+            subprocess.Popen(["caffeinate", "-ims", "-w", str(os.getpid())])
+        except Exception:
+            pass
     url = dashboard.start(open_browser=not demo)
     if url:
         log(f"Live dashboard: {url}  (open it in your browser)")
@@ -414,6 +433,7 @@ def run(cfg, demo: bool = False, max_batches: int | None = None):
     batches = 0
     while True:
         try:
+            watchdog.beat("main loop")
             now = datetime.now(ET)
             if not market_open(now) and time.time() - last_check > 3600:
                 try_update(cfg)
@@ -434,6 +454,7 @@ def run(cfg, demo: bool = False, max_batches: int | None = None):
                 if max_batches:
                     break
                 for _ in range(30):
+                    watchdog.beat("waiting for new data")
                     if market_open(datetime.now(ET)):
                         break
                     time.sleep(60)
