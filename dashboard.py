@@ -231,6 +231,7 @@ th{color:var(--mute);font-weight:500;font-size:12px}.up{color:var(--up)}.dn{colo
 <header><h1>Soloway Trader</h1><span id="mode" class="pill starting">starting</span><span id="detail" class="sub"></span>
 <span style="flex:1"></span><span class="sub">Pretend money &middot; updates every 5 s &middot; <span id="now"></span></span></header>
 <main>
+<div class="card w12" style="border-color:#58a6ff"><h2>Live trades - open now</h2><div id="pos"></div><h2 style="margin-top:14px">Live trades - finished today</h2><div id="todays"></div></div>
 <div class="card k"><div class="l">Account</div><div class="v" id="equity">-</div><div class="sub" id="since"></div></div>
 <div class="card k"><div class="l">Today P&amp;L</div><div class="v" id="today">-</div></div>
 <div class="card k"><div class="l">Open trades</div><div class="v" id="npos">-</div></div>
@@ -238,11 +239,9 @@ th{color:var(--mute);font-weight:500;font-size:12px}.up{color:var(--up)}.dn{colo
 <div class="card k"><div class="l">Practice trades learned</div><div class="v" id="prac">-</div><div class="sub" id="studied"></div></div>
 <div class="card k"><div class="l">Safety</div><div class="sub" id="safety" style="margin-top:6px"></div></div>
 <div class="card w12"><h2>Charts, Soloway style (levels, trend lines, gaps, flags and patterns; updated every 5 minutes)</h2><div id="lch"></div></div>
-<div class="card w12"><h2>Open trades</h2><div id="pos"></div></div>
 <div class="card w12"><h2>News <span class="sub" id="newsupd"></span></h2><div id="news"><div class="empty">Loading headlines...</div></div></div>
 <div class="card w6"><h2>Live account (real prices)</h2><div id="c1"></div><div id="c1e" class="empty"></div></div>
 <div class="card w6"><h2>Practice results (total R, all study trades)</h2><div id="c2"></div></div>
-<div class="card w6"><h2>Today's trades</h2><div id="todays"></div></div>
 <div class="card w6"><h2>Live activity</h2><div class="log" id="log"></div></div>
 <div class="card w6"><h2>Why trades lost</h2><div id="why"></div></div>
 <div class="card w6"><h2>What it has learned</h2><div id="rules"></div></div>
