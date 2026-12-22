@@ -63,11 +63,12 @@ def _book(lessons: dict) -> list:
         return []
     core = [t for t in lessons.get("trades", []) if t.get("ctx", {}).get("setup") in CORE_SETUPS]
     rows = []
-    if core:
-        rows.append({"name": "Soloway setups", "source": "Gareth Soloway", "status": "core", "trades": len(core),
-                     "win_rate": round(sum(t["pnl"] > 0 for t in core) / len(core), 3),
-                     "avg_R": round(sum(t["R"] for t in core) / len(core), 3)})
     st = lessons.get("strategies", {})
+    for name in sorted(CORE_SETUPS):
+        r = st.get(name, {})
+        if r:
+            rows.append({"name": "Soloway " + name, "source": "Gareth Soloway", "status": r.get("status", "on trial"),
+                         "trades": r.get("trades", 0), "win_rate": r.get("win_rate"), "avg_R": r.get("avg_R")})
     for s in strategies.BOOK:
         r = st.get(s.name, {})
         rows.append({"name": s.name, "source": s.source, "status": r.get("status", "on trial"),

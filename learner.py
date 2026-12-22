@@ -215,7 +215,7 @@ class Learner:
         by = {}
         for t in self.state["trades"]:
             s = t.get("ctx", {}).get("setup")
-            if s and s not in CORE_SETUPS:
+            if s:          # Soloway's own setups too (Erik, 2026-12-22: they must prove themselves)
                 by.setdefault(s, []).append(t)
         old = self.state.get("strategies", {})
         grave = self.state.setdefault("graveyard", {})
@@ -292,7 +292,7 @@ class Learner:
         self.state["skip_pairs"] = pair
 
     def strategy_mult(self, setup: str, ticker: str | None = None) -> tuple[float, str]:
-        if not setup or setup in CORE_SETUPS:
+        if not setup:
             return 1.0, ""
         if ticker and f"{setup} | {ticker}" in self.state.get("skip_pairs", {}):
             return 0.0, f"strategy '{setup}' keeps losing on {ticker}"
@@ -387,11 +387,12 @@ class Learner:
             book = []
         core = [t for t in self.state["trades"] if t.get("ctx", {}).get("setup") in CORE_SETUPS]
         print("\nStrategy book (ideas from other traders, tested on practice charts):")
-        if core:
-            avg = sum(t["R"] for t in core) / len(core)
-            win = sum(t["pnl"] > 0 for t in core) / len(core)
-            print(f"  {'Soloway setups':<30} {'core':<9} {len(core):>5} trades  won {win:.0%}  avg {avg:+.2f}R")
         stats = self.state.get("strategies", {})
+        for name in sorted(CORE_SETUPS):
+            r = stats.get(name)
+            if r:
+                print(f"  {'Soloway ' + name:<30} {r['status']:<10} {r['trades']:>5} trades  won {r['win_rate']:.0%}  "
+                      f"avg {r['avg_R']:+.2f}R  | new days: {r.get('new_day_trades', 0)} trades {r.get('new_day_avg_R', 0):+.2f}R")
         for s in book:
             r = stats.get(s.name)
             if r:
