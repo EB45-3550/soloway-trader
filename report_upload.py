@@ -55,6 +55,9 @@ def upload(cfg: dict, force: bool = False, min_minutes: int = 30) -> bool:
     acct = HERE / cfg.get("state_file", "paper_account.json")
     if acct.exists():
         _put(cfg, "reports/live_account.json", acct.read_bytes(), "Live paper account update from the Mac")
+    pt = HERE / "practice_today.json"
+    if pt.exists():
+        _put(cfg, "reports/practice_today.json", pt.read_bytes(), "Practice trades today from the Mac")
     _last["t"] = time.time()
     return True
 

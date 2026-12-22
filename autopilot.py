@@ -27,6 +27,8 @@ Commands:
 """
 from __future__ import annotations
 
+import json
+
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -264,8 +266,23 @@ class Autopilot:
         if not self.sim:
             self.learner.flush()                 # live trades: learn and save right away
         rec["why_lost"] = self.learner.state["trades"][-1].get("why_lost", [])
+        if self.practice_all and self._now is not None:
+            self._save_practice_today(rec)
         if msg and self._now is not None:
             self.log(self._now, f"{rec['ticker']}: {msg}")
+
+    def _save_practice_today(self, rec=None):
+        """Keep today's practice trades in a small file right away, so the daily scorecard
+        counts them all (the big lessons file only saves every 20 practice trades)."""
+        day = f"{self._now:%Y-%m-%d}"
+        rows = [{"day": day, "R": x.get("R", 0), "pnl": x.get("pnl", 0), "ticker": x.get("ticker"),
+                 "setup": x.get("setup"), "exit_date": x.get("exit_date")}
+                for x in self.broker.closed + ([rec] if rec is not None and rec not in self.broker.closed else [])
+                if str(x.get("exit_date", "")).startswith(day)]
+        try:
+            (st.HERE / "practice_today.json").write_text(json.dumps({"date": day, "closed": rows}, default=str))
+        except Exception:
+            pass
 
     def log(self, ts, msg):
         line = f"[{ts:%Y-%m-%d %H:%M}] {'PRACTICE ' if self.sim else ''}{msg}"

@@ -271,8 +271,10 @@ def write_report(cfg, live: Autopilot | None):
             pass
         try:
             import scorecard
+            pt_file = st.HERE / "practice_today.json"
             print("\n" + scorecard.text(scorecard.build({"closed": broker.closed},
-                                                      json.loads((st.HERE / LESSONS).read_text()))))
+                                                      json.loads((st.HERE / LESSONS).read_text()),
+                                                      practice_today=json.loads(pt_file.read_text()) if pt_file.exists() else None)))
         except Exception as e:
             print(f"\n(scorecard unavailable: {e})")
         studied = load_studied()

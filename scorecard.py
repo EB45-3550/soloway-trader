@@ -28,10 +28,15 @@ def _days(rows):
     return out
 
 
-def build(account: dict, lessons: dict, days: int = 10) -> dict:
+def build(account: dict, lessons: dict, days: int = 10, practice_today: dict | None = None) -> dict:
     main = [(c["exit_date"][:10], c.get("R", 0)) for c in account.get("closed", [])]
     practice = [(t.get("entry_date", "")[:10], t.get("R", 0)) for t in lessons.get("trades", [])
                 if t.get("ctx", {}).get("acct") == "practice"]
+    # today's practice trades come from the small file saved after every practice trade,
+    # because the big lessons file only saves every 20 practice trades
+    if practice_today and practice_today.get("date"):
+        day = practice_today["date"]
+        practice = [p for p in practice if p[0] != day] + [(day, c.get("R", 0)) for c in practice_today.get("closed", [])]
     return {"main": _days(main)[-days:], "practice": _days(practice)[-days:]}
 
 

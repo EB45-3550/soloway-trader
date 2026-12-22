@@ -136,7 +136,7 @@ def news_state() -> dict:
 def _score(acct, lessons):
     try:
         import scorecard
-        return scorecard.build(acct, lessons)
+        return scorecard.build(acct, lessons, practice_today=_load("practice_today.json", {}))
     except Exception:
         return {"main": [], "practice": []}
 
