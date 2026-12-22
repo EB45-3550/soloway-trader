@@ -535,6 +535,18 @@ def random_yardstick(cfg):
             report_upload._put(cfg, "reports/random_benchmark.txt", mark.read_bytes(), "Random-entry yardstick from the Mac")
     except Exception as e:
         log(f"Random-entry comparison failed: {e}")
+        mark.write_text(f"RANDOM-ENTRY YARDSTICK ({today}) failed: {e}")
+    try:
+        import health
+        log("Testing the market-health score...")
+        watchdog.beat("market health")
+        health.run()
+        if cfg.get("github_token"):
+            import report_upload
+            report_upload._put(cfg, "reports/market_health.txt", (st.HERE / "health.txt").read_bytes(),
+                               "Market-health yardstick from the Mac")
+    except Exception as e:
+        log(f"Market-health test failed: {e}")
 
 
 def run(cfg, demo: bool = False, max_batches: int | None = None):
