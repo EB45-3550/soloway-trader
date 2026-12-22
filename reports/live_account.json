@@ -1,43 +1,6 @@
 {
-  "cash": 96736.32704069713,
+  "cash": 97412.19269965171,
   "positions": {
-    "GC=F": {
-      "ticker": "GC=F",
-      "setup": "break-and-back",
-      "side": "short",
-      "entry_date": "2026-12-22 10:01",
-      "entry": 3627.174322363281,
-      "stop": 3645.3101939750973,
-      "initial_stop": 3645.3101939750973,
-      "target": 3590.902579139649,
-      "shares": 0.21,
-      "bars_held": 11,
-      "partial_done": false,
-      "realized": 0.0,
-      "a_setup": true,
-      "last_bar": "2026-12-22 10:45",
-      "mfe_R": 0.3845622278701013,
-      "mae_R": 0.17235049584313056,
-      "ctx": {
-        "ticker": "GC=F",
-        "setup": "break-and-back",
-        "side": "short",
-        "a_setup": true,
-        "time": "09:50",
-        "bias": "down",
-        "rsi": 47.2,
-        "market": "high",
-        "news": "high-impact",
-        "stop_pct": 0.5,
-        "dist_atr": 0.54,
-        "swing": "normal",
-        "last30": "flat",
-        "volume": "light",
-        "gap": "gap with the trade",
-        "day_move": "day flat",
-        "weekday": "Tuesday"
-      }
-    },
     "AMD": {
       "ticker": "AMD",
       "setup": "flag breakout",
@@ -48,11 +11,11 @@
       "initial_stop": 472.340929329071,
       "target": 465.29106471221934,
       "shares": 1,
-      "bars_held": 4,
+      "bars_held": 7,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": false,
-      "last_bar": "2026-12-22 10:50",
+      "last_bar": "2026-12-22 11:05",
       "mfe_R": 0.8472394428800729,
       "mae_R": 0.8549209037620122,
       "ctx": {
@@ -76,44 +39,6 @@
         "pattern": "bear flag"
       }
     },
-    "ORCL": {
-      "ticker": "ORCL",
-      "setup": "trend pullback (Holy Grail)",
-      "side": "short",
-      "entry_date": "2026-12-22 10:35",
-      "entry": 118.39131791534423,
-      "stop": 118.39131791534423,
-      "initial_stop": 118.98327450492094,
-      "target": 117.20740473619081,
-      "shares": 3,
-      "bars_held": 4,
-      "partial_done": true,
-      "realized": 1.1839131791534214,
-      "a_setup": false,
-      "last_bar": "2026-12-22 10:50",
-      "mfe_R": 1.1276456211795265,
-      "mae_R": 0.06534666648311215,
-      "ctx": {
-        "ticker": "ORCL",
-        "setup": "trend pullback (Holy Grail)",
-        "side": "short",
-        "a_setup": false,
-        "time": "10:30",
-        "bias": "range",
-        "rsi": 43.8,
-        "market": "high",
-        "news": "high-impact",
-        "stop_pct": 0.5,
-        "dist_atr": 0.33,
-        "swing": "wild",
-        "last30": "flat",
-        "volume": "light",
-        "gap": "gap with the trade",
-        "day_move": "day flat",
-        "weekday": "Tuesday",
-        "pattern": "bear flag"
-      }
-    },
     "AMZN": {
       "ticker": "AMZN",
       "setup": "Bollinger + RSI (ChartArt)",
@@ -124,12 +49,12 @@
       "initial_stop": 272.84312904592895,
       "target": 268.77084353778076,
       "shares": 2,
-      "bars_held": 4,
+      "bars_held": 7,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": false,
-      "last_bar": "2026-12-22 10:50",
-      "mfe_R": 0.23993667471386382,
+      "last_bar": "2026-12-22 11:05",
+      "mfe_R": 0.40789898412145253,
       "mae_R": 0.4451768866416253,
       "ctx": {
         "ticker": "AMZN",
@@ -162,12 +87,12 @@
       "initial_stop": 136.47180753936766,
       "target": 134.43491488952637,
       "shares": 4,
-      "bars_held": 2,
+      "bars_held": 5,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": false,
-      "last_bar": "2026-12-22 10:50",
-      "mfe_R": 0.3429426153287292,
+      "last_bar": "2026-12-22 11:05",
+      "mfe_R": 0.7553336846156035,
       "mae_R": 0.7320833682864004,
       "ctx": {
         "ticker": "NVDA",
@@ -201,12 +126,12 @@
       "initial_stop": 290.68833843438716,
       "target": 286.3497065174562,
       "shares": 1,
-      "bars_held": 2,
+      "bars_held": 5,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": true,
-      "last_bar": "2026-12-22 10:50",
-      "mfe_R": 0.16742221975454685,
+      "last_bar": "2026-12-22 11:05",
+      "mfe_R": 0.40251683787402665,
       "mae_R": 0.2889453689780615,
       "ctx": {
         "ticker": "GOOGL",
@@ -235,16 +160,16 @@
       "side": "short",
       "entry_date": "2026-12-22 10:45",
       "entry": 74.51929573516846,
-      "stop": 74.89189221384429,
+      "stop": 74.51929573516846,
       "initial_stop": 74.89189221384429,
       "target": 73.7741027778168,
-      "shares": 4,
-      "bars_held": 2,
-      "partial_done": false,
-      "realized": 0.0,
+      "shares": 2,
+      "bars_held": 5,
+      "partial_done": true,
+      "realized": 0.7451929573516622,
       "a_setup": true,
-      "last_bar": "2026-12-22 10:50",
-      "mfe_R": 0.5297857934875857,
+      "last_bar": "2026-12-22 11:05",
+      "mfe_R": 1.3534651409273497,
       "mae_R": 0.9815079368481836,
       "ctx": {
         "ticker": "HOOD",
@@ -266,6 +191,44 @@
         "weekday": "Tuesday",
         "acct": "main"
       }
+    },
+    "AKAM": {
+      "ticker": "AKAM",
+      "setup": "RSI-2 dip buy",
+      "side": "long",
+      "entry_date": "2026-12-22 11:00",
+      "entry": 119.05380477905274,
+      "stop": 118.45853575515747,
+      "initial_stop": 118.45853575515747,
+      "target": 120.24434282684327,
+      "shares": 5,
+      "bars_held": 2,
+      "partial_done": false,
+      "realized": 0.0,
+      "a_setup": false,
+      "last_bar": "2026-12-22 11:05",
+      "mfe_R": 0.6991736928068502,
+      "mae_R": 0.24157332428012426,
+      "ctx": {
+        "ticker": "AKAM",
+        "setup": "RSI-2 dip buy",
+        "side": "long",
+        "a_setup": false,
+        "time": "10:55",
+        "bias": "up",
+        "rsi": 41.0,
+        "market": "high",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 2.3,
+        "swing": "wild",
+        "last30": "against the trade",
+        "volume": "light",
+        "gap": "gap against the trade",
+        "day_move": "day already moved our way",
+        "weekday": "Tuesday",
+        "acct": "main"
+      }
     }
   },
   "full_shares": {
@@ -279,7 +242,8 @@
     "NVDA": 4,
     "GOOGL": 1,
     "HOOD": 4,
-    "ON": 9
+    "ON": 9,
+    "AKAM": 5
   },
   "discipline": {
     "strikes": {
@@ -293,7 +257,7 @@
       ],
       "break-and-back": [
         "2026-12",
-        1
+        0
       ],
       "double-top": [
         "2026-12",
@@ -302,11 +266,15 @@
       "flag breakout": [
         "2026-12",
         3
+      ],
+      "trend pullback (Holy Grail)": [
+        "2026-12",
+        0
       ]
     },
     "risk_today": {
       "2026-12-21": 0.007266146577636573,
-      "2026-12-22": 0.07904465285139158
+      "2026-12-22": 0.0820207873900595
     }
   },
   "closed": [
@@ -567,6 +535,81 @@
         "news_headwind",
         "b_setup"
       ]
+    },
+    {
+      "ticker": "GC=F",
+      "setup": "break-and-back",
+      "side": "short",
+      "entry_date": "2026-12-22 10:01",
+      "entry": 3627.17,
+      "exit_date": "2026-12-22 10:50",
+      "exit": 3622.8,
+      "shares": 0.21,
+      "pnl": 0.92,
+      "R": 0.24,
+      "exit_reason": "time stop",
+      "a_setup": true,
+      "bars_held": 12,
+      "mfe_R": 0.38,
+      "mae_R": 0.17,
+      "ctx": {
+        "ticker": "GC=F",
+        "setup": "break-and-back",
+        "side": "short",
+        "a_setup": true,
+        "time": "09:50",
+        "bias": "down",
+        "rsi": 47.2,
+        "market": "high",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 0.54,
+        "swing": "normal",
+        "last30": "flat",
+        "volume": "light",
+        "gap": "gap with the trade",
+        "day_move": "day flat",
+        "weekday": "Tuesday"
+      },
+      "why_lost": []
+    },
+    {
+      "ticker": "ORCL",
+      "setup": "trend pullback (Holy Grail)",
+      "side": "short",
+      "entry_date": "2026-12-22 10:35",
+      "entry": 118.39,
+      "exit_date": "2026-12-22 10:55",
+      "exit": 117.21,
+      "shares": 5,
+      "pnl": 4.74,
+      "R": 1.6,
+      "exit_reason": "target",
+      "a_setup": false,
+      "bars_held": 5,
+      "mfe_R": 2.03,
+      "mae_R": 0.07,
+      "ctx": {
+        "ticker": "ORCL",
+        "setup": "trend pullback (Holy Grail)",
+        "side": "short",
+        "a_setup": false,
+        "time": "10:30",
+        "bias": "range",
+        "rsi": 43.8,
+        "market": "high",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 0.33,
+        "swing": "wild",
+        "last30": "flat",
+        "volume": "light",
+        "gap": "gap with the trade",
+        "day_move": "day flat",
+        "weekday": "Tuesday",
+        "pattern": "bear flag"
+      },
+      "why_lost": []
     }
   ],
   "deposits": [
