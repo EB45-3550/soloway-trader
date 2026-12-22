@@ -893,11 +893,36 @@ class PaperBroker:
         self.disc = Discipline(cfg, s.get("discipline"))
         self.closed = s.get("closed", [])
         self.on_close = None
+        self.deposits = s.get("deposits", [])
+        if cfg.get("broker", "paper") == "paper" and cfg["state_file"] == "paper_account.json":
+            self._top_ups()
+
+    # pretend money added to the paper account (a deposit, not profit). Each one is applied once.
+    TOP_UPS = [("2026-12-22 top-up to $100,000 (Erik)", 100000.0)]
+
+    def _top_ups(self):
+        done = {d["id"] for d in self.deposits}
+        for tid, target in self.TOP_UPS:
+            if tid in done:
+                continue
+            at_cost = self.cash + sum(p.entry * p.shares for p in self.positions.values())
+            amount = round(target - at_cost, 2)
+            if amount <= 0:
+                continue
+            self.cash += amount
+            self.deposits.append({"id": tid, "date": datetime.now().strftime("%Y-%m-%d %H:%M"), "amount": amount})
+            self.save()
+
+    @property
+    def start_value(self) -> float:
+        """Starting money plus deposits, so results show only what trading made or lost."""
+        return float(self.cfg["starting_cash"]) + sum(d["amount"] for d in self.deposits)
 
     def save(self):
         self.path.write_text(json.dumps({
             "cash": self.cash, "positions": {k: asdict(v) for k, v in self.positions.items()},
             "full_shares": self.full_shares, "discipline": self.disc.to_dict(), "closed": self.closed,
+            "deposits": self.deposits,
         }, indent=2))
 
     def equity(self, prices: dict):

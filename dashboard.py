@@ -136,6 +136,8 @@ def news_state() -> dict:
 def state() -> dict:
     cfg = _load("config.json", {})
     start = cfg.get("starting_cash", 25000)
+    _acct = _load(cfg.get("state_file", "paper_account.json"), {})
+    start += sum(d.get("amount", 0) for d in _acct.get("deposits", []))     # deposits are not profit
     status = _load("status.json", {"mode": "starting", "detail": "", "prices": {}, "updated": ""})
     prices = status.get("prices", {})
     acct = _load(cfg.get("state_file", "paper_account.json"), {"cash": start, "positions": {}, "closed": []})

@@ -213,7 +213,7 @@ def write_report(cfg, live: Autopilot | None):
             for n in watchdog.sleeps[-5:]:
                 print("  " + n)
         print("\nLIVE PAPER TRADING (real prices, pretend money)")
-        start = cfg["starting_cash"]
+        start = getattr(broker, "start_value", cfg["starting_cash"])
         # account value includes open trades (cash alone leaves out the money held in an open trade)
         try:
             prices = json.loads((st.HERE / "status.json").read_text()).get("prices", {})
@@ -236,6 +236,12 @@ def write_report(cfg, live: Autopilot | None):
                 print(f"    {day}: {len(g)} trades, {int((g['pnl'] > 0).sum())} won, P&L {g['pnl'].sum():+,.2f}")
         else:
             print("  No live trades yet (it trades 9:45-15:30 on weekdays).")
+        sh = getattr(live, "shadow", None) if live else None
+        if sh is not None:
+            pt = [x for x in sh.broker.closed if x["exit_date"].startswith(datetime.now(ET).strftime("%Y-%m-%d"))]
+            print(f"  Practice account on live prices today (takes every setup, quarter size, to learn faster): "
+                  f"{len(pt)} trades, {sum(x['pnl'] > 0 for x in pt)} won, {sum(x['R'] for x in pt):+.1f}R, "
+                  f"{len(sh.broker.positions)} open")
         if broker.positions:
             print("  Open now:")
             for t, p in broker.positions.items():
@@ -389,8 +395,22 @@ def live_day(cfg, demo: bool) -> Autopilot:
         df = st.get_data(t, cfg, demo)
         if df is not None:
             ap.daily_frames[t] = df
+    # practice account on the same live prices: takes every valid setup (even retired ones) at
+    # quarter size so it learns much faster. It is separate from the $25,000 paper account,
+    # whose size rules and safety limits don't change.
+    shadow = None
+    if cfg.get("live_practice", True):
+        pcfg = json.loads(json.dumps(cfg))
+        pcfg["intraday"].update({"max_positions": 20, "daily_loss_limit_pct": 100.0, "max_daily_risk_pct": 100.0})
+        pcfg["three_strikes_per_day"] = 999
+        pcfg["bench_after_consecutive_failures"] = 999
+        shadow = Autopilot(pcfg, demo, sim=True, learn_file=LESSONS, sim_name="live_practice", practice_all=True)
+        shadow.learner = ap.learner                   # one shared memory of lessons
+        shadow.daily_frames = ap.daily_frames
+        shadow.market_risk = ap.market_risk
+        ap.shadow = shadow
     m = cfg["intraday"]["bar_minutes"]
-    log("Market open: live paper trading started.")
+    log("Market open: live paper trading started" + (" (plus a practice account that takes every setup)" if shadow else "") + ".")
     last_report = time.time()
     last_daily = 0.0
     while market_open(datetime.now(ET)):
@@ -405,6 +425,11 @@ def live_day(cfg, demo: bool) -> Autopilot:
             ap.on_bar(pd.Timestamp(now), frames)
         except Exception as e:
             log(f"error this cycle, will retry next bar: {e}")
+        if shadow is not None:
+            try:
+                shadow.on_bar(pd.Timestamp(now), frames)
+            except Exception as e:
+                log(f"practice account error this cycle: {e}")
         ap.broker.save()
         prices = {t: round(float(df["Close"].iat[-1]), 2) for t, df in frames.items()}
         detail = f"Live paper trading {len(frames)} markets" + (f" - stopped for today: {ap.halted}" if ap.halted else "")
@@ -428,6 +453,9 @@ def live_day(cfg, demo: bool) -> Autopilot:
         time.sleep(max(5, (nxt - datetime.now(ET)).total_seconds()))
     if ap.day is not None:
         ap.end_of_day(pd.Timestamp(datetime.now(ET)), None)
+    if shadow is not None and shadow.day is not None:
+        shadow.flatten(pd.Timestamp(datetime.now(ET)), {t: f["Close"].iat[-1] for t, f in frames.items()}, "end of day")
+        shadow.end_of_day(pd.Timestamp(datetime.now(ET)), None)
     log("Market closed: live trading done for today.")
     return ap
 

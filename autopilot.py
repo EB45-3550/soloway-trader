@@ -154,8 +154,11 @@ def hhmm(ts) -> str:
 
 class Autopilot:
     def __init__(self, cfg: dict, demo: bool, sim: bool = False, learn_file: str | None = None,
-                 sim_name: str = "sim", only_strategies: set | None = None):
+                 sim_name: str = "sim", only_strategies: set | None = None, practice_all: bool = False):
         self.cfg, self.demo, self.sim = cfg, demo, sim
+        # practice_all: a practice account on live prices that takes every valid setup, even ones
+        # the learner would skip or has retired, at quarter size, so it learns from many more trades
+        self.practice_all = practice_all
         # None = Soloway setups plus the whole strategy book; a set = only those book strategies
         # (used to test a newly added strategy on days that were already studied)
         self.only_strategies = only_strategies
@@ -391,6 +394,8 @@ class Autopilot:
         except Exception:
             pass
         lmult, lwhy = self.learner.adjust(ctx)
+        if lmult == 0 and self.practice_all:
+            lmult, lwhy = 0.25, ""                  # practice account: try it anyway, to keep learning
         if lmult == 0:
             self._skip(t, f"setup found, but skipped: {lwhy}" if lwhy else "setup found, but it learned to skip this situation")
             return "skip"

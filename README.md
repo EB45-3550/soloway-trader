@@ -2,7 +2,7 @@
 
 A Python program that trades stocks on its own using the rules Gareth Soloway describes publicly, plus a book of well-known strategies from other traders that it tests and learns from. It also reads the news, gives a short outlook for each stock and learns from its losing trades. It draws charts for everything it does.
 
-It trades a **pretend (paper) account by default**, starting with $25,000. This is an educational tool, not financial advice. No program can predict the market reliably, and past results don't guarantee future ones.
+It trades a **pretend (paper) account by default**. It started with $25,000, and on December 22, 2026 Erik topped it up to an even $100,000 (counted as a deposit, not profit). During market hours a separate **practice account** on the same live prices takes every valid setup, even ones the learner would skip, at quarter size, so it learns from many more trades; the main account's size rules and safety limits don't change. This is an educational tool, not financial advice. No program can predict the market reliably, and past results don't guarantee future ones.
 
 ## Always on (recommended)
 
