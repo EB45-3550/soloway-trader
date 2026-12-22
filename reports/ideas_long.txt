@@ -1,0 +1,1 @@
+LONG-HISTORY IDEA TESTS (2026-12-22): no long price history yet (run '7 Connect Price History').
