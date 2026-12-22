@@ -33,6 +33,7 @@ import soloway_trader as st
 
 HERE = st.HERE
 LUCK_LIMIT = 0.01
+EXTRA_BUSY_COST = 0.05      # % each way on top, for busy stocks' wider spreads and fast fills
 
 
 def _cost_pct(cfg):
@@ -361,7 +362,8 @@ def _group_stats(name, rows):
 def orb_busy(frames: dict, cfg, rvol_min=2.0):
     """Two-sided 30-minute opening-range breakout on every stock, split by how busy the first
     30 minutes were versus that stock's last 14 days (relative volume). Stop at the other side of
-    the range but no wider than 0.5%; out at the close; costs both ways."""
+    the range but no wider than 0.5%; out at the close. Fills are modelled conservatively: entry at
+    the next bar's open, stops that gap fill at the open, and an extra 0.05% each way."""
     cost = _cost_pct(cfg)
     busy, rest = [], []
     for t, df in frames.items():
@@ -379,18 +381,22 @@ def orb_busy(frames: dict, cfg, rvol_min=2.0):
             if rvol is None:
                 continue
             hi, lo = float(first["High"].max()), float(first["Low"].min())
-            for i in range(len(first), len(g)):
+            for i in range(len(first), len(g) - 1):
                 c = float(g["Close"].iat[i])
                 side = 1 if c > hi else -1 if c < lo else 0
                 if not side:
                     continue
+                # conservative fills: buy at the NEXT bar's open, and on a fast move pay extra
+                c = float(g["Open"].iat[i + 1])
                 stop = max(lo, c * 0.995) if side > 0 else min(hi, c * 1.005)
                 r = (float(g["Close"].iat[-1]) / c - 1) * 100 * side
                 for j in range(i + 1, len(g)):
                     if (side > 0 and float(g["Low"].iat[j]) <= stop) or (side < 0 and float(g["High"].iat[j]) >= stop):
-                        r = (stop / c - 1) * 100 * side
+                        o = float(g["Open"].iat[j])        # a gap through the stop fills at the open
+                        fill = min(stop, o) if side > 0 else max(stop, o)
+                        r = (fill / c - 1) * 100 * side
                         break
-                (busy if rvol >= rvol_min else rest).append((day, r - 2 * cost))
+                (busy if rvol >= rvol_min else rest).append((day, r - 2 * cost - 2 * EXTRA_BUSY_COST))
                 break
     return busy, rest
 
@@ -479,7 +485,6 @@ def run_long(cfg=None, out="ideas_long.txt", load=None) -> str:
         frames[t] = full
         daily[t] = daily_from_intraday(full[(hm >= "09:30") & (hm < "16:00")])
     lines += ["", "4. OPENING BREAKOUT ONLY ON UNUSUALLY BUSY STOCKS (first 30 minutes' volume 2x its usual)"]
-    lines += ["", "5. FOLLOW THE DAY'S DIRECTION NEAR THE CLOSE, ONLY ON BIG DAYS (from 15:30, out at the close)"]
     if frames:
         if watch:
             watch.beat("idea tests (long)")
@@ -492,15 +497,6 @@ def run_long(cfg=None, out="ideas_long.txt", load=None) -> str:
             add4 += _group_stats("  busy, older half", [x for x in busy if x[0] < mid])
             add4 += _group_stats("  busy, newer half", [x for x in busy if x[0] >= mid])
         lines[k4 + 1:k4 + 1] = add4
-        etfs = {t: load(t) for t in history.ETFS if t != "GLD"}
-        late_frames = {**{t: f for t, f in etfs.items() if f is not None}, **frames}
-        big, alld = late_momentum(late_frames, cfg)
-        lines += _group_stats("big days", big) + _group_stats("every day", alld)
-        cutg = sorted({d for d, _ in big})
-        if cutg:
-            mid = cutg[len(cutg) // 2]
-            lines += _group_stats("  big days, older half", [x for x in big if x[0] < mid])
-            lines += _group_stats("  big days, newer half", [x for x in big if x[0] >= mid])
     else:
         lines.append("  no long history stored yet")
     lines += ["", "2. TREND JOIN on the stored stocks (premarket high included)"]
