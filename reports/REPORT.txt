@@ -1,108 +1,155 @@
-SOLOWAY TRADER REPORT - Tuesday December 22, 2026 03:15 New York time
+SOLOWAY TRADER REPORT - Tuesday December 22, 2026 10:20 New York time
 ======================================================================
 
 LIVE PAPER TRADING (real prices, pretend money)
-  Account value: $24,998.57  (-0.01% since start)
-  Live trades: 1, won 0, total P&L -1.43
+  Account value: $24,987.20  (-0.05% since start), including open trades worth $761.74
+    GC=F open trade: now 3627.00, profit/loss so far +0.04
+  Live trades: 4, won 0, total P&L -12.84
   Last 5 trading days:
     2026-12-21: 1 trades, 0 won, P&L -1.43
+    2026-12-22: 3 trades, 0 won, P&L -11.41
+  Open now:
+    GC=F: short 0.21 @ 3627.17, stop 3645.31, target 3590.90 (break-and-back, since 10:01)
   Latest activity:
-    [2026-12-21 10:00] PRACTICE IWM: SELL SHORT 2 @ 266.28 (SuperTrend flip)  stop 267.61 (-0.50%)  target 263.62 (+1.00%)  max loss $2.66 = 0.01% of account
-    [2026-12-21 11:00] PRACTICE QQQ: why it lost: went nowhere and was closed by the time stop: setup had no momentum; the overall market was in a downtrend / high-
-    [2026-12-21 11:00] PRACTICE QQQ: time stop - sold 4 @ 677.00  P&L -11.65
-    [2026-12-21 11:00] PRACTICE IWM: why it lost: went nowhere and was closed by the time stop: setup had no momentum; the overall market was in a downtrend / high-
-    [2026-12-21 11:00] PRACTICE IWM: time stop - sold 2 @ 267.38  P&L -2.20
-    [2026-12-21 11:05] PRACTICE QQQ: SELL SHORT 4 @ 676.58 (break-and-back, A-setup)  stop 679.96 (-0.50%)  target 669.82 (+1.00%)  max loss $13.53 = 0.05% of accou
-    [2026-12-21 14:50] PRACTICE DIA: SELL SHORT 6 @ 496.72 (break-and-back, A-setup)  stop 499.20 (-0.50%)  target 491.75 (+1.00%)  max loss $14.90 = 0.06% of accou
-    [2026-12-21 15:50] PRACTICE DIA: why it lost: went nowhere and was closed by the time stop: setup had no momentum; the overall market was in a downtrend / high-
-    [2026-12-21 15:50] PRACTICE DIA: time stop - sold 6 @ 497.61  P&L -5.34
-    [2026-12-21 15:50] PRACTICE QQQ: end of day - no overnight risk - closed 4 @ 676.01  P&L +2.28
-    [2026-12-21 15:55] PRACTICE === Day 2026-12-21 done: 4 trades, P&L -16.91, account $24,983.09 ===
-    [2026-12-22 03:15] Studied SPY (1 days), QQQ (1 days), IWM (1 days), DIA (1 days): 4 practice trades, 1 won, P&L -16.91. Total trades learned from: 2957
+    [2026-12-22 10:05] ACN: news check -> high-impact news, overall lean bearish
+    [2026-12-22 10:05] TTWO: news check -> high-impact news
+    [2026-12-22 10:05] VRT: news check -> high-impact news, overall lean bearish
+    [2026-12-22 10:05] MSFT: SELL SHORT 1 @ 459.41 (double-top, A-setup)  stop 461.71 (-0.50%)  target 454.81 (+1.00%)  max loss $2.30 = 0.01% of account
+    [2026-12-22 10:05] TTWO: why it lost: stopped out within 2 bars: entry too early or stop inside normal noise; was up at least half the risk, then reversed to th
+    [2026-12-22 10:05] TTWO: stop - sold 7 @ 210.94  P&L -7.35
+    [2026-12-22 10:15] ORCL: strategy 'flag breakout' is on trial: quarter size
+    [2026-12-22 10:15] ORCL: SELL SHORT 3 @ 117.28 (flag breakout)  stop 117.86 (-0.50%)  target 116.10 (+1.00%)  max loss $1.76 = 0.01% of account
+    [2026-12-22 10:15] MSFT: why it lost: the overall market was in a downtrend / high-risk mode; news was negative or high-impact when it entered; entered in the f
+    [2026-12-22 10:15] MSFT: stop - sold 1 @ 461.71  P&L -2.30
+    [2026-12-22 10:15] ORCL: why it lost: stopped out within 2 bars: entry too early or stop inside normal noise; the overall market was in a downtrend / high-risk 
+    [2026-12-22 10:15] ORCL: stop - sold 3 @ 117.86  P&L -1.76
+  Setups seen but passed over on 2026-12-22 (count of 5-minute checks):
+    TSLA:   2x setup found, but it went against the daily trend
+    TSLA:   1x setup found, but it needed a stop wider than your 0.5% cap
+    COHR:   1x setup found, but it went against the daily trend
+    WDC:   3x setup found, but it needed a stop wider than your 0.5% cap
+    OKTA:   2x setup found, but it needed a stop wider than your 0.5% cap
+    OKTA:   1x setup found, but it went against the daily trend
+    STX:   1x setup found, but skipped: strategy 'opening-range breakout' is retired (it kept losing)
+    STX:   1x setup found, but it needed a stop wider than your 0.5% cap
+    APP:   2x setup found, but it needed a stop wider than your 0.5% cap
+    APP:   1x setup found, but position size came out to zero shares
+    APP:   1x setup found, but skipped: strategy 'opening-range breakout' is retired (it kept losing)
+    FFIV:   1x setup found, but it needed a stop wider than your 0.5% cap
+    FFIV:   1x setup found, but it went against the daily trend
+    AXON:   4x setup found, but it went against the daily trend
+    CRWD:   3x setup found, but it needed a stop wider than your 0.5% cap
+    CRWD:   1x setup found, but an unfilled gap sat in the way (ceiling)
+    FTNT:   4x setup found, but it needed a stop wider than your 0.5% cap
+    HOOD:   3x setup found, but it went against the daily trend
+    HPE:   1x setup found, but it needed a stop wider than your 0.5% cap
+    CHTR:   2x setup found, but it needed a stop wider than your 0.5% cap
+    AVGO:   1x setup found, but it went against the daily trend
+    VRT:   2x setup found, but it needed a stop wider than your 0.5% cap
+    QQQ:   1x setup found, but skipped: strategy 'inside-bar breakout' is retired (it kept losing)
+    NVDA:   2x setup found, but it needed a stop wider than your 0.5% cap
+    AMD:   1x setup found, but it needed a stop wider than your 0.5% cap
+    MRNA:   1x setup found, but it needed a stop wider than your 0.5% cap
+    SNDK:   1x setup found, but it needed a stop wider than your 0.5% cap
+    BE:   1x setup found, but it needed a stop wider than your 0.5% cap
+    COIN:   1x setup found, but it went against the daily trend
+    COIN:   1x setup found, but it needed a stop wider than your 0.5% cap
+    TTWO:   1x setup found, but it needed a stop wider than your 0.5% cap
+    AAPL:   1x setup found, but it went against the daily trend
+    AMZN:   1x setup found, but skipped: strategy 'inside-bar breakout' is retired (it kept losing)
+    MU:   1x setup found, but it needed a stop wider than your 0.5% cap
+    PANW:   2x setup found, but it needed a stop wider than your 0.5% cap
+    AKAM:   1x setup found, but skipped: strategy 'gap fade' is in the graveyard
+    AKAM:   1x setup found, but it needed a stop wider than your 0.5% cap
+    SPY:   2x setup found, but it went against the daily trend
+    META:   1x setup found, but skipped: strategy 'inside-bar breakout' is retired (it kept losing)
+    GOOGL:   1x setup found, but it went against the daily trend
+    MPWR:   1x setup found, but it needed a stop wider than your 0.5% cap
+    ANET:   1x setup found, but it needed a stop wider than your 0.5% cap
+    LRCX:   1x setup found, but it went against the daily trend
 
 STUDYING PAST CHARTS: 41 stocks studied so far
 
-LEARNING REPORT - 2957 trades studied
+LEARNING REPORT - 2998 trades studied
 
-Why the 1590 losing trades lost (a trade can have several reasons):
-  1345x  lower-quality B-setup (no extra confluence)
-  816x  the overall market was in a downtrend / high-risk mode
-  499x  entry was far from the level, so the stop had to sit far away
-  397x  went nowhere and was closed by the time stop: setup had no momentum
-  289x  entered in the first 30 minutes, when moves are erratic
-  260x  entered late in the day with little time to work
-  247x  was up at least half the risk, then reversed to the stop: should have locked gains sooner
-  197x  stopped out within 2 bars: entry too early or stop inside normal noise
+Why the 1621 losing trades lost (a trade can have several reasons):
+  1367x  lower-quality B-setup (no extra confluence)
+  847x  the overall market was in a downtrend / high-risk mode
+  504x  entry was far from the level, so the stop had to sit far away
+  402x  went nowhere and was closed by the time stop: setup had no momentum
+  299x  entered in the first 30 minutes, when moves are erratic
+  263x  entered late in the day with little time to work
+  249x  was up at least half the risk, then reversed to the stop: should have locked gains sooner
+  201x  stopped out within 2 bars: entry too early or stop inside normal noise
   100x  bought after the move was already stretched (RSI above 65)
    34x  ordinary loss - setup just did not work
+    3x  news was negative or high-impact when it entered
 
 Scorecard by situation (worst first):
                                                   trades  win_rate  avg_R
 bucket                                                                   
+news: high-impact                                      3      0.00  -1.00
 chart pattern: descending triangle                     3      0.00  -1.00
 chart pattern: double bottom, head and shoulders       1      0.00  -1.00
+stock: TTWO                                            1      0.00  -1.00
 news: mixed/neutral                                    1      0.00  -0.79
 chart pattern: ascending triangle, double top          3      0.33  -0.34
-stock: AMZN                                          114      0.32  -0.31
+stock: AMZN                                          116      0.32  -0.31
 setup: triangle breakout                              10      0.40  -0.30
-stock: GDX                                            46      0.33  -0.27
+stock: GDX                                            47      0.32  -0.28
 setup: Bollinger squeeze breakout                     53      0.34  -0.26
 stock: GLD                                            52      0.31  -0.22
-setup: gap fade                                       99      0.34  -0.22
-stock: META                                           72      0.43  -0.20
-chart pattern: bear flag, head and shoulders           1      0.00  -0.20
+setup: overnight range breakout (gold)                10      0.30  -0.22
 
 Rules it has learned:
   none yet (needs 8+ trades in a situation that does clearly worse than the rest)
   minimum stop distance now 0.5%
 
 Strategy book (ideas from other traders, tested on practice charts):
-  Soloway setups                 core        637 trades  won 45%  avg -0.07R
+  Soloway setups                 core        652 trades  won 45%  avg -0.08R
   opening-range breakout         retired      110 trades  won 49%  avg +0.08R  | works on 58% of 19 stocks | new days: 0 trades +0.00R
       from Toby Crabel, 'Day Trading with Short Term Price Patterns': trade the first break of the first 30 minutes' high or low
   VWAP reclaim                   retired       57 trades  won 39%  avg -0.12R  | works on 25% of 8 stocks | new days: 0 trades +0.00R
       from institutional / professional day-trader practice: price crossing back over the volume-weighted average price shows who is in control
   trend pullback (Holy Grail)    retired      191 trades  won 46%  avg +0.01R  | works on 45% of 31 stocks | new days: 0 trades +0.00R
       from Linda Bradford Raschke, 'Street Smarts': in a strong trend, buy the first pullback to the 20 EMA
-  RSI-2 dip buy                  retired      222 trades  won 47%  avg -0.02R  | works on 55% of 31 stocks | new days: 0 trades +0.00R
+  RSI-2 dip buy                  retired      223 trades  won 48%  avg -0.02R  | works on 55% of 31 stocks | new days: 1 trades +0.04R
       from Larry Connors, 'Short Term Trading Strategies That Work': short sharp dips inside an uptrend tend to bounce
   Bollinger squeeze breakout     retired       53 trades  won 34%  avg -0.26R  | works on 33% of 6 stocks | new days: 0 trades +0.00R
       from John Bollinger, 'Bollinger on Bollinger Bands': quiet periods are followed by big moves; trade the break out of the squeeze
-  channel breakout (Turtle)      on trial     100 trades  won 44%  avg -0.07R  | works on 44% of 16 stocks | new days: 0 trades +0.00R
+  channel breakout (Turtle)      on trial     103 trades  won 44%  avg -0.08R  | works on 44% of 16 stocks | new days: 3 trades -0.27R
       from Richard Dennis and the Turtle Traders (Donchian channels): new highs on heavy volume tend to keep going
   gap fade                       graveyard     99 trades  won 34%  avg -0.22R  | works on 31% of 16 stocks | new days: 0 trades +0.00R
       from classic gap-fill trading (e.g. Linda Raschke, Mark Fisher): a gap that cannot extend in the first half hour often fills back
-  inside-bar breakout            on trial     284 trades  won 49%  avg +0.02R  | works on 56% of 36 stocks | new days: 0 trades +0.00R
+  inside-bar breakout            retired      285 trades  won 48%  avg +0.01R  | works on 56% of 36 stocks | new days: 1 trades -1.00R
       from price-action trading (Al Brooks, Nial Fuller): a pause bar inside the bar before it, then a break in the trend direction
   MACD trend cross               retired      204 trades  won 52%  avg +0.06R  | works on 58% of 36 stocks | new days: 0 trades +0.00R
       from Gerald Appel, MACD: momentum turning back in the direction of the trend
-  SuperTrend flip                on trial     114 trades  won 46%  avg -0.06R  | works on 36% of 14 stocks | new days: 1 trades -0.83R
+  SuperTrend flip                on trial     118 trades  won 46%  avg -0.06R  | works on 33% of 15 stocks | new days: 5 trades -0.18R
       from TradingView: SuperTrend by KivancOzbilgic: an ATR trailing line; trade when it flips from red to green or back
-  Squeeze Momentum (LazyBear)    on trial     191 trades  won 50%  avg +0.03R  | works on 52% of 27 stocks | new days: 0 trades +0.00R
+  Squeeze Momentum (LazyBear)    on trial     194 trades  won 50%  avg +0.02R  | works on 52% of 27 stocks | new days: 3 trades -0.35R
       from TradingView: Squeeze Momentum Indicator by LazyBear (John Carter's TTM Squeeze): trade the first bar a volatility squeeze releases, in the momentum direction
   WaveTrend (LazyBear)           graveyard     99 trades  won 37%  avg -0.18R  | works on 17% of 18 stocks | new days: 0 trades +0.00R
       from TradingView: WaveTrend Oscillator by LazyBear: buy the cross up out of oversold, sell the cross down out of overbought
   Williams VIX Fix bottom        graveyard     92 trades  won 38%  avg -0.15R  | works on 29% of 14 stocks | new days: 0 trades +0.00R
       from TradingView: CM_Williams_Vix_Fix by ChrisMoody (Larry Williams): a fear spike marks a likely low; buy when it fades
-  Bollinger + RSI (ChartArt)     on trial     225 trades  won 49%  avg -0.00R  | works on 57% of 28 stocks | new days: 0 trades +0.00R
+  Bollinger + RSI (ChartArt)     retired      229 trades  won 48%  avg -0.02R  | works on 53% of 30 stocks | new days: 4 trades -1.00R
       from TradingView: Bollinger + RSI Double Strategy by ChartArt: buy back inside the lower band when RSI is oversold, and the mirror for shorts
-  flag breakout                  on trial     162 trades  won 49%  avg +0.04R  | works on 53% of 19 stocks | new days: 0 trades +0.00R
+  flag breakout                  on trial     170 trades  won 48%  avg +0.01R  | works on 45% of 20 stocks | new days: 8 trades -0.59R
       from classic chart pattern (Gareth Soloway, Thomas Bulkowski's Encyclopedia of Chart Patterns): after a sharp move and a tight pause, trade the break out of the flag
-  double top/bottom break        on trial      60 trades  won 48%  avg -0.02R  | works on 33% of 9 stocks | new days: 0 trades +0.00R
+  double top/bottom break        on trial      61 trades  won 49%  avg -0.01R  | works on 33% of 9 stocks | new days: 1 trades +0.83R
       from classic chart pattern (Bulkowski): trade the break of the neckline after a double top or double bottom
   triangle breakout              on trial      10 trades  won 40%  avg -0.30R  | works on 0% of 0 stocks | new days: 0 trades +0.00R
       from classic chart pattern (Bulkowski): flat top with higher lows breaks up; flat bottom with lower highs breaks down
   head and shoulders break       on trial      36 trades  won 53%  avg +0.18R  | works on 25% of 4 stocks | new days: 0 trades +0.00R
       from classic chart pattern (Bulkowski): sell when price breaks the neckline of a head and shoulders
-  overnight range breakout (gold) on trial       9 trades  won 33%  avg -0.18R  | works on 0% of 1 stocks | new days: 1 trades -0.79R
+  overnight range breakout (gold) on trial      10 trades  won 30%  avg -0.22R  | works on 0% of 1 stocks | new days: 2 trades -0.67R
       from gold traders' Asian/London range breakout (MQL5 community, TradingView 'Gold Asia Session Breakout'): mark gold's overnight range, trade the first clean break of it after the New York open
   overnight false break (gold)   on trial       2 trades  won 100%  avg +0.65R  | works on 0% of 0 stocks | new days: 0 trades +0.00R
       from TradingView: 'XAUUSD Fake Breakout Reversal Strategy' by SunAlgo and 'Session Liquidity Reversion Strategy (Asia Range False Breakout)': when gold pokes past its overnight high or low and then closes back inside, trade back into the range
   Graveyard (never traded again): gap fade, Williams VIX Fix bottom, WaveTrend (LazyBear)
 
 History of changes:
-  2684 trades in: stopped using Williams VIX Fix bottom on AAPL (avg -0.26R)
-  2684 trades in: stopped using RSI-2 dip buy on GDX (avg -0.36R)
   2754 trades in: strategy 'flag breakout' is now retired (49 trades, avg -0.08R)
   2797 trades in: strategy 'flag breakout' is now on trial (63 trades, avg -0.07R)
   2798 trades in: strategy 'flag breakout' is now retired (64 trades, avg -0.09R)
@@ -111,6 +158,8 @@ History of changes:
   2819 trades in: strategy 'flag breakout' is now on trial (72 trades, avg -0.03R)
   2820 trades in: strategy 'flag breakout' is now retired (73 trades, avg -0.05R)
   2846 trades in: strategy 'flag breakout' is now on trial (83 trades, avg +0.00R)
+  2958 trades in: strategy 'Bollinger + RSI (ChartArt)' is now retired (226 trades, avg -0.00R)
+  2960 trades in: strategy 'inside-bar breakout' is now retired (285 trades, avg +0.01R)
 
 Chart: /Users/erikbedard/Downloads/soloway_trader 8/charts/lessons.png
 
