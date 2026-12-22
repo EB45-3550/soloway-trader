@@ -45,10 +45,17 @@ def upload(cfg: dict, force: bool = False, min_minutes: int = 30) -> bool:
     if not report.exists():
         return False
     _put(cfg, "reports/REPORT.txt", report.read_bytes(), "Report update from the Mac")
-    # a compact copy of what it learned (newest 3000 trades) for deeper analysis
+    # a compact copy of what it learned (newest 3000 study + newest 3000 live trades) for deeper analysis
     try:
         les = json.loads((HERE / "lessons.json").read_text())
-        les["trades"] = les.get("trades", [])[-3000:]
+        # newest 3000 study trades plus the newest 3000 live trades (main and practice), in their
+        # original order - the study floods in thousands of trades, so a plain "newest 3000"
+        # would leave out every live trade
+        tr = les.get("trades", [])
+        live = [k for k, x in enumerate(tr) if (x.get("ctx") or {}).get("acct") in ("main", "practice")]
+        study = [k for k, x in enumerate(tr) if (x.get("ctx") or {}).get("acct") not in ("main", "practice")]
+        keep = set(live[-3000:]) | set(study[-3000:])
+        les["trades"] = [x for k, x in enumerate(tr) if k in keep]
         _put(cfg, "reports/lessons.json", json.dumps(les, default=str).encode(), "Lessons update from the Mac")
     except Exception:
         pass

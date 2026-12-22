@@ -32,3 +32,60 @@
 - Sources: TradingView "XAUUSD Fake Breakout Reversal Strategy" by SunAlgo (https://tw.tradingview.com/script/wkMI2EXz-XAUUSD-Fake-Breakout-Reversal-Strategy-SunAlgo) and "Session Liquidity Reversion Strategy (Asia Range False Breakout)" (https://br.tradingview.com/script/uHN2BQiV-Session-Liquidity-Reversion-Strategy-Asia-Range-False-Breakout). The exact stop/target numbers there aren't published, so the program uses its own 0.5% stop cap and 2x target.
 
 **Tests**: imports OK; `simulate --demo --days 5` ran; the new strategy and gap fix were checked on a made-up gold chart with an overnight range.
+
+## 2026-12-22 (Tuesday)
+
+**Running count of ideas and strategies tried: 10** (no new one tonight).
+
+**Cost change:** from 2026-12-23 every trade also pays slippage on the exit. All days below are before that (marked * in the scorecard). The 3,000 study trades in tonight's lessons upload already carry exit_cost=true. The Mac's own older trades without exit cost average -0.037R as recorded and -0.077R with the exit cost added. So old and new days are not directly comparable: expect about 0.04R lower from tomorrow.
+
+**Scorecard**
+- Main account: 12-21: 1 trade, 0% won, -0.79R. 12-22: 29 trades, 48% won, +0.01R. 5-day: 47% won, -0.02R. That is the first day near break-even, but 29 trades is far too few to call it better. P&L -$11.26 for the day, account $100,000.12.
+- Practice account: 12-22: 114 trades, 45% won, -0.06R (5-day the same; first day).
+- Study (newest 3,000 trades, 146 stocks P-W, 52 days 10-08 to 12-21, with exit cost): 44% won, -0.081R.
+- Better: the main account went from -0.79R to +0.01R. Worse: nothing measurable yet (only one or two live days).
+- Main-account trades are tiny ($1-7 risk each, 0.12% risk in total all day). This is by design: quarter size for trial/retired strategies times 0.5 for the high-risk market times the news/lean halvings. It also explains "position size came out to zero shares" on SPY/QQQ. These are safety rules, so I left them alone.
+
+**Main live trades 12-22 by strategy (too few to judge):** flag breakout 9 trades, -0.36R (all 4 morning bear flags in the 10:15-10:45 window lost, then 2 won). break-and-back 4, +0.40R. RSI-2 4, +0.51R. Channel breakout 2, -1.00R. The 14:30-15:05 longs were 7 losses out of 8. Exits: 12 stops at -1R; targets and trails made the money. Flag breakout and channel breakout went to the graveyard during the day.
+
+**Study trades by setup (3,000, with exit cost):** RSI-2 623 trades -0.075R, break-and-back 575 -0.041R, inside-bar 397 -0.118R, Bollinger+RSI 372 -0.024R, MACD 249 -0.075R, SuperTrend 215 -0.169R, Squeeze 163 -0.059R, Holy Grail 126 -0.261R, VWAP reclaim 103 -0.083R, double-top 65 -0.001R, ORB 61 -0.028R. No setup is positive after costs.
+- **Chart pattern at entry:** none 2,500 trades -0.063R; bull flag 141 -0.274R (older half longs -0.11, newer -0.48: not stable); double top 80 -0.324R (older -0.37, newer -0.28: consistent but only 80 trades); bear flag 124 -0.046R; double bottom 95 -0.098R; head and shoulders 54 -0.077R. Too few trades to act on. The learner already tracks "chart pattern" situations and will halve or skip one by itself if it gets clearly worse.
+- **Time of day:** 09:xx -0.022R (319 trades), 10:xx -0.053R (878), 11:xx -0.100R (495), 14:xx -0.084R (689), 15:xx -0.130R (619). The late entries are the weakest again, same as yesterday.
+- **Side:** long -0.080R, short -0.081R.
+- **Exit reason:** stop 1,073 at -1.04R; time stop 435 at -0.22R (older -0.25, newer -0.20); end of day +0.26R; trail +0.77R; target +1.50R.
+- **Why losers lost:** B-setup 1,396, against the market 919, far from the level 717, late day 349, no follow-through 314, opening chop 308, gave back 290, instant stop 229.
+- **Stocks (25+ trades):** best SN +0.35R, PRU +0.33R, VRTX/SBAC +0.16R. Worst SBUX -0.48R, VTRS -0.45R, SWK -0.44R, OXY -0.30R. 25-47 trades each, so this is mostly noise.
+
+**Gold (GC=F):** live main 12-21: 1 trade, overnight range breakout short, -0.79R. 12-22: 1 trade, break-and-back short, +0.24R (time stop). One long gold setup was passed over because it went against the daily trend. Overnight range breakout (gold): on trial, 10 trades, -0.22R. Overnight false break (gold): on trial, 2 trades, +0.65R. None of tonight's 3,000 uploaded study trades are gold.
+
+**Strategy statuses (from REPORT.txt):**
+- On trial: SuperTrend flip (980 trades -0.07R; new days 34 trades -0.01R), overnight range breakout (gold), overnight false break (gold).
+- Retired, because their recent trades lose: break-and-back, double-top, range-fade, ORB (+0.00R over 259, works on only 41% of stocks), VWAP reclaim, Holy Grail, RSI-2, inside-bar, MACD, Squeeze, Bollinger+RSI, double top/bottom break, triangle, head and shoulders.
+- Graveyard: gap fade, VIX Fix, WaveTrend, Bollinger squeeze, flag breakout, channel breakout (Turtle), double-bottom.
+- Nothing is incubating or proven, and nothing passes the robustness check.
+
+**Evening tests (all finished today, except the long-history tests, which have no data yet)**
+- Market health (55 days, 8,081 trades; cut-offs set before 11-12): six-sign score sizing newer half -0.153R vs current rule -0.115R. The score was worse on the newer days. No recommendation.
+- Noise band (59 days): SPY +0.057%/trade, luck 0.28; QQQ +0.089%, luck 0.22; with Erik's stop: SPY luck 0.33, QQQ luck 0.24. On 2 years of 1-hour bars: SPY -0.058%/trade, QQQ -0.001%/trade, both losing vs buy-and-hold. Not proven.
+- Trend Join (503 stocks, 59 days): 270 trades, 4% won, -0.506%/trade; older half -0.495%, newer -0.517%. Clearly a loser.
+- QQQ opening-range breakout (59 days): buy-only with the video's stop -0.026%/trade (luck 0.57); with 0.5% cap +0.036% (luck 0.38); two-sided +0.048-0.065% (luck 0.30-0.36). It beats the baseline (buy at 10:00 every day: -0.321%), but it is not proven.
+- Random entries (Benjamini-Hochberg): Bollinger+RSI (849 trades, edge +0.19R, luck 0.000) and WaveTrend (100, +0.26R, luck 0.001) beat random entries, but both still lose in R (-0.016R and -0.025R), so "beats random" here means only "loses less than random". 13 strategies are WORSE than random, including break-and-back, inside-bar, MACD, Squeeze, Holy Grail, SuperTrend, flag and channel breakout.
+- Let winners run (8,081 trades, 55 days): -0.097R vs -0.100R as traded (gap +0.003R, luck 0.54); older half +0.006R, newer half -0.001R. No difference. No recommendation.
+- Agreement: other-family agreement looked good on the older days (+0.188R, luck 0.000) but vanished on the newer days (-0.018R, luck 0.66). Not reliable, and its luck figures count trades separately, so they are too optimistic.
+- Bottoming tail (503 symbols, about 20 years of daily bars): next day -0.211% vs ordinary days -0.028%; worse in both halves (older -0.284%, newer -0.088%). Clearly not an edge.
+- Long-history tests (ideas_long): no long price history yet. The REPORT says "Long price history: not connected yet". Erik needs to run "7 Connect Price History".
+- No "WARNING - times nothing ran" in tonight's report.
+
+**Recommendation:** none. No evening test passes luck below 1%, holding in both halves, beating its baseline and making money after full costs.
+
+**Trading-rule change tonight: none.** No cause with 30+ trades holds up in both halves and is not already handled by the learner. The double-top-on-screen bucket (-0.32R over 80 trades, both halves negative) is the closest candidate. I left it to the learner rather than hand-tune it.
+
+**Bug fixes**
+1. `report_upload.py`: the uploaded lessons.json held only the newest 3,000 trades. The deep study adds thousands of trades a night, so every live trade (main and practice) was pushed out and tonight's file had zero trades with ctx.acct. It now uploads the newest 3,000 study trades plus the newest 3,000 live trades, in their original order. This does not touch trading. The fresh reviewer's verdict was OK: it handles a missing or None ctx, keeps the order and is bounded at 6,000 trades. Its one nit, a stale comment, is fixed.
+2. Noted, not fixed: reports/practice_today.json has never been uploaded, although the scorecard shows 114 practice trades today. The upload code is there, so the Mac's running copy is probably older than the files on GitHub. It should appear once the program restarts after updating itself. I'll check tomorrow.
+
+**Read tonight (Tuesday = stock day trading):** Zarattini & Aziz (2023), "Volume Weighted Average Price (VWAP): The Holy Grail for Day Trading Systems" (https://concretumgroup.com/volume-weighted-average-price-vwap-the-holy-grail-for-day-trading-systems/). The rule: on QQQ/TQQQ 1-minute bars, be long when price is above VWAP and short when below, flipping on every cross. The paper reports large returns. A QuantConnect replication ("not so fast", https://www.quantconnect.com/forum/discussion/16706/bear-bull-traders-039-paper-on-quot-the-holy-grail-quot-not-so-fast/) found the result depends on the leveraged fund, the 1-minute bars and low costs. Our own "VWAP reclaim" is a close cousin, and it is retired (-0.09R over 408 trades) and no better than random entries. I'm not adding it: there is no new reason it would work on 5-minute bars with a 0.5% stop and full costs.
+
+**Predictions vs actual for strategies added earlier:** overnight false break (gold), added 2026-12-21, had no written prediction (it was added before that rule existed). So far 2 trades, +0.65R: too few to compare.
+
+**Tests:** all imports OK; `simulate --demo --days 5` ran without errors.
