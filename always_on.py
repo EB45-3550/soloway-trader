@@ -386,6 +386,10 @@ def live_day(cfg, demo: bool) -> Autopilot:
     # account (was 25%) so 10 fit in the money available; stops and daily limits are unchanged.
     ap.icfg["max_positions"] = max(LIVE_MAX_POSITIONS, ap.icfg["max_positions"])
     ap.icfg["max_position_pct"] = min(ap.icfg["max_position_pct"], 100 / ap.icfg["max_positions"])
+    # Erik (2026-12-22): no "three losing trades and done" rule for the main account; the 1% daily
+    # loss limit still closes everything and stops trading for the day
+    ap.broker.disc.cfg = {**ap.broker.disc.cfg, "three_strikes_per_day": 999}
+    ap.icfg["three_strikes_per_day"] = 999
     extra = [] if cfg.get("broker") == "alpaca" else cfg.get("extra_markets", EXTRA_MARKETS)   # Alpaca can't trade futures
     watch = cfg["watchlist"] + [t for t in extra if t not in cfg["watchlist"]]
     if cfg.get("live_sp500", True):
