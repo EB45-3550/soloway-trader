@@ -141,6 +141,62 @@ def noise_band(df: pd.DataFrame, cfg, check_minutes=(0, 30), tight=False, lookba
     return trades, day_rets
 
 
+# ----------------------------------------------------------------- 3. QQQ opening-range breakout
+def orb(df: pd.DataFrame, cfg, mode="long", tight=False):
+    """First 30 minutes' high and low; a 5-minute close above the high buys (and, for "both", a
+    close below the low sells short); stop at the other side of the range (tight: no more than
+    0.5% away); out at the close. mode="10am": just buy at 10:00 and sell at the close."""
+    cost = _cost_pct(cfg)
+    df = df[(df.index.strftime("%H:%M") >= "09:30") & (df.index.strftime("%H:%M") < "16:00")]
+    trades, day_rets = [], {}
+    for day, g in df.groupby(df.index.date):
+        hm = list(g.index.strftime("%H:%M"))
+        first = g[[h < "10:00" for h in hm]]
+        if len(first) < 5 or len(g) < 60:
+            continue
+        hi, lo = float(first["High"].max()), float(first["Low"].min())
+        start = len(first)
+        r = None
+        if mode == "10am":
+            entry = float(g["Close"].iat[start - 1])
+            r = (float(g["Close"].iat[-1]) / entry - 1) * 100 - 2 * cost
+        else:
+            for i in range(start, len(g)):
+                c = float(g["Close"].iat[i])
+                side = 1 if c > hi else -1 if (mode == "both" and c < lo) else 0
+                if not side:
+                    continue
+                entry = c
+                stop = lo if side > 0 else hi
+                if tight:
+                    stop = max(stop, entry * 0.995) if side > 0 else min(stop, entry * 1.005)
+                r = (float(g["Close"].iat[-1]) / entry - 1) * 100 * side
+                for j in range(i + 1, len(g)):
+                    if (side > 0 and float(g["Low"].iat[j]) <= stop) or (side < 0 and float(g["High"].iat[j]) >= stop):
+                        r = (stop / entry - 1) * 100 * side
+                        break
+                r -= 2 * cost
+                break
+        if r is not None:
+            trades.append(r)
+            day_rets[day] = r
+    return trades, day_rets
+
+
+def _orb_block(df, cfg, by_year=False):
+    out = []
+    for mode, tight, name in (("long", False, "buy-only, stop at the range low (video)"),
+                              ("long", True, "buy-only, stop no wider than 0.5%"),
+                              ("both", False, "two-sided (buys and short sales), stop at the other side"),
+                              ("both", True, "two-sided, stop no wider than 0.5%"),
+                              ("10am", False, "just buy at 10:00 every day, sell at the close")):
+        tr, dr = orb(df, cfg, mode, tight)
+        out += _summ(name, tr, dr)
+        if by_year and dr:
+            out.append(f"      by year: {_by_year(dr)}")
+    return out
+
+
 # ----------------------------------------------------------------- 2. trend join
 def trend_join(frames: dict, daily: dict, cfg):
     cost = _cost_pct(cfg)
@@ -199,7 +255,7 @@ def trend_join(frames: dict, daily: dict, cfg):
 def run(cfg=None, demo=False, out="ideas.txt") -> str:
     cfg = cfg or st.load_config()
     lines = [f"IDEA TESTS ({datetime.now():%Y-%m-%d %H:%M})  - measuring only",
-             f"Costs {_cost_pct(cfg):.3f}% each way. Five ideas tested tonight, so a result counts only with a luck chance below {LUCK_LIMIT:.0%}."]
+             f"Costs {_cost_pct(cfg):.3f}% each way. Seven ideas tested in all, so a result counts only with a luck chance below {LUCK_LIMIT:.0%}."]
     try:
         watch = __import__("watchdog")
     except Exception:
@@ -225,6 +281,21 @@ def run(cfg=None, demo=False, out="ideas.txt") -> str:
                 lines.append(f"    (holding {t} the whole time: {bh:+.1f}%)")
             if demo:
                 break
+    except Exception as e:
+        lines.append(f"  failed: {e}")
+    # 3. QQQ opening-range breakout
+    lines += ["", "3. QQQ OPENING-RANGE BREAKOUT (first 30 minutes), costs included"]
+    try:
+        if demo:
+            from autopilot import demo_intraday
+            q = demo_intraday("QQQ", 59, 5)
+        else:
+            q = _download(["QQQ"], "59d", "5m").get("QQQ")
+        if q is None:
+            lines.append("  no QQQ data")
+        else:
+            lines.append(f"  QQQ: {len(set(q.index.date))} days of 5-minute data (far too few to confirm the video's 61%)")
+            lines += _orb_block(q, cfg)
     except Exception as e:
         lines.append(f"  failed: {e}")
     # 2. trend join
@@ -305,6 +376,13 @@ def run_long(cfg=None, out="ideas_long.txt", load=None) -> str:
             tr, dr = noise_band(df, cfg, (0, 30), tight)
             lines += ["  " + x for x in _summ(name, tr, dr)]
             lines.append(f"      by year: {_by_year(dr)}")
+    lines += ["", "3. QQQ OPENING-RANGE BREAKOUT (first 30 minutes), costs included"]
+    q = load("QQQ")
+    if q is None:
+        lines.append("  QQQ: no long history stored yet")
+    else:
+        lines.append(f"  QQQ: {len(set(q.index.date))} days ({q.index[0]:%Y-%m-%d} to {q.index[-1]:%Y-%m-%d})")
+        lines += _orb_block(q, cfg, by_year=True)
     lines += ["", "2. TREND JOIN on the stored stocks (premarket high included)"]
     frames, daily = {}, {}
     for t in history.stored():
