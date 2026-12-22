@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Tuesday December 22, 2026 18:16 New York time
+SOLOWAY TRADER REPORT - Tuesday December 22, 2026 18:52 New York time
 ======================================================================
 Long price history: not connected yet (only Yahoo's ~59 days of 5-minute prices).
 
@@ -9,18 +9,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-21: 1 trades, 0 won, P&L -1.43
     2026-12-22: 29 trades, 14 won, P&L -11.26
   Latest activity:
-    [2026-12-17 09:30] PRACTICE === Day 2026-12-16 done: 1 trades, P&L -3.77, account $24,999.25 ===
-    [2026-12-17 14:30] PRACTICE WRB: test trade at quarter size for retired strategy 'inside-bar breakout'
-    [2026-12-17 14:30] PRACTICE WRB: BUY 10 @ 71.82 (inside-bar breakout)  stop 71.47 (-0.50%)  target 72.54 (+1.00%)  max loss $3.59 = 0.01% of account
-    [2026-12-17 15:30] PRACTICE WRB: why it lost: went nowhere and was closed by the time stop: setup had no momentum; the overall market was in a downtrend / high-
-    [2026-12-17 15:30] PRACTICE WRB: time stop - sold 10 @ 71.81  P&L -0.29
-    [2026-12-18 09:30] PRACTICE === Day 2026-12-17 done: 1 trades, P&L -0.29, account $24,998.96 ===
-    [2026-12-18 11:10] PRACTICE WRB: test trade at quarter size for retired strategy 'Bollinger + RSI (ChartArt)'
-    [2026-12-18 11:10] PRACTICE WRB: SELL SHORT 10 @ 72.88 (Bollinger + RSI (ChartArt))  stop 73.24 (-0.50%)  target 72.15 (+1.00%)  max loss $3.64 = 0.01% of accou
-    [2026-12-18 11:25] PRACTICE WRB: why it lost: the overall market was in a downtrend / high-risk mode; lower-quality B-setup (no extra confluence)
-    [2026-12-18 11:25] PRACTICE WRB: stop - sold 10 @ 73.24  P&L -3.79
-    [2026-12-21 09:30] PRACTICE === Day 2026-12-18 done: 1 trades, P&L -3.79, account $24,995.17 ===
-    [2026-12-22 18:16] Studied VMRK (52 days), VMC (52 days), WRB (52 days): 60 practice trades, 24 won, P&L -4.81. Total trades learned from: 12804
+    [2026-12-17 14:30] PRACTICE ZTS: strategy 'inside-bar breakout' is on trial: quarter size
+    [2026-12-17 14:30] PRACTICE ZTS: SELL SHORT 10 @ 77.81 (inside-bar breakout)  stop 78.20 (-0.50%)  target 77.04 (+1.00%)  max loss $3.89 = 0.02% of account
+    [2026-12-17 15:00] PRACTICE ZTS: why it lost: the overall market was in a downtrend / high-risk mode; lower-quality B-setup (no extra confluence)
+    [2026-12-17 15:00] PRACTICE ZTS: stop - sold 10 @ 78.20  P&L -4.05
+    [2026-12-18 09:30] PRACTICE === Day 2026-12-17 done: 2 trades, P&L -8.09, account $24,994.11 ===
+    [2026-12-18 15:05] PRACTICE ZTS: strategy 'double-top' is on trial: quarter size
+    [2026-12-18 15:05] PRACTICE ZTS: SELL SHORT 9 @ 80.15 (double-top)  stop 80.55 (-0.50%)  target 79.35 (+1.00%)  max loss $3.61 = 0.01% of account
+    [2026-12-18 15:35] PRACTICE ZTS: why it lost: the overall market was in a downtrend / high-risk mode; entered late in the day with little time to work; lower-qu
+    [2026-12-18 15:35] PRACTICE ZTS: stop - sold 9 @ 80.55  P&L -3.75
+    [2026-12-21 09:30] PRACTICE === Day 2026-12-18 done: 1 trades, P&L -3.75, account $24,990.36 ===
+    [2026-12-22 18:22] Studied ZTS (52 days): 31 practice trades, 13 won, P&L -9.66. Total trades learned from: 13261
+    [2026-12-22 18:22] All available days studied. Waiting for new market data...
   Setups seen but passed over on 2026-12-22 (count of 5-minute checks):
     SPY:   1x setup found, but position size came out to zero shares
     SPY:   1x setup found, but skipped: strategy 'trend pullback (Holy Grail)' is retired (it kept losing)
@@ -149,29 +149,29 @@ DAILY SCORECARD (win rate, and average result per trade in R; the 5-day trend sh
    *2026-12-22:  114 trades  won  45%  avg -0.06R   | 5-day: won 45%, avg -0.06R
   Older trades without the exit cost (3000): avg -0.037R as recorded, -0.077R with the exit cost added (left as recorded in the files).
 
-STUDYING PAST CHARTS: 493 stocks studied so far
+STUDYING PAST CHARTS: 514 stocks studied so far
 
-LEARNING REPORT - 12804 trades studied
+LEARNING REPORT - 13261 trades studied
 
-Why the 7128 losing trades lost (a trade can have several reasons):
-  6106x  lower-quality B-setup (no extra confluence)
-  3884x  the overall market was in a downtrend / high-risk mode
-  2718x  entry was far from the level, so the stop had to sit far away
-  1417x  entered late in the day with little time to work
-  1395x  went nowhere and was closed by the time stop: setup had no momentum
-  1195x  entered in the first 30 minutes, when moves are erratic
-  1144x  was up at least half the risk, then reversed to the stop: should have locked gains sooner
-  998x  stopped out within 2 bars: entry too early or stop inside normal noise
-  470x  bought after the move was already stretched (RSI above 65)
-  122x  ordinary loss - setup just did not work
+Why the 7382 losing trades lost (a trade can have several reasons):
+  6310x  lower-quality B-setup (no extra confluence)
+  4007x  the overall market was in a downtrend / high-risk mode
+  2822x  entry was far from the level, so the stop had to sit far away
+  1470x  entered late in the day with little time to work
+  1452x  went nowhere and was closed by the time stop: setup had no momentum
+  1239x  entered in the first 30 minutes, when moves are erratic
+  1183x  was up at least half the risk, then reversed to the stop: should have locked gains sooner
+  1030x  stopped out within 2 bars: entry too early or stop inside normal noise
+  485x  bought after the move was already stretched (RSI above 65)
+  127x  ordinary loss - setup just did not work
    12x  news was negative or high-impact when it entered
 
 Scorecard by situation (worst first):
                                                               trades  win_rate  avg_R
 bucket                                                                               
-chart pattern: bear flag, descending triangle, double top          1      0.00  -1.04
-chart pattern: bear flag, descending triangle, double bottom       1      0.00  -1.04
 chart pattern: bull flag, double bottom                            4      0.00  -1.04
+chart pattern: bear flag, descending triangle, double bottom       1      0.00  -1.04
+chart pattern: bear flag, descending triangle, double top          1      0.00  -1.04
 news: positive                                                     1      0.00  -1.00
 chart pattern: descending triangle, double top                     2      0.00  -0.86
 stock: EQT                                                        12      0.08  -0.79
@@ -187,17 +187,17 @@ Rules it has learned:
   minimum stop distance now 0.5%
 
 Strategy book (ideas from other traders, tested on practice charts):
-  Soloway break-and-back         retired     2109 trades  won 45%  avg -0.07R  | new days: 21 trades -0.05R
+  Soloway break-and-back         retired     2197 trades  won 45%  avg -0.07R  | new days: 21 trades -0.05R
   Soloway double-bottom          graveyard     80 trades  won 40%  avg -0.17R  | new days: 0 trades +0.00R
-  Soloway double-top             retired      201 trades  won 45%  avg -0.08R  | new days: 2 trades -1.00R
-  Soloway range-fade             retired      108 trades  won 43%  avg -0.12R  | new days: 1 trades -1.00R
-  opening-range breakout         retired      259 trades  won 46%  avg +0.00R  | works on 41% of 32 stocks | new days: 1 trades -0.15R
+  Soloway double-top             on trial     231 trades  won 46%  avg -0.08R  | new days: 2 trades -1.00R
+  Soloway range-fade             retired      112 trades  won 44%  avg -0.11R  | new days: 1 trades -1.00R
+  opening-range breakout         retired      264 trades  won 47%  avg +0.01R  | works on 41% of 32 stocks | new days: 1 trades -0.15R
       from Toby Crabel, 'Day Trading with Short Term Price Patterns': trade the first break of the first 30 minutes' high or low
-  VWAP reclaim                   retired      408 trades  won 43%  avg -0.09R  | works on 45% of 40 stocks | new days: 14 trades -0.17R
+  VWAP reclaim                   retired      429 trades  won 43%  avg -0.09R  | works on 43% of 42 stocks | new days: 16 trades -0.18R
       from institutional / professional day-trader practice: price crossing back over the volume-weighted average price shows who is in control
-  trend pullback (Holy Grail)    retired      725 trades  won 43%  avg -0.08R  | works on 45% of 95 stocks | new days: 21 trades -0.09R
+  trend pullback (Holy Grail)    retired      742 trades  won 43%  avg -0.08R  | works on 45% of 96 stocks | new days: 21 trades -0.09R
       from Linda Bradford Raschke, 'Street Smarts': in a strong trend, buy the first pullback to the 20 EMA
-  RSI-2 dip buy                  retired     2071 trades  won 44%  avg -0.09R  | works on 40% of 346 stocks | new days: 78 trades -0.04R
+  RSI-2 dip buy                  retired     2129 trades  won 44%  avg -0.09R  | works on 40% of 356 stocks | new days: 78 trades -0.04R
       from Larry Connors, 'Short Term Trading Strategies That Work': short sharp dips inside an uptrend tend to bounce
   Bollinger squeeze breakout     graveyard     80 trades  won 35%  avg -0.19R  | works on 25% of 8 stocks | new days: 1 trades -0.03R
       from John Bollinger, 'Bollinger on Bollinger Bands': quiet periods are followed by big moves; trade the break out of the squeeze
@@ -205,25 +205,25 @@ Strategy book (ideas from other traders, tested on practice charts):
       from Richard Dennis and the Turtle Traders (Donchian channels): new highs on heavy volume tend to keep going
   gap fade                       graveyard    101 trades  won 35%  avg -0.21R  | works on 31% of 16 stocks | new days: 2 trades +0.00R
       from classic gap-fill trading (e.g. Linda Raschke, Mark Fisher): a gap that cannot extend in the first half hour often fills back
-  inside-bar breakout            retired     1579 trades  won 44%  avg -0.08R  | works on 44% of 260 stocks | new days: 26 trades -0.20R
+  inside-bar breakout            on trial    1656 trades  won 44%  avg -0.08R  | works on 43% of 272 stocks | new days: 27 trades -0.15R
       from price-action trading (Al Brooks, Nial Fuller): a pause bar inside the bar before it, then a break in the trend direction
-  MACD trend cross               retired      767 trades  won 44%  avg -0.07R  | works on 47% of 96 stocks | new days: 17 trades -0.33R
+  MACD trend cross               retired      798 trades  won 44%  avg -0.08R  | works on 46% of 99 stocks | new days: 18 trades -0.30R
       from Gerald Appel, MACD: momentum turning back in the direction of the trend
-  SuperTrend flip                on trial     980 trades  won 45%  avg -0.07R  | works on 36% of 129 stocks | new days: 34 trades -0.01R
+  SuperTrend flip                retired     1036 trades  won 45%  avg -0.07R  | works on 37% of 138 stocks | new days: 35 trades +0.01R
       from TradingView: SuperTrend by KivancOzbilgic: an ATR trailing line; trade when it flips from red to green or back
-  Squeeze Momentum (LazyBear)    retired      656 trades  won 45%  avg -0.10R  | works on 39% of 72 stocks | new days: 22 trades -0.05R
+  Squeeze Momentum (LazyBear)    retired      680 trades  won 45%  avg -0.10R  | works on 40% of 75 stocks | new days: 24 trades -0.12R
       from TradingView: Squeeze Momentum Indicator by LazyBear (John Carter's TTM Squeeze): trade the first bar a volatility squeeze releases, in the momentum direction
   WaveTrend (LazyBear)           graveyard    100 trades  won 38%  avg -0.17R  | works on 22% of 18 stocks | new days: 1 trades +0.93R
       from TradingView: WaveTrend Oscillator by LazyBear: buy the cross up out of oversold, sell the cross down out of overbought
   Williams VIX Fix bottom        graveyard     99 trades  won 38%  avg -0.14R  | works on 29% of 14 stocks | new days: 7 trades -0.03R
       from TradingView: CM_Williams_Vix_Fix by ChrisMoody (Larry Williams): a fear spike marks a likely low; buy when it fades
-  Bollinger + RSI (ChartArt)     retired     1460 trades  won 46%  avg -0.04R  | works on 47% of 189 stocks | new days: 19 trades -0.39R
+  Bollinger + RSI (ChartArt)     retired     1503 trades  won 46%  avg -0.05R  | works on 47% of 195 stocks | new days: 19 trades -0.39R
       from TradingView: Bollinger + RSI Double Strategy by ChartArt: buy back inside the lower band when RSI is oversold, and the mirror for shorts
   flag breakout                  graveyard    386 trades  won 41%  avg -0.15R  | works on 41% of 49 stocks | new days: 27 trades -0.24R
       from classic chart pattern (Gareth Soloway, Thomas Bulkowski's Encyclopedia of Chart Patterns): after a sharp move and a tight pause, trade the break out of the flag
-  double top/bottom break        retired      171 trades  won 43%  avg -0.07R  | works on 41% of 17 stocks | new days: 7 trades +0.14R
+  double top/bottom break        retired      173 trades  won 43%  avg -0.07R  | works on 41% of 17 stocks | new days: 7 trades +0.14R
       from classic chart pattern (Bulkowski): trade the break of the neckline after a double top or double bottom
-  triangle breakout              retired       47 trades  won 45%  avg -0.14R  | works on 0% of 0 stocks | new days: 2 trades -0.45R
+  triangle breakout              retired       48 trades  won 46%  avg -0.11R  | works on 0% of 0 stocks | new days: 2 trades -0.45R
       from classic chart pattern (Bulkowski): flat top with higher lows breaks up; flat bottom with lower highs breaks down
   head and shoulders break       retired       77 trades  won 40%  avg -0.11R  | works on 33% of 6 stocks | new days: 0 trades +0.00R
       from classic chart pattern (Bulkowski): sell when price breaks the neckline of a head and shoulders
@@ -234,16 +234,16 @@ Strategy book (ideas from other traders, tested on practice charts):
   Graveyard (never traded again): gap fade, Williams VIX Fix bottom, WaveTrend (LazyBear), Bollinger squeeze breakout, flag breakout, channel breakout (Turtle), double-bottom
 
 History of changes:
-  12279 trades in: strategy 'opening-range breakout' is now on trial (217 trades, avg +0.03R)
-  12290 trades in: strategy 'VWAP reclaim' is now retired (391 trades, avg -0.09R)
-  12578 trades in: strategy 'RSI-2 dip buy' is now on trial (2036 trades, avg -0.08R)
-  12584 trades in: strategy 'break-and-back' is now on trial (2037 trades, avg -0.08R)
-  12591 trades in: strategy 'break-and-back' is now retired (2042 trades, avg -0.08R)
-  12602 trades in: strategy 'RSI-2 dip buy' is now retired (2044 trades, avg -0.08R)
-  12615 trades in: strategy 'break-and-back' is now on trial (2050 trades, avg -0.07R)
-  12732 trades in: strategy 'opening-range breakout' is now retired (258 trades, avg +0.01R)
-  12758 trades in: strategy 'break-and-back' is now retired (2104 trades, avg -0.07R)
-  12771 trades in: strategy 'SuperTrend flip' is now on trial (971 trades, avg -0.07R)
+  12897 trades in: strategy 'inside-bar breakout' is now on trial (1584 trades, avg -0.08R)
+  12938 trades in: strategy 'Squeeze Momentum (LazyBear)' is now retired (668 trades, avg -0.09R)
+  12941 trades in: strategy 'SuperTrend flip' is now retired (1012 trades, avg -0.07R)
+  12941 trades in: strategy 'Bollinger + RSI (ChartArt)' is now retired (1489 trades, avg -0.05R)
+  12984 trades in: strategy 'break-and-back' is now on trial (2132 trades, avg -0.07R)
+  13010 trades in: strategy 'double-top' is now on trial (203 trades, avg -0.07R)
+  13010 trades in: strategy 'inside-bar breakout' is now retired (1611 trades, avg -0.08R)
+  13059 trades in: stopped using break-and-back on WY (avg -0.32R)
+  13067 trades in: strategy 'break-and-back' is now retired (2167 trades, avg -0.07R)
+  13221 trades in: strategy 'inside-bar breakout' is now on trial (1635 trades, avg -0.08R)
 
 Chart: /Users/erikbedard/Downloads/soloway_trader 8/charts/lessons.png
 
