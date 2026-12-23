@@ -276,7 +276,8 @@ class Autopilot:
         counts them all (the big lessons file only saves every 20 practice trades)."""
         day = f"{self._now:%Y-%m-%d}"
         rows = [{"day": day, "R": x.get("R", 0), "pnl": x.get("pnl", 0), "ticker": x.get("ticker"),
-                 "setup": x.get("setup"), "exit_date": x.get("exit_date")}
+                 "setup": x.get("setup"), "exit_date": x.get("exit_date"),
+                 "stop_pct": (x.get("ctx") or {}).get("stop_pct")}
                 for x in self.broker.closed + ([rec] if rec is not None and rec not in self.broker.closed else [])
                 if str(x.get("exit_date", "")).startswith(day)]
         try:

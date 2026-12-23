@@ -29,15 +29,25 @@ OUT = HERE / "book_long"
 EVERY = 3
 
 
-CAPS = (0.5, 0.75, 1.0)        # stop-size limits compared (Erik's is 0.5%)
+# stop limit / target pairs compared (main account: 0.5%; practice: 0.75% stop with 1.5% target).
+# None = each strategy's own target.
+VARIANTS = ((0.5, None), (0.75, None), (1.0, None), (0.5, 1.0), (0.75, 1.5))
 
 
-def _sim(g, i, sig, slip, cap=0.5):
+def _vname(cap, tp):
+    return f"stop<={cap}%" + (f" target {tp}%" if tp else "")
+
+
+def _sim(g, i, sig, slip, cap=0.5, target_pct=None):
     sgn = 1 if sig.side == "long" else -1
     entry = sig.entry * (1 + sgn * slip)
     dist = abs(entry - sig.stop)
     if dist <= 0 or dist / entry * 100 > cap:
         return None
+    if target_pct:            # the trader's quick target: target_pct or 2x the risk, whichever is smaller
+        from types import SimpleNamespace
+        tgt = sig.entry + sgn * min(sig.entry * target_pct / 100, 2 * abs(sig.entry - sig.stop))
+        sig = SimpleNamespace(side=sig.side, entry=sig.entry, stop=sig.stop, target=tgt)
     hm = g.index.strftime("%H:%M")
     for j in range(i + 1, len(g)):
         hi, lo = float(g["High"].iat[j]), float(g["Low"].iat[j])
@@ -101,11 +111,11 @@ def study_stock(ticker: str, cfg, load, should_stop=lambda: False) -> bool:
                 if s.setup in done:
                     continue
                 done.add(s.setup)
-                for cap in CAPS:
-                    r = _sim(g, i, s, slip, cap)
+                for cap, tp in VARIANTS:
+                    r = _sim(g, i, s, slip, cap, tp)
                     if r is None:
                         continue
-                    key = s.setup if cap == 0.5 else f"{s.setup} @stop<={cap}%"
+                    key = s.setup if (cap, tp) == (0.5, None) else f"{s.setup} @{_vname(cap, tp)}"
                     c = res["by_day"].setdefault(key, {}).setdefault(str(day), [0, 0, 0.0])
                     c[0] += 1
                     c[1] += int(r > 0)
@@ -139,7 +149,7 @@ def run(cfg=None, out="book_long.txt") -> str:
              "0.5% stop cap, out by 15:50, slippage both ways; no daily-trend filter or half-sale)."]
     rows = []
     for setup, days in agg.items():
-        if "@stop<=" in setup:
+        if "@" in setup:
             continue
         n = sum(v[0] for v in days.values())
         if not n:
@@ -179,11 +189,13 @@ def run(cfg=None, out="book_long.txt") -> str:
         lines.append("      by year (avg R): " + ", ".join(f"{y}: {v[1] / v[0]:+.2f}" for y, v in sorted(years.items()) if v[0]))
     # wider stop limits, all strategies together (each trade risks the same amount, results in R)
     lines += ["", "STOP LIMIT COMPARISON (all strategies together; a wider limit lets in setups the 0.5% limit turns away):"]
-    for cap in CAPS:
-        keys = [k for k in agg if (("@stop<=" not in k) if cap == 0.5 else k.endswith(f"@stop<={cap}%"))]
+    for cap, tp in VARIANTS:
+        name = _vname(cap, tp)
+        keys = [k for k in agg if (("@" not in k) if (cap, tp) == (0.5, None) else k.endswith("@" + name))]
+        own = "own targets" if tp is None else "quick target or 2R"
         n = sum(v[0] for k in keys for v in agg[k].values())
         if not n:
-            lines.append(f"  stop up to {cap}%: no trades yet")
+            lines.append(f"  {name} ({own}): no trades yet")
             continue
         w = sum(v[1] for k in keys for v in agg[k].values())
         tot = sum(v[2] for k in keys for v in agg[k].values())
@@ -191,7 +203,7 @@ def run(cfg=None, out="book_long.txt") -> str:
         for k in keys:
             for d, v in agg[k].items():
                 y = years.setdefault(d[:4], [0, 0.0]); y[0] += v[0]; y[1] += v[2]
-        lines.append(f"  stop up to {cap}%: {n} trades, won {w / n * 100:.0f}%, avg {tot / n:+.3f}R; good years "
+        lines.append(f"  {name} ({own}): {n} trades, won {w / n * 100:.0f}%, avg {tot / n:+.3f}R; good years "
                      f"{sum(1 for v in years.values() if v[1] > 0)}/{len(years)}")
     text = "\n".join(lines)
     (HERE / out).write_text(text)

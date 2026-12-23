@@ -53,7 +53,9 @@ EXTRA_MARKETS = ["GC=F"]
 # (Erik lifted the gold-only week on 2026-12-22: live trading now covers S&P 500 stocks and gold)
 LIVE_ONLY: dict = {}
 LIVE_PICKS = 40
-PRACTICE_PICKS = 150     # S&P 500 stocks the practice account watches during market hours
+PRACTICE_PICKS = 150
+PRACTICE_MAX_STOP = 0.75     # practice account's stop limit (main account: 0.5%)
+PRACTICE_TARGET = 1.5        # practice account's quick target (main account: 1%)     # S&P 500 stocks the practice account watches during market hours
 LIVE_MAX_POSITIONS = 10  # trades the main paper account may hold at once (Erik, 2026-12-22)          # S&P 500 stocks picked each morning for live trading
 LESSONS = "lessons.json"
 STUDIED = st.HERE / "studied.json"
@@ -512,7 +514,10 @@ def live_day(cfg, demo: bool) -> Autopilot:
     if cfg.get("live_practice", True):
         pcfg = json.loads(json.dumps(cfg))
         pcfg["intraday"].update({"max_positions": 100, "daily_loss_limit_pct": 100.0, "max_daily_risk_pct": 100.0,
-                                 "skip_midday_from": "99:99", "skip_midday_to": "00:00"})
+                                 "skip_midday_from": "99:99", "skip_midday_to": "00:00",
+                                 # Erik 2026-12-23: practice tries a wider stop (up to 0.75%) with a 1.5% target
+                                 # (still 2x the risk); the main account stays at 0.5% / 1%
+                                 "max_stop_pct": PRACTICE_MAX_STOP, "target_pct": PRACTICE_TARGET})
         pcfg["three_strikes_per_day"] = 999
         pcfg["bench_after_consecutive_failures"] = 999
         shadow = Autopilot(pcfg, demo, sim=True, learn_file=LESSONS, sim_name="live_practice", practice_all=True)
