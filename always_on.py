@@ -55,6 +55,7 @@ LIVE_ONLY: dict = {}
 LIVE_PICKS = 40
 PRACTICE_PICKS = 150
 PRACTICE_MAX_STOP = 0.75     # practice account's stop limit (main account: 0.5%)
+PRACTICE_ADD = ["ANT"]        # Erik 2026-12-23: also practice-trade Anthropic (practice account only)
 PRACTICE_TARGET = 1.5        # practice account's quick target (main account: 1%)     # S&P 500 stocks the practice account watches during market hours
 LIVE_MAX_POSITIONS = 10  # trades the main paper account may hold at once (Erik, 2026-12-22)          # S&P 500 stocks picked each morning for live trading
 LESSONS = "lessons.json"
@@ -531,7 +532,10 @@ def live_day(cfg, demo: bool) -> Autopilot:
         shadow.daily_frames = ap.daily_frames
         shadow.market_risk = ap.market_risk
         ap.shadow = shadow
-        practice_extra = [t for t in practice_pick(cfg, demo) if t not in watch]
+        practice_extra = [t for t in practice_pick(cfg, demo) + PRACTICE_ADD if t not in watch]
+        practice_extra = list(dict.fromkeys(practice_extra))
+        # a newly listed stock (e.g. ANT) has too little daily history for the daily trend: it then
+        # counts as "sideways" (both directions allowed); all the usual stop and size rules apply
         for t, d in get_daily_many(practice_extra, cfg, demo).items():
             ap.daily_frames[t] = d
     else:
