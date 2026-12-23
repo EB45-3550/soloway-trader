@@ -1,33 +1,33 @@
-SOLOWAY TRADER REPORT - Wednesday December 23, 2026 13:05 New York time
+SOLOWAY TRADER REPORT - Wednesday December 23, 2026 13:20 New York time
 ======================================================================
 Long price history (massive): 0 stocks, years none yet, 0.00 GB on disk.
 
 LIVE PAPER TRADING (real prices, pretend money)
-  Account value: $99,989.03  (-0.02% since start), including open trades worth $1,000.60
-    AMZN open trade: now 271.62, profit/loss so far -1.43
-    ANET open trade: now 230.11, profit/loss so far +0.55
+  Account value: $99,988.85  (-0.02% since start), including open trades worth $1,000.42
+    AMZN open trade: now 271.50, profit/loss so far -1.19
+    ANET open trade: now 229.90, profit/loss so far +0.13
   Live trades: 43, won 19, total P&L -22.89
   Last 5 trading days:
     2026-12-21: 1 trades, 0 won, P&L -1.43
     2026-12-22: 29 trades, 14 won, P&L -11.26
     2026-12-23: 13 trades, 5 won, P&L -10.20
-  Practice account on live prices today (takes every setup, quarter size, to learn faster): 70 trades, 23 won, -22.9R, 38 open
+  Practice account on live prices today (takes every setup, quarter size, to learn faster): 72 trades, 25 won, -21.1R, 36 open
   Open now:
     AMZN: short 2 @ 270.91, stop 272.26, target 268.20 (Squeeze Momentum (LazyBear), since 10:20)
     ANET: long 2 @ 229.84, stop 228.69, target 232.13 (RSI-2 dip buy, since 10:40)
   Latest activity:
-    [2026-12-23 12:55] PRACTICE BIIB: stop - sold 2 @ 299.38  P&L -3.22
-    [2026-12-23 13:00] PRACTICE MRVL: why it lost: was up at least half the risk, then reversed to the stop: should have locked gains sooner; the overall market was
-    [2026-12-23 13:00] PRACTICE MRVL: stop - sold 4 @ 161.00  P&L -3.36
-    [2026-12-23 13:00] PRACTICE FICO: why it lost: went nowhere and was closed by the time stop: setup had no momentum; the overall market was in a downtrend / high
-    [2026-12-23 13:00] PRACTICE FICO: time stop - sold 1 @ 622.92  P&L -1.14
-    [2026-12-23 13:00] PRACTICE VST: why it lost: went nowhere and was closed by the time stop: setup had no momentum; the overall market was in a downtrend / high-
     [2026-12-23 13:00] PRACTICE VST: time stop - sold 5 @ 148.68  P&L -0.98
     [2026-12-23 13:00] PRACTICE HUM: why it lost: went nowhere and was closed by the time stop: setup had no momentum; the overall market was in a downtrend / high-
     [2026-12-23 13:00] PRACTICE HUM: time stop - sold 1 @ 434.79  P&L -0.12
     [2026-12-23 13:00] PRACTICE BMY: time stop - sold 13 @ 55.86  P&L +0.23
     [2026-12-23 13:00] PRACTICE VRTX: why it lost: went nowhere and was closed by the time stop: setup had no momentum; the overall market was in a downtrend / high
     [2026-12-23 13:00] PRACTICE VRTX: time stop - sold 1 @ 518.94  P&L -1.61
+    [2026-12-23 13:05] Report sent to GitHub.
+    [2026-12-23 13:05] PRACTICE UNH: partial at 1R - sold 1 @ 345.98  P&L +1.67
+    [2026-12-23 13:10] PRACTICE APH: partial at 1R - sold 5 @ 77.62  P&L +1.85
+    [2026-12-23 13:15] PRACTICE GE: partial at 1R - sold 1 @ 354.64  P&L +1.69
+    [2026-12-23 13:15] PRACTICE EQIX: 1R target - sold 1 @ 1064.62  P&L +5.08
+    [2026-12-23 13:15] PRACTICE WDC: trail/breakeven stop - sold 1 @ 356.45  P&L +1.06
 
 DAILY SCORECARD (win rate, and average result per trade in R; the 5-day trend should rise)
   From 2026-12-23 trades also pay the exit cost, so results are a little lower than before that date (about 0.04R a trade) - not a real drop. Days before it are marked *.
@@ -37,10 +37,10 @@ DAILY SCORECARD (win rate, and average result per trade in R; the 5-day trend sh
     2026-12-23:   13 trades  won  38%  avg -0.25R   | 5-day: won 44%, avg -0.09R
   Practice account (every setup, live prices):
    *2026-12-22:  114 trades  won  45%  avg -0.06R   | 5-day: won 45%, avg -0.06R
-    2026-12-23:  130 trades  won  32%  avg -0.37R   | 5-day: won 38%, avg -0.23R
+    2026-12-23:  132 trades  won  33%  avg -0.35R   | 5-day: won 38%, avg -0.22R
   Practice wider-stop trial (since 2026-12-23: stops up to 0.75%, target 1.5%):
-    stop 0.5% or less:   61 trades  won  33%  avg -0.34R
-    stop over 0.5%   :    9 trades  won  33%  avg -0.26R
+    stop 0.5% or less:   62 trades  won  34%  avg -0.32R
+    stop over 0.5%   :   10 trades  won  40%  avg -0.15R
   Older trades without the exit cost (3000): avg -0.037R as recorded, -0.077R with the exit cost added (left as recorded in the files).
 
 STUDYING PAST CHARTS: 514 stocks studied so far
