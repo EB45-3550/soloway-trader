@@ -162,22 +162,26 @@ def run(cfg=None, demo=False, out="confirm.txt", tickers=None) -> str:
     lines.append("ALL PATTERN BREAKOUTS")
     lines.append(f"  A first close : {summ(allA)}")
     lines.append(f"  B two closes  : {summ(allB)}   ({sum(no_confirm.values())} breakouts had no second close)")
-    # paired by day: does B's total per day beat A's? (luck on daily differences)
-    da, db = defaultdict(float), defaultdict(float)
+    # paired by day: is B's AVERAGE R per trade on a day better than A's? (luck on daily differences)
+    # Bug fix 2026-12-23: this used to compare daily TOTALS, which rewards B just for taking fewer
+    # trades of a losing setup (fewer trades = smaller total loss), not for better trades.
+    da, db = defaultdict(list), defaultdict(list)
     for d, r in allA:
-        da[d] += r
+        da[d].append(r)
     for d, r in allB:
-        db[d] += r
-    diffs = [db[d] - da[d] for d in da]
+        db[d].append(r)
+    diffs = [sum(db[d]) / len(db[d]) - sum(da[d]) / len(da[d]) for d in sorted(da) if db.get(d)]
     if diffs:
         p = _p_greater(diffs)
-        lines.append(f"  Per day, B minus A: avg {sum(diffs) / len(diffs):+.2f}R over {len(diffs)} days; "
-                     f"chance luck alone makes B look this good: {p:.3f}")
+        lines.append(f"  Per day, B's average R per trade minus A's: {sum(diffs) / len(diffs):+.3f}R over {len(diffs)} days "
+                     f"with trades in both; chance luck alone makes B look this good: {p:.3f}")
+        lines.append("  (B's total R is smaller mostly because it takes fewer trades; that alone is not an edge.)")
         ra = sum(r for _, r in allA) / max(len(allA), 1)
         rb = sum(r for _, r in allB) / max(len(allB), 1)
-        verdict = ("B (two closes) did better and passes the luck test" if p < 0.01 and sum(diffs) > 0 else
-                   "No proof that waiting for a second close helps" if sum(diffs) >= 0 else
-                   "Waiting for a second close did worse")
+        md = sum(diffs) / len(diffs)
+        verdict = ("B (two closes) did better per trade and passes the luck test" if p < 0.01 and md > 0 else
+                   "No proof that waiting for a second close helps" if md >= 0 else
+                   "Waiting for a second close did worse per trade")
         lines.append(f"  Verdict: {verdict}. Prediction {'held' if abs(rb - ra) <= 0.05 and p >= 0.01 else 'did not hold'}.")
     lines += ["", "BY PATTERN"]
     for setup in sorted(A, key=lambda s: -len(A[s])):
