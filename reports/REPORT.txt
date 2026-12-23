@@ -1,30 +1,28 @@
-SOLOWAY TRADER REPORT - Wednesday December 23, 2026 15:25 New York time
+SOLOWAY TRADER REPORT - Wednesday December 23, 2026 15:40 New York time
 ======================================================================
 Long price history (massive): 0 stocks, years none yet, 0.00 GB on disk.
 
 LIVE PAPER TRADING (real prices, pretend money)
-  Account value: $99,991.27  (-0.02% since start), including open trades worth $4,096.60
-    ANET open trade: now 230.85, profit/loss so far +1.01
-    COHR open trade: now 260.65, profit/loss so far +4.33
-    TER open trade: now 224.21, profit/loss so far -1.41
-    RDDT open trade: now 114.65, profit/loss so far +0.74
-    AMZN open trade: now 272.54, profit/loss so far +0.09
-    ORCL open trade: now 118.21, profit/loss so far +0.83
-    KLAC open trade: now 139.59, profit/loss so far -0.68
-    SNDK open trade: now 87.06, profit/loss so far -0.77
-    AMAT open trade: now 299.89, profit/loss so far -1.52
-    LRCX open trade: now 180.06, profit/loss so far +0.94
-  Live trades: 45, won 19, total P&L -28.54
+  Account value: $99,991.75  (-0.02% since start), including open trades worth $3,652.39
+    ANET open trade: now 230.93, profit/loss so far +1.09
+    COHR open trade: now 260.25, profit/loss so far +3.93
+    RDDT open trade: now 114.62, profit/loss so far +0.83
+    AMZN open trade: now 272.65, profit/loss so far +0.31
+    ORCL open trade: now 118.14, profit/loss so far +1.18
+    KLAC open trade: now 139.54, profit/loss so far -0.58
+    SNDK open trade: now 86.87, profit/loss so far -0.20
+    AMAT open trade: now 299.77, profit/loss so far -1.28
+    LRCX open trade: now 180.01, profit/loss so far +1.09
+  Live trades: 46, won 19, total P&L -30.86
   Last 5 trading days:
     2026-12-21: 1 trades, 0 won, P&L -1.43
     2026-12-22: 29 trades, 14 won, P&L -11.26
-    2026-12-23: 15 trades, 5 won, P&L -15.85
-  Practice account on live prices today (takes every setup, quarter size, to learn faster): 94 trades, 42 won, -9.6R, 14 open
+    2026-12-23: 16 trades, 5 won, P&L -18.17
+  Practice account on live prices today (takes every setup, quarter size, to learn faster): 95 trades, 43 won, -8.1R, 13 open
   Open now:
     ANET: long 1 @ 229.84, stop 230.58, target 232.13 (RSI-2 dip buy, since 10:40)
     COHR: long 1 @ 256.32, stop 256.32, target 258.88 (break-and-back, since 14:30)
-    TER: short 2 @ 223.51, stop 224.62, target 221.27 (RSI-2 dip buy, since 14:35)
-    RDDT: short 3 @ 114.90, stop 114.90, target 113.75 (trend pullback (Holy Grail), since 14:45)
+    RDDT: short 3 @ 114.90, stop 114.70, target 113.75 (trend pullback (Holy Grail), since 14:45)
     AMZN: long 2 @ 272.49, stop 271.13, target 275.22 (inside-bar breakout, since 15:00)
     ORCL: short 5 @ 118.38, stop 118.97, target 117.19 (RSI-2 dip buy, since 15:00)
     KLAC: short 2 @ 139.25, stop 139.95, target 137.86 (RSI-2 dip buy, since 15:00)
@@ -32,10 +30,6 @@ LIVE PAPER TRADING (real prices, pretend money)
     AMAT: short 2 @ 299.13, stop 300.63, target 296.14 (RSI-2 dip buy, since 15:05)
     LRCX: short 3 @ 180.37, stop 181.28, target 178.57 (RSI-2 dip buy, since 15:15)
   Latest activity:
-    [2026-12-23 15:00] KLAC: SELL SHORT 2 @ 139.25 (RSI-2 dip buy)  stop 139.95 (-0.50%)  target 137.86 (+1.00%)  max loss $1.39 = 0.00% of account
-    [2026-12-23 15:05] SNDK: strategy 'RSI-2 dip buy' is on trial: quarter size
-    [2026-12-23 15:05] SNDK: SELL SHORT 3 @ 86.80 (RSI-2 dip buy)  stop 87.24 (-0.50%)  target 85.93 (+1.00%)  max loss $1.30 = 0.00% of account
-    [2026-12-23 15:05] AMAT: strategy 'RSI-2 dip buy' is on trial: quarter size
     [2026-12-23 15:05] AMAT: SELL SHORT 2 @ 299.13 (RSI-2 dip buy)  stop 300.63 (-0.50%)  target 296.14 (+1.00%)  max loss $2.99 = 0.00% of account
     [2026-12-23 15:05] Report sent to GitHub.
     [2026-12-23 15:05] RDDT: partial at 1R - sold 2 @ 114.32  P&L +1.10
@@ -44,6 +38,10 @@ LIVE PAPER TRADING (real prices, pretend money)
     [2026-12-23 15:10] CIEN: stop - sold 2 @ 273.82  P&L -2.83
     [2026-12-23 15:15] LRCX: test trade at quarter size for retired strategy 'RSI-2 dip buy'
     [2026-12-23 15:15] LRCX: SELL SHORT 3 @ 180.37 (RSI-2 dip buy)  stop 181.28 (-0.50%)  target 178.57 (+1.00%)  max loss $2.71 = 0.00% of account
+    [2026-12-23 15:25] Report sent to GitHub.
+    [2026-12-23 15:30] TER: why it lost: the overall market was in a downtrend / high-risk mode; lower-quality B-setup (no extra confluence); entry was far from the
+    [2026-12-23 15:30] TER: stop - sold 2 @ 224.62  P&L -2.32
+    [2026-12-23 15:30] PRACTICE EMR: target - sold 2 @ 163.99  P&L +3.18
   Setups seen but passed over on 2026-12-23 (count of 5-minute checks):
     SPY:   3x setup found, but it went against the daily trend
     QQQ:   3x setup found, but an unfilled gap sat in the way (ceiling)
@@ -133,23 +131,23 @@ DAILY SCORECARD (win rate, and average result per trade in R; the 5-day trend sh
   Main $100,000 account:
    *2026-12-21:    1 trades  won   0%  avg -0.79R   | 5-day: won 0%, avg -0.79R
    *2026-12-22:   29 trades  won  48%  avg +0.01R   | 5-day: won 47%, avg -0.02R
-    2026-12-23:   15 trades  won  33%  avg -0.36R   | 5-day: won 42%, avg -0.13R
+    2026-12-23:   16 trades  won  31%  avg -0.40R   | 5-day: won 41%, avg -0.15R
   Practice account (every setup, live prices):
    *2026-12-22:  114 trades  won  45%  avg -0.06R   | 5-day: won 45%, avg -0.06R
-    2026-12-23:  154 trades  won  39%  avg -0.23R   | 5-day: won 41%, avg -0.16R
+    2026-12-23:  155 trades  won  39%  avg -0.22R   | 5-day: won 42%, avg -0.15R
   Practice wider-stop trial (since 2026-12-23: stops up to 0.75%, target 1.5%):
-    stop 0.5% or less:   84 trades  won  45%  avg -0.10R
+    stop 0.5% or less:   85 trades  won  46%  avg -0.08R
     stop over 0.5%   :   10 trades  won  40%  avg -0.15R
   Older trades without the exit cost (3000): avg -0.037R as recorded, -0.077R with the exit cost added (left as recorded in the files).
 
 STUDYING PAST CHARTS: 514 stocks studied so far
 
-LEARNING REPORT - 13753 trades studied
+LEARNING REPORT - 13754 trades studied
 
-Why the 7652 losing trades lost (a trade can have several reasons):
-  6530x  lower-quality B-setup (no extra confluence)
-  4277x  the overall market was in a downtrend / high-risk mode
-  2944x  entry was far from the level, so the stop had to sit far away
+Why the 7653 losing trades lost (a trade can have several reasons):
+  6531x  lower-quality B-setup (no extra confluence)
+  4278x  the overall market was in a downtrend / high-risk mode
+  2945x  entry was far from the level, so the stop had to sit far away
   1528x  went nowhere and was closed by the time stop: setup had no momentum
   1496x  entered late in the day with little time to work
   1277x  entered in the first 30 minutes, when moves are erratic
@@ -190,7 +188,7 @@ Strategy book (ideas from other traders, tested on practice charts):
       from institutional / professional day-trader practice: price crossing back over the volume-weighted average price shows who is in control
   trend pullback (Holy Grail)    retired      757 trades  won 43%  avg -0.09R  | works on 44% of 99 stocks | new days: 36 trades -0.26R
       from Linda Bradford Raschke, 'Street Smarts': in a strong trend, buy the first pullback to the 20 EMA
-  RSI-2 dip buy                  retired     2298 trades  won 45%  avg -0.08R  | works on 40% of 378 stocks | new days: 247 trades +0.03R
+  RSI-2 dip buy                  retired     2299 trades  won 45%  avg -0.08R  | works on 40% of 378 stocks | new days: 248 trades +0.03R
       from Larry Connors, 'Short Term Trading Strategies That Work': short sharp dips inside an uptrend tend to bounce
   Bollinger squeeze breakout     graveyard     80 trades  won 35%  avg -0.19R  | works on 25% of 8 stocks | new days: 1 trades -0.03R
       from John Bollinger, 'Bollinger on Bollinger Bands': quiet periods are followed by big moves; trade the break out of the squeeze
