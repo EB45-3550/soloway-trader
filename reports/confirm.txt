@@ -1,0 +1,24 @@
+TWO-CLOSE BREAKOUT TEST (2026-12-23 18:05)  - measuring only, from Gareth Soloway's live video
+A = enter on the first close past the level (as now). B = enter only if the next 5-minute bar also closes past it.
+66 of 105 stocks, about 59 days of 5-minute bars; costs 0.030% each way; out by 15:50.
+Prediction written before the first run: no real difference (average R within about 0.05R, luck chance above 1%), because waiting a bar enters later, nearer the target.
+
+ALL PATTERN BREAKOUTS
+  A first close :  5964 trades  won  36%  avg -0.219R  total -1307.6R
+  B two closes  :  3419 trades  won  39%  avg -0.223R  total -763.8R   (2545 breakouts had no second close)
+  Per day, B minus A: avg +10.26R over 53 days; chance luck alone makes B look this good: 0.000
+  Verdict: B (two closes) did better and passes the luck test. Prediction did not hold.
+
+BY PATTERN
+  inside-bar breakout              A:  1841 trades  won  36%  avg -0.193R  total -355.3R
+                                   B:  1045 trades  won  41%  avg -0.188R  total -196.1R   (no second close: 796)
+  flag breakout                    A:  1445 trades  won  37%  avg -0.180R  total -259.7R
+                                   B:   836 trades  won  40%  avg -0.172R  total -143.7R   (no second close: 609)
+  channel breakout (Turtle)        A:  1276 trades  won  37%  avg -0.226R  total -288.2R
+                                   B:   782 trades  won  39%  avg -0.240R  total -187.8R   (no second close: 494)
+  Bollinger squeeze breakout       A:  1092 trades  won  33%  avg -0.328R  total -357.8R
+                                   B:   591 trades  won  36%  avg -0.352R  total -208.3R   (no second close: 501)
+  opening-range breakout           A:   231 trades  won  35%  avg -0.193R  total -44.6R
+                                   B:   118 trades  won  36%  avg -0.233R  total -27.5R   (no second close: 113)
+  triangle breakout                A:    79 trades  won  44%  avg -0.026R  total -2.1R
+                                   B:    47 trades  won  47%  avg -0.012R  total -0.6R   (no second close: 32)
