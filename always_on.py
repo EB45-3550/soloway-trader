@@ -619,6 +619,7 @@ YARDSTICKS = [   # (module, report name, what it is) - in the order they run eac
     ("ideas_long", "ideas_long.txt", "noise-band and Trend Join on the long price history"),
     ("tail", "bottoming_tail.txt", "bottoming-tail next-day test (20 years of daily bars)"),
     ("confirm", "confirm.txt", "two-close breakout test (Gareth Soloway video idea)"),
+    ("range_filter", "range_filter.txt", "daily-range target filter (video idea)"),
     ("book_long", "book_long.txt", "every strategy over the long price history (summary so far)"),
 ]
 
