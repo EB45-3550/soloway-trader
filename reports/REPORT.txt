@@ -1,53 +1,99 @@
-SOLOWAY TRADER REPORT - Wednesday December 23, 2026 14:30 New York time
+SOLOWAY TRADER REPORT - Wednesday December 23, 2026 14:50 New York time
 ======================================================================
 Long price history (massive): 0 stocks, years none yet, 0.00 GB on disk.
 
 LIVE PAPER TRADING (real prices, pretend money)
-  Account value: $99,988.48  (-0.02% since start), including open trades worth $973.70
-    ANET open trade: now 230.58, profit/loss so far +1.49
-    COHR open trade: now 256.27, profit/loss so far -0.10
+  Account value: $99,991.56  (-0.02% since start), including open trades worth $2,054.70
+    ANET open trade: now 230.85, profit/loss so far +1.01
+    COHR open trade: now 257.84, profit/loss so far +1.52
+    TER open trade: now 223.65, profit/loss so far -0.29
+    CIEN open trade: now 272.43, profit/loss so far +0.06
+    RDDT open trade: now 114.93, profit/loss so far -0.16
   Live trades: 44, won 19, total P&L -25.71
   Last 5 trading days:
     2026-12-21: 1 trades, 0 won, P&L -1.43
     2026-12-22: 29 trades, 14 won, P&L -11.26
     2026-12-23: 14 trades, 5 won, P&L -13.02
-  Practice account on live prices today (takes every setup, quarter size, to learn faster): 91 trades, 39 won, -12.6R, 17 open
+  Practice account on live prices today (takes every setup, quarter size, to learn faster): 94 trades, 42 won, -9.6R, 14 open
   Open now:
-    ANET: long 2 @ 229.84, stop 228.69, target 232.13 (RSI-2 dip buy, since 10:40)
-    COHR: long 2 @ 256.32, stop 255.04, target 258.88 (break-and-back, since 14:30)
+    ANET: long 1 @ 229.84, stop 229.99, target 232.13 (RSI-2 dip buy, since 10:40)
+    COHR: long 1 @ 256.32, stop 256.32, target 258.88 (break-and-back, since 14:30)
+    TER: short 2 @ 223.51, stop 224.62, target 221.27 (RSI-2 dip buy, since 14:35)
+    CIEN: short 2 @ 272.46, stop 273.82, target 269.73 (RSI-2 dip buy, since 14:45)
+    RDDT: short 5 @ 114.90, stop 115.47, target 113.75 (trend pullback (Holy Grail), since 14:45)
   Latest activity:
-    [2026-12-23 13:55] Report sent to GitHub.
-    [2026-12-23 13:55] PRACTICE TTWO: trail/breakeven stop - sold 2 @ 210.63  P&L +1.81
-    [2026-12-23 14:00] PRACTICE HON: trail/breakeven stop - sold 2 @ 230.21  P&L +3.14
-    [2026-12-23 14:00] PRACTICE VEEV: trail/breakeven stop - sold 1 @ 273.35  P&L +0.07
-    [2026-12-23 14:05] PRACTICE CRM: why it lost: was up at least half the risk, then reversed to the stop: should have locked gains sooner; the overall market was 
-    [2026-12-23 14:05] PRACTICE CRM: stop - sold 5 @ 154.47  P&L -4.00
-    [2026-12-23 14:15] Report sent to GitHub.
-    [2026-12-23 14:15] PRACTICE APO: trail/breakeven stop - sold 3 @ 115.69  P&L +1.57
-    [2026-12-23 14:15] PRACTICE DDOG: why it lost: was up at least half the risk, then reversed to the stop: should have locked gains sooner; the overall market was
-    [2026-12-23 14:15] PRACTICE DDOG: stop - sold 3 @ 196.71  P&L -3.05
-    [2026-12-23 14:30] COHR: test trade at quarter size for retired strategy 'break-and-back'
-    [2026-12-23 14:30] COHR: BUY 2 @ 256.32 (break-and-back, A-setup)  stop 255.04 (-0.50%)  target 258.88 (+1.00%)  max loss $2.56 = 0.00% of account
+    [2026-12-23 14:30] Report sent to GitHub.
+    [2026-12-23 14:35] TER: strategy 'RSI-2 dip buy' is on trial: quarter size
+    [2026-12-23 14:35] TER: SELL SHORT 2 @ 223.51 (RSI-2 dip buy)  stop 224.62 (-0.50%)  target 221.27 (+1.00%)  max loss $2.24 = 0.00% of account
+    [2026-12-23 14:30] PRACTICE APH: trail/breakeven stop - sold 5 @ 77.84  P&L +2.92
+    [2026-12-23 14:35] PRACTICE CRH: trail/breakeven stop - sold 5 @ 87.19  P&L +2.12
+    [2026-12-23 14:35] PRACTICE UNH: trail/breakeven stop - sold 1 @ 346.55  P&L +1.10
+    [2026-12-23 14:45] CIEN: strategy 'RSI-2 dip buy' is on trial: quarter size
+    [2026-12-23 14:45] CIEN: SELL SHORT 2 @ 272.46 (RSI-2 dip buy)  stop 273.82 (-0.50%)  target 269.73 (+1.00%)  max loss $2.72 = 0.00% of account
+    [2026-12-23 14:45] RDDT: test trade at quarter size for retired strategy 'trend pullback (Holy Grail)'
+    [2026-12-23 14:45] RDDT: SELL SHORT 5 @ 114.90 (trend pullback (Holy Grail))  stop 115.47 (-0.50%)  target 113.75 (+1.00%)  max loss $2.87 = 0.00% of account
+    [2026-12-23 14:45] ANET: partial at 1R - sold 1 @ 230.99  P&L +1.10
+    [2026-12-23 14:45] COHR: partial at 1R - sold 1 @ 257.60  P&L +1.23
   Setups seen but passed over on 2026-12-23 (count of 5-minute checks):
-    SPY:   2x setup found, but it went against the daily trend
+    SPY:   3x setup found, but it went against the daily trend
     QQQ:   2x setup found, but an unfilled gap sat in the way (ceiling)
     AAPL:   1x setup found, but it went against the daily trend
     META:   1x setup found, but skipped: strategy 'break-and-back' is retired (it kept losing)
-    GOOGL:   5x setup found, but it went against the daily trend
+    GOOGL:   6x setup found, but it went against the daily trend
+    AMD:   2x setup found, but skipped: strategy 'flag breakout' is in the graveyard
     AMD:   1x setup found, but skipped: strategy 'trend pullback (Holy Grail)' is retired (it kept losing)
-    AMD:   1x setup found, but skipped: strategy 'flag breakout' is in the graveyard
-    TSLA:   1x setup found, but skipped: strategy 'Williams VIX Fix bottom' is in the graveyard
+    AMD:   1x setup found, but skipped: strategy 'Bollinger squeeze breakout' is in the graveyard
+    AMD:   1x setup found, but skipped: strategy 'channel breakout (Turtle)' is in the graveyard
+    AMD:   1x setup found, but skipped: strategy 'MACD trend cross' is retired (it kept losing)
+    TSLA:   2x setup found, but skipped: strategy 'Williams VIX Fix bottom' is in the graveyard
+    TSLA:   1x setup found, but skipped: strategy 'Bollinger squeeze breakout' is in the graveyard
     CIEN:   1x setup found, but skipped: strategy 'flag breakout' is in the graveyard
     WDC:   1x setup found, but skipped: strategy 'Bollinger squeeze breakout' is in the graveyard
-    FLEX:   1x setup found, but skipped: strategy 'flag breakout' is in the graveyard
-    OKTA:   1x setup found, but skipped: strategy 'trend pullback (Holy Grail)' is retired (it kept losing)
-    LITE:   1x setup found, but skipped: strategy 'inside-bar breakout' is retired (it kept losing)
-    MRVL:   3x setup found, but it went against the daily trend
+    WDC:   1x setup found, but an unfilled gap sat in the way (ceiling)
+    WDC:   1x setup found, but skipped: strategy 'Bollinger + RSI (ChartArt)' is retired (it kept losing)
+    WDC:   1x setup found, but skipped: strategy 'WaveTrend (LazyBear)' is in the graveyard
+    FLEX:   3x setup found, but skipped: strategy 'flag breakout' is in the graveyard
+    FLEX:   1x setup found, but skipped: strategy 'inside-bar breakout' is retired (it kept losing)
+    OKTA:   2x setup found, but skipped: strategy 'trend pullback (Holy Grail)' is retired (it kept losing)
+    OKTA:   2x setup found, but skipped: strategy 'Williams VIX Fix bottom' is in the graveyard
+    LITE:   2x setup found, but skipped: strategy 'inside-bar breakout' is retired (it kept losing)
+    LITE:   1x setup found, but skipped: strategy 'break-and-back' is retired (it kept losing)
+    MRVL:   6x setup found, but it went against the daily trend
     AXON:   1x setup found, but it went against the daily trend
+    AXON:   1x setup found, but skipped: strategy 'break-and-back' is retired (it kept losing)
     STX:   2x setup found, but an unfilled gap sat in the way (ceiling)
+    STX:   1x setup found, but skipped: strategy 'Bollinger + RSI (ChartArt)' is retired (it kept losing)
+    STX:   1x setup found, but skipped: strategy 'WaveTrend (LazyBear)' is in the graveyard
+    INTC:   2x setup found, but skipped: strategy 'WaveTrend (LazyBear)' is in the graveyard
     INTC:   1x setup found, but it went against the daily trend
-    KLAC:   1x setup found, but it went against the daily trend
-    HPE:   1x setup found, but it went against the daily trend
+    KLAC:   4x setup found, but it went against the daily trend
+    HPE:   3x setup found, but it went against the daily trend
+    NVDA:   2x setup found, but it went against the daily trend
+    MRNA:   1x setup found, but it went against the daily trend
+    MRNA:   1x setup found, but skipped: strategy 'break-and-back' is retired (it kept losing)
+    MRNA:   1x setup found, but skipped: strategy 'Williams VIX Fix bottom' is in the graveyard
+    DDOG:   1x setup found, but skipped: strategy 'WaveTrend (LazyBear)' is in the graveyard
+    BE:   2x setup found, but it needed a stop wider than your 0.5% cap
+    COIN:   1x setup found, but it went against the daily trend
+    AKAM:   1x setup found, but it went against the daily trend
+    AKAM:   1x setup found, but skipped: strategy 'flag breakout' is in the graveyard
+    PLTR:   1x setup found, but skipped: strategy 'head and shoulders break' is retired (it kept losing)
+    PLTR:   1x setup found, but skipped: strategy 'SuperTrend flip' is retired (it kept losing)
+    MCHP:   3x setup found, but it went against the daily trend
+    GC=F:   1x setup found, but it went against the daily trend
+    FFIV:   1x setup found, but it went against the daily trend
+    CRWD:   1x setup found, but skipped: strategy 'inside-bar breakout' is retired (it kept losing)
+    SMCI:   1x setup found, but it went against the daily trend
+    LRCX:   1x setup found, but skipped: strategy 'WaveTrend (LazyBear)' is in the graveyard
+    DELL:   2x setup found, but it went against the daily trend
+    FICO:   2x setup found, but it went against the daily trend
+    MU:   1x setup found, but skipped: strategy 'Williams VIX Fix bottom' is in the graveyard
+    MPWR:   2x setup found, but position size came out to zero shares
+    MPWR:   1x setup found, but skipped: strategy 'MACD trend cross' is retired (it kept losing)
+    MPWR:   1x setup found, but skipped: strategy 'triangle breakout' is retired (it kept losing)
+    MPWR:   1x setup found, but skipped: strategy 'break-and-back' is retired (it kept losing)
+    FTNT:   1x setup found, but it went against the daily trend
+    PANW:   1x setup found, but it went against the daily trend
 
 DAILY SCORECARD (win rate, and average result per trade in R; the 5-day trend should rise)
   From 2026-12-23 trades also pay the exit cost, so results are a little lower than before that date (about 0.04R a trade) - not a real drop. Days before it are marked *.
@@ -57,9 +103,9 @@ DAILY SCORECARD (win rate, and average result per trade in R; the 5-day trend sh
     2026-12-23:   14 trades  won  36%  avg -0.31R   | 5-day: won 43%, avg -0.11R
   Practice account (every setup, live prices):
    *2026-12-22:  114 trades  won  45%  avg -0.06R   | 5-day: won 45%, avg -0.06R
-    2026-12-23:  151 trades  won  38%  avg -0.25R   | 5-day: won 41%, avg -0.17R
+    2026-12-23:  154 trades  won  39%  avg -0.23R   | 5-day: won 41%, avg -0.16R
   Practice wider-stop trial (since 2026-12-23: stops up to 0.75%, target 1.5%):
-    stop 0.5% or less:   81 trades  won  43%  avg -0.14R
+    stop 0.5% or less:   84 trades  won  45%  avg -0.10R
     stop over 0.5%   :   10 trades  won  40%  avg -0.15R
   Older trades without the exit cost (3000): avg -0.037R as recorded, -0.077R with the exit cost added (left as recorded in the files).
 
