@@ -128,10 +128,10 @@ def massive_cutoff():
 
 
 def _massive_recheck(cfg, log=print):
-    """Once a week, if the plan was limited, try one older week of SPY: if it now comes back
+    """Once a day, if the plan was limited, try one older week of SPY: if it now comes back
     (plan upgraded), lift the limit and re-download the years that were cut short."""
     p = massive_plan()
-    if not p.get("earliest") or time.time() - p.get("checked", 0) < 7 * 86400:
+    if not p.get("earliest") or time.time() - p.get("checked", 0) < 86400:
         return
     p["checked"] = time.time()
     _save_plan(p)
