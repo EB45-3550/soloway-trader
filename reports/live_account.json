@@ -1,6 +1,83 @@
 {
-  "cash": 100000.1172741059,
-  "positions": {},
+  "cash": 98320.10282999578,
+  "positions": {
+    "AMZN": {
+      "ticker": "AMZN",
+      "setup": "Squeeze Momentum (LazyBear)",
+      "side": "short",
+      "entry_date": "2026-12-23 10:20",
+      "entry": 270.90592150268554,
+      "stop": 272.2604511101989,
+      "initial_stop": 272.2604511101989,
+      "target": 268.1968622876588,
+      "shares": 2,
+      "bars_held": 1,
+      "partial_done": false,
+      "realized": 0.0,
+      "a_setup": false,
+      "last_bar": "2026-12-23 10:20",
+      "mfe_R": 0.27014024332432846,
+      "mae_R": 0.1137487545887291,
+      "ctx": {
+        "ticker": "AMZN",
+        "setup": "Squeeze Momentum (LazyBear)",
+        "side": "short",
+        "a_setup": false,
+        "time": "10:15",
+        "bias": "range",
+        "rsi": 34.3,
+        "market": "high",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 1.92,
+        "swing": "normal",
+        "last30": "with the trade",
+        "volume": "normal",
+        "gap": "no gap",
+        "day_move": "day flat",
+        "weekday": "Wednesday",
+        "acct": "main"
+      }
+    },
+    "OKTA": {
+      "ticker": "OKTA",
+      "setup": "trend pullback (Holy Grail)",
+      "side": "long",
+      "entry_date": "2026-12-23 10:25",
+      "entry": 227.64052022094725,
+      "stop": 226.5023176198425,
+      "initial_stop": 226.5023176198425,
+      "target": 229.91692542315673,
+      "shares": 5,
+      "bars_held": 0,
+      "partial_done": false,
+      "realized": 0.0,
+      "a_setup": false,
+      "last_bar": "2026-12-23 10:20",
+      "mfe_R": 0.0,
+      "mae_R": 0.0,
+      "ctx": {
+        "ticker": "OKTA",
+        "setup": "trend pullback (Holy Grail)",
+        "side": "long",
+        "a_setup": false,
+        "time": "10:20",
+        "bias": "up",
+        "rsi": 54.8,
+        "market": "high",
+        "news": "positive",
+        "stop_pct": 0.5,
+        "dist_atr": 0.31,
+        "swing": "wild",
+        "last30": "flat",
+        "volume": "light",
+        "gap": "no gap",
+        "day_move": "day flat",
+        "weekday": "Wednesday",
+        "acct": "main"
+      }
+    }
+  },
   "full_shares": {
     "GC=F": 0.21,
     "TTWO": 2,
@@ -83,7 +160,8 @@
     },
     "risk_today": {
       "2026-12-21": 0.007266146577636573,
-      "2026-12-22": 0.12474476926201497
+      "2026-12-22": 0.12474476926201497,
+      "2026-12-23": 0.008400060558934993
     }
   },
   "closed": [
