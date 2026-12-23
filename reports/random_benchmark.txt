@@ -1,34 +1,34 @@
-RANDOM-ENTRY YARDSTICK (2026-12-22 17:05)
+RANDOM-ENTRY YARDSTICK (2026-12-23 17:22)
 Same stock, day, side and stop; target 2x stop; out at 15:50. Only the entry moment differs.
 strategy                           trades strategy R  random R    edge  luck p  verdict
-Bollinger + RSI (ChartArt)            849     -0.016    -0.207  +0.191   0.000  BEATS RANDOM
-overnight false break (gold)            2     +0.973    +0.302  +0.671   0.000  too few trades
-WaveTrend (LazyBear)                  100     -0.025    -0.283  +0.258   0.001  BEATS RANDOM
-RSI-2 dip buy                        1131     -0.011    -0.086  +0.075   0.010  no better than random
-overnight range breakout (gold)        10     +0.657    +0.422  +0.235   0.108  too few trades
-range-fade                             77     -0.060    -0.142  +0.082   0.205  no better than random
-opening-range breakout                179     +0.109    +0.064  +0.045   0.314  no better than random
-VWAP reclaim                          263     +0.019    +0.020  -0.001   0.507  no better than random
-double-bottom                          80     -0.230    -0.182  -0.049   0.731  no better than random
-Williams VIX Fix bottom                99     -0.251    -0.183  -0.068   0.809  no better than random
-head and shoulders break               66     +0.126    +0.231  -0.105   0.847  no better than random
-gap fade                              101     -0.103    +0.076  -0.179   0.936  no better than random
-double-top                            127     -0.077    +0.077  -0.153   0.961  WORSE than random
-SuperTrend flip                       567     -0.028    +0.056  -0.084   0.989  WORSE than random
-triangle breakout                      42     -0.127    +0.264  -0.390   0.997  WORSE than random
-double top/bottom break               104     -0.093    +0.175  -0.267   1.000  WORSE than random
-flag breakout                         386     -0.117    +0.078  -0.195   1.000  WORSE than random
-inside-bar breakout                   885     -0.004    +0.147  -0.152   1.000  WORSE than random
-trend pullback (Holy Grail)           513     +0.017    +0.224  -0.206   1.000  WORSE than random
-Squeeze Momentum (LazyBear)           378     -0.059    +0.170  -0.228   1.000  WORSE than random
-Bollinger squeeze breakout             80     -0.192    +0.223  -0.414   1.000  WORSE than random
-break-and-back                       1276     -0.020    +0.148  -0.168   1.000  WORSE than random
-MACD trend cross                      438     -0.038    +0.268  -0.306   1.000  WORSE than random
-channel breakout (Turtle)             328     -0.139    +0.593  -0.732   1.000  WORSE than random
+Bollinger + RSI (ChartArt)           1520     -0.008    -0.201  +0.193   0.000  BEATS RANDOM
+WaveTrend (LazyBear)                  106     +0.005    -0.316  +0.321   0.000  BEATS RANDOM
+RSI-2 dip buy                        2306     -0.011    -0.089  +0.078   0.000  BEATS RANDOM
+overnight false break (gold)            2     +0.973    +0.260  +0.713   0.008  too few trades
+range-fade                            113     -0.079    -0.194  +0.115   0.094  no better than random
+overnight range breakout (gold)        11     +0.507    +0.326  +0.181   0.134  too few trades
+Williams VIX Fix bottom               122     +0.030    -0.026  +0.056   0.211  no better than random
+opening-range breakout                269     +0.097    +0.071  +0.025   0.365  no better than random
+VWAP reclaim                          442     +0.004    +0.015  -0.012   0.631  no better than random
+double-top                            241     -0.027    +0.046  -0.073   0.867  no better than random
+double-bottom                          83     -0.228    -0.115  -0.113   0.912  no better than random
+head and shoulders break               78     +0.034    +0.165  -0.132   0.915  no better than random
+gap fade                              107     -0.126    +0.145  -0.271   0.988  WORSE than random
+SuperTrend flip                      1060     -0.016    +0.059  -0.075   0.996  WORSE than random
+triangle breakout                      49     -0.131    +0.337  -0.468   1.000  WORSE than random
+Squeeze Momentum (LazyBear)           696     -0.027    +0.108  -0.136   1.000  WORSE than random
+double top/bottom break               173     -0.120    +0.119  -0.239   1.000  WORSE than random
+flag breakout                         392     -0.120    +0.085  -0.205   1.000  WORSE than random
+Bollinger squeeze breakout             80     -0.192    +0.244  -0.435   1.000  WORSE than random
+inside-bar breakout                  1719     +0.001    +0.148  -0.146   1.000  WORSE than random
+trend pullback (Holy Grail)           760     -0.038    +0.208  -0.246   1.000  WORSE than random
+break-and-back                       2290     -0.002    +0.152  -0.154   1.000  WORSE than random
+channel breakout (Turtle)             333     -0.139    +0.576  -0.715   1.000  WORSE than random
+MACD trend cross                      824     -0.021    +0.300  -0.321   1.000  WORSE than random
 
 LET WINNERS RUN (idea): same entries and original stop, no half-sale, target, break-even
 move or time stop, out at the close of the 15:45 bar; both with entry and exit costs.
 Luck is judged on daily averages (trades on the same day move together).
-  ALL: 8081 trades | as traded: won 44%, avg -0.100R | letting it run: won 37%, avg -0.097R | gap +0.003R, luck chance 0.543 over 55 days
-  OLDER (before 2026-11-12): 4272 trades | as traded: won 44%, avg -0.072R | letting it run: won 38%, avg -0.065R | gap +0.006R, luck chance 0.563 over 27 days
-  NEWER (from 2026-11-12): 3809 trades | as traded: won 43%, avg -0.131R | letting it run: won 36%, avg -0.132R | gap -0.001R, luck chance 0.510 over 28 days
+  ALL: 13776 trades | as traded: won 44%, avg -0.093R | letting it run: won 37%, avg -0.086R | gap +0.007R, luck chance 0.339 over 56 days
+  OLDER (before 2026-11-13): 7269 trades | as traded: won 44%, avg -0.073R | letting it run: won 37%, avg -0.066R | gap +0.007R, luck chance 0.550 over 28 days
+  NEWER (from 2026-11-13): 6507 trades | as traded: won 44%, avg -0.115R | letting it run: won 37%, avg -0.109R | gap +0.007R, luck chance 0.244 over 28 days
