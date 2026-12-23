@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Wednesday December 23, 2026 02:39 New York time
+SOLOWAY TRADER REPORT - Wednesday December 23, 2026 03:10 New York time
 ======================================================================
 Long price history: not connected yet (only Yahoo's ~59 days of 5-minute prices).
 
@@ -9,8 +9,6 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-21: 1 trades, 0 won, P&L -1.43
     2026-12-22: 29 trades, 14 won, P&L -11.26
   Latest activity:
-    [2026-12-22 11:20] PRACTICE ZTS: BUY 9 @ 83.04 (RSI-2 dip buy)  stop 82.62 (-0.50%)  target 83.87 (+1.00%)  max loss $3.74 = 0.01% of account
-    [2026-12-22 13:00] PRACTICE ZTS: why it lost: was up at least half the risk, then reversed to the stop: should have locked gains sooner; the overall market was 
     [2026-12-22 13:00] PRACTICE ZTS: stop - sold 9 @ 82.62  P&L -3.89
     [2026-12-22 15:55] PRACTICE === Day 2026-12-22 done: 1 trades, P&L -3.89, account $24,996.11 ===
     [2026-12-23 00:39] Studied ZTS (1 days): 1 practice trades, 0 won, P&L -3.89. Total trades learned from: 13564
@@ -21,6 +19,8 @@ LIVE PAPER TRADING (real prices, pretend money)
     [2026-12-23 01:39] All available days studied. Waiting for new market data...
     [2026-12-23 02:09] Report sent to GitHub.
     [2026-12-23 02:09] All available days studied. Waiting for new market data...
+    [2026-12-23 02:40] Report sent to GitHub.
+    [2026-12-23 02:40] All available days studied. Waiting for new market data...
   Setups seen but passed over on 2026-12-22 (count of 5-minute checks):
     SPY:   1x setup found, but position size came out to zero shares
     SPY:   1x setup found, but skipped: strategy 'trend pullback (Holy Grail)' is retired (it kept losing)
