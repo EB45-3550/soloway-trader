@@ -1,31 +1,31 @@
-SOLOWAY TRADER REPORT - Wednesday December 23, 2026 13:55 New York time
+SOLOWAY TRADER REPORT - Wednesday December 23, 2026 14:15 New York time
 ======================================================================
 Long price history (massive): 0 stocks, years none yet, 0.00 GB on disk.
 
 LIVE PAPER TRADING (real prices, pretend money)
-  Account value: $99,987.80  (-0.03% since start), including open trades worth $460.38
-    ANET open trade: now 230.19, profit/loss so far +0.71
+  Account value: $99,987.68  (-0.03% since start), including open trades worth $460.26
+    ANET open trade: now 230.13, profit/loss so far +0.59
   Live trades: 44, won 19, total P&L -25.71
   Last 5 trading days:
     2026-12-21: 1 trades, 0 won, P&L -1.43
     2026-12-22: 29 trades, 14 won, P&L -11.26
     2026-12-23: 14 trades, 5 won, P&L -13.02
-  Practice account on live prices today (takes every setup, quarter size, to learn faster): 85 trades, 35 won, -14.1R, 23 open
+  Practice account on live prices today (takes every setup, quarter size, to learn faster): 89 trades, 38 won, -12.5R, 19 open
   Open now:
     ANET: long 2 @ 229.84, stop 228.69, target 232.13 (RSI-2 dip buy, since 10:40)
   Latest activity:
-    [2026-12-23 13:40] PRACTICE CCL: trail/breakeven stop - sold 13 @ 30.41  P&L +0.34
-    [2026-12-23 13:40] PRACTICE ORCL: why it lost: was up at least half the risk, then reversed to the stop: should have locked gains sooner; the overall market was
-    [2026-12-23 13:40] PRACTICE ORCL: stop - sold 6 @ 117.83  P&L -3.66
-    [2026-12-23 13:40] PRACTICE APP: why it lost: was up at least half the risk, then reversed to the stop: should have locked gains sooner; the overall market was 
-    [2026-12-23 13:40] PRACTICE APP: stop - sold 1 @ 494.71  P&L -2.58
-    [2026-12-23 13:40] PRACTICE CHTR: target - sold 2 @ 177.78  P&L +3.45
     [2026-12-23 13:50] AMZN: why it lost: was up at least half the risk, then reversed to the stop: should have locked gains sooner; the overall market was in a dow
     [2026-12-23 13:50] AMZN: stop - sold 2 @ 272.26  P&L -2.82
     [2026-12-23 13:50] PRACTICE GM: trail/breakeven stop - sold 4 @ 90.88  P&L +1.18
     [2026-12-23 13:50] PRACTICE XYZ: why it lost: was up at least half the risk, then reversed to the stop: should have locked gains sooner; the overall market was 
     [2026-12-23 13:50] PRACTICE XYZ: stop - sold 10 @ 74.09  P&L -3.83
     [2026-12-23 13:50] PRACTICE DLR: target - sold 2 @ 174.04  P&L +3.38
+    [2026-12-23 13:55] Report sent to GitHub.
+    [2026-12-23 13:55] PRACTICE TTWO: trail/breakeven stop - sold 2 @ 210.63  P&L +1.81
+    [2026-12-23 14:00] PRACTICE HON: trail/breakeven stop - sold 2 @ 230.21  P&L +3.14
+    [2026-12-23 14:00] PRACTICE VEEV: trail/breakeven stop - sold 1 @ 273.35  P&L +0.07
+    [2026-12-23 14:05] PRACTICE CRM: why it lost: was up at least half the risk, then reversed to the stop: should have locked gains sooner; the overall market was 
+    [2026-12-23 14:05] PRACTICE CRM: stop - sold 5 @ 154.47  P&L -4.00
 
 DAILY SCORECARD (win rate, and average result per trade in R; the 5-day trend should rise)
   From 2026-12-23 trades also pay the exit cost, so results are a little lower than before that date (about 0.04R a trade) - not a real drop. Days before it are marked *.
@@ -35,9 +35,9 @@ DAILY SCORECARD (win rate, and average result per trade in R; the 5-day trend sh
     2026-12-23:   14 trades  won  36%  avg -0.31R   | 5-day: won 43%, avg -0.11R
   Practice account (every setup, live prices):
    *2026-12-22:  114 trades  won  45%  avg -0.06R   | 5-day: won 45%, avg -0.06R
-    2026-12-23:  145 trades  won  37%  avg -0.27R   | 5-day: won 40%, avg -0.18R
+    2026-12-23:  149 trades  won  38%  avg -0.26R   | 5-day: won 41%, avg -0.17R
   Practice wider-stop trial (since 2026-12-23: stops up to 0.75%, target 1.5%):
-    stop 0.5% or less:   75 trades  won  41%  avg -0.17R
+    stop 0.5% or less:   79 trades  won  43%  avg -0.14R
     stop over 0.5%   :   10 trades  won  40%  avg -0.15R
   Older trades without the exit cost (3000): avg -0.037R as recorded, -0.077R with the exit cost added (left as recorded in the files).
 
