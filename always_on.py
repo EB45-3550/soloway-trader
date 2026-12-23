@@ -704,6 +704,9 @@ def run(cfg, demo: bool = False, max_batches: int | None = None):
             if not demo and not market_open(now) and not (now.weekday() < 5 and 17 <= now.hour < 19):
                 try:                              # (17:00-19:00 is kept free for the evening tests)
                     import history
+                    if history.keys(cfg):
+                        dashboard.write_status("studying", "Downloading long price history (can take a while; "
+                                               "trading is not affected)")
                     got = history.download_step(cfg, minutes=10, log=log)
                     if got:
                         log(f"Price history: saved {got} more stock-years. {history.status(cfg)}")
