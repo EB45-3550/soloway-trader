@@ -106,11 +106,59 @@ MASSIVE_GAP = [0.25]         # seconds between requests: paid plans have no call
 MASSIVE_YEARS = 10           # how far back to ask; older than the plan allows simply comes back empty
 
 
+MASSIVE_PLAN = "_massive_plan.json"   # what the stock plan really allows (found out by trying)
+
+
+def massive_plan() -> dict:
+    try:
+        return json.loads((DIR / MASSIVE_PLAN).read_text())
+    except Exception:
+        return {}
+
+
+def _save_plan(p: dict):
+    DIR.mkdir(parents=True, exist_ok=True)
+    (DIR / MASSIVE_PLAN).write_text(json.dumps(p))
+
+
+def massive_cutoff():
+    """Earliest date the stock plan has allowed, or None if no limit has been seen."""
+    p = massive_plan()
+    return datetime.fromisoformat(p["earliest"]) if p.get("earliest") else None
+
+
+def _massive_recheck(cfg, log=print):
+    """Once a week, if the plan was limited, try one older week of SPY: if it now comes back
+    (plan upgraded), lift the limit and re-download the years that were cut short."""
+    p = massive_plan()
+    if not p.get("earliest") or time.time() - p.get("checked", 0) < 7 * 86400:
+        return
+    p["checked"] = time.time()
+    _save_plan(p)
+    import requests
+    a = datetime.fromisoformat(p["earliest"]) - timedelta(days=200)
+    url = MASSIVE_API.format(t="SPY", a=a.strftime("%Y-%m-%d"), b=(a + timedelta(days=6)).strftime("%Y-%m-%d"))
+    try:
+        r = requests.get(url, params={"adjusted": "true", "limit": 50000, "apiKey": settings(cfg)["key_id"]}, timeout=60)
+    except Exception:
+        return
+    if r.status_code == 200 and (r.json().get("results") or []):
+        for name in p.get("partial", []):
+            try:
+                (DIR / name).unlink()
+            except Exception:
+                pass
+        _save_plan({})
+        log("Price history: the Massive plan now allows older prices - downloading the earlier years.")
+
+
 def _massive_fetch(cfg, ticker: str, start: datetime, end: datetime) -> pd.DataFrame:
     import requests
     key = settings(cfg)["key_id"]
     years = int(settings(cfg).get("years", MASSIVE_YEARS))
     start = max(start, datetime.now(timezone.utc) - timedelta(days=int(365.25 * years) - 2))
+    if massive_cutoff():
+        start = max(start, massive_cutoff())
     rows, a = [], start
     while a < end:
         b = min(a + timedelta(days=40), end)       # about 40 days stays under the 50,000-minute cap
@@ -128,8 +176,16 @@ def _massive_fetch(cfg, ticker: str, start: datetime, end: datetime) -> pd.DataF
                     time.sleep(60)
                     continue
                 break
-            if r.status_code == 403 and a < datetime.now(timezone.utc) - timedelta(days=700):
-                url = None                           # older than this plan allows: skip that stretch
+            if r.status_code == 403 and a < datetime.now(timezone.utc) - timedelta(days=700) \
+                    and not massive_cutoff():
+                # older than this plan allows (the free stock plan gives 2 years): remember it, so
+                # no calls are wasted on older years, and jump to where the plan's data starts
+                cut = datetime.now(timezone.utc) - timedelta(days=int(365.25 * 2) - 2)
+                _save_plan({"earliest": cut.isoformat(), "checked": time.time(), "partial": []})
+                log_note = f"Massive's stock plan only allows prices back to {cut:%Y-%m-%d}"
+                print(log_note)
+                url = None
+                b = max(b, cut)
                 break
             if r.status_code >= 300:
                 raise RuntimeError(f"Massive said {r.status_code}: {r.text[:200]}")
@@ -297,7 +353,21 @@ def status(cfg) -> str:
     s = stored()
     years = sorted({int(f.name[:4]) for t in s for f in (DIR / t).glob("*.csv.gz")})
     rng = f"{years[0]}-{years[-1]}" if years else "none yet"
-    return f"Long price history ({settings(cfg).get('source')}): {len(s)} stocks, years {rng}, {size_gb():.2f} GB on disk."
+    first = None
+    if "SPY" in s:                               # the real first day with prices, not just file names
+        for y in years:
+            try:
+                d = pd.read_csv(DIR / "SPY" / f"{y}.csv.gz", index_col=0, nrows=1)
+                if len(d):
+                    first = str(d.index[0])[:10]
+                    break
+            except Exception:
+                pass
+    extra = f", prices from {first}" if first else ""
+    if settings(cfg).get("source") == "massive" and massive_cutoff():
+        extra += f" (the Massive stock plan only allows back to {massive_cutoff():%Y-%m-%d})"
+    return (f"Long price history ({settings(cfg).get('source')}): {len(s)} stocks, years {rng}{extra}, "
+            f"{size_gb():.2f} GB on disk.")
 
 
 def download_step(cfg, minutes: float = 10.0, log=print) -> int:
@@ -323,8 +393,14 @@ def download_step(cfg, minutes: float = 10.0, log=print) -> int:
     first_year = SOURCES[settings(cfg)["source"]][1]
     if settings(cfg)["source"] in ("massive", "alphavantage"):
         minutes = max(minutes, 30)               # long downloads: give them longer turns
+    massive = settings(cfg)["source"] == "massive"
+    if massive:
+        _massive_recheck(cfg, log)
     for t in wanted(cfg):
         for year in range(max(FIRST_YEAR, first_year), this_year + 1):
+            cut = massive_cutoff() if massive else None
+            if cut and year < cut.year:
+                continue                         # the plan doesn't allow these years
             f = _file(t, year)
             fresh = 20 * 3600 if settings(cfg)["source"] != "massive" else 6 * 24 * 3600
             if f.exists() and (year < this_year or time.time() - f.stat().st_mtime < fresh):
@@ -340,12 +416,22 @@ def download_step(cfg, minutes: float = 10.0, log=print) -> int:
             except Exception as e:
                 log(f"Price history: {t} {year} failed: {e}")
                 return saved
+            cut = massive_cutoff() if massive else None
+            if cut and year < cut.year:
+                continue                         # just found out the plan doesn't reach this year
             f.parent.mkdir(parents=True, exist_ok=True)
             buf = io.StringIO()
             df.to_csv(buf)
             with gzip.open(f, "wt") as g:
                 g.write(buf.getvalue())
             saved += 1
+            cut = massive_cutoff() if massive else None
+            if cut and year <= cut.year:              # cut short by the plan: redo if it's upgraded
+                p = massive_plan()
+                name = f"{t}/{f.name}"
+                if name not in p.get("partial", []):
+                    p.setdefault("partial", []).append(name)
+                    _save_plan(p)
     return saved
 
 
