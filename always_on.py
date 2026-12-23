@@ -160,8 +160,22 @@ def history_batch(cfg, demo: bool, batch_size: int = 4) -> int:
         return 0
     import history
     have = history.stored()
-    if not have or not history.learning_allowed(cfg):
-        return 0                                  # e.g. Massive's terms: backtests only, no learning
+    if not have:
+        return 0
+    if not history.learning_allowed(cfg):
+        # e.g. Massive's terms: no learning from it - use the spare time to replay every strategy
+        # over the long history instead (results only, never fed to the learner)
+        import book_long
+        todo = [t for t in history.wanted(cfg) if t in have and t not in book_long.done()]
+        if not todo:
+            return 0
+        t = todo[0]
+        dashboard.write_status("studying", f"Testing every strategy over the long history: {t}")
+        log(f"10-year strategy test: replaying {t}...")
+        ok = book_long.study_stock(t, cfg, history.load, should_stop=lambda: market_open(datetime.now(ET)))
+        if ok:
+            log(f"10-year strategy test: {t} done ({len(book_long.done())} stocks so far).")
+        return 1 if ok else 0
     done = json.loads(HIST_STUDIED.read_text()) if HIST_STUDIED.exists() else {}
     # Yahoo study already covers about the last 59 days: start the deep study just before that
     edge = str((datetime.now(ET) - timedelta(days=60)).date())
@@ -593,6 +607,7 @@ YARDSTICKS = [   # (module, report name, what it is) - in the order they run eac
     ("agreement", "agreement.txt", "strategy agreement"),
     ("ideas_long", "ideas_long.txt", "noise-band and Trend Join on the long price history"),
     ("tail", "bottoming_tail.txt", "bottoming-tail next-day test (20 years of daily bars)"),
+    ("book_long", "book_long.txt", "every strategy over the long price history (summary so far)"),
 ]
 
 
@@ -618,7 +633,7 @@ def random_yardstick(cfg):
                     ideas.run_long(cfg)
             else:
                 m = importlib.import_module(mod)
-                m.run(cfg) if mod != "health" else m.run()
+                m.run(cfg) if mod not in ("health",) else m.run()
         except Exception as e:
             out.write_text(f"{what.upper()} ({today}) failed: {e}")
             log(f"Evening test failed ({what}): {e}")
