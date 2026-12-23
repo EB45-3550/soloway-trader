@@ -1,44 +1,6 @@
 {
-  "cash": 98988.42959481338,
+  "cash": 99527.42347442328,
   "positions": {
-    "AMZN": {
-      "ticker": "AMZN",
-      "setup": "Squeeze Momentum (LazyBear)",
-      "side": "short",
-      "entry_date": "2026-12-23 10:20",
-      "entry": 270.90592150268554,
-      "stop": 272.2604511101989,
-      "initial_stop": 272.2604511101989,
-      "target": 268.1968622876588,
-      "shares": 2,
-      "bars_held": 40,
-      "partial_done": false,
-      "realized": 0.0,
-      "a_setup": false,
-      "last_bar": "2026-12-23 13:35",
-      "mfe_R": 0.6614190875496979,
-      "mae_R": 0.8298654162863953,
-      "ctx": {
-        "ticker": "AMZN",
-        "setup": "Squeeze Momentum (LazyBear)",
-        "side": "short",
-        "a_setup": false,
-        "time": "10:15",
-        "bias": "range",
-        "rsi": 34.3,
-        "market": "high",
-        "news": "high-impact",
-        "stop_pct": 0.5,
-        "dist_atr": 1.92,
-        "swing": "normal",
-        "last30": "with the trade",
-        "volume": "normal",
-        "gap": "no gap",
-        "day_move": "day flat",
-        "weekday": "Wednesday",
-        "acct": "main"
-      }
-    },
     "ANET": {
       "ticker": "ANET",
       "setup": "RSI-2 dip buy",
@@ -49,11 +11,11 @@
       "initial_stop": 228.68677152836608,
       "target": 232.13431079763794,
       "shares": 2,
-      "bars_held": 36,
+      "bars_held": 39,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": false,
-      "last_bar": "2026-12-23 13:35",
+      "last_bar": "2026-12-23 13:50",
       "mfe_R": 0.7170787448289501,
       "mae_R": 0.831851063015827,
       "ctx": {
@@ -114,7 +76,7 @@
     "strikes": {
       "2026-12-21": 1,
       "2026-12-22": 15,
-      "2026-12-23": 8
+      "2026-12-23": 9
     },
     "streak": {
       "overnight range breakout (gold)": [
@@ -163,7 +125,7 @@
       ],
       "Squeeze Momentum (LazyBear)": [
         "2026-12",
-        1
+        2
       ],
       "VWAP reclaim": [
         "2026-12",
@@ -1940,6 +1902,51 @@
       },
       "exit_cost": true,
       "why_lost": []
+    },
+    {
+      "ticker": "AMZN",
+      "setup": "Squeeze Momentum (LazyBear)",
+      "side": "short",
+      "entry_date": "2026-12-23 10:20",
+      "entry": 270.91,
+      "exit_date": "2026-12-23 13:50",
+      "exit": 272.31,
+      "shares": 2,
+      "pnl": -2.82,
+      "R": -1.04,
+      "exit_reason": "stop",
+      "a_setup": false,
+      "bars_held": 43,
+      "mfe_R": 0.66,
+      "mae_R": 1.01,
+      "ctx": {
+        "ticker": "AMZN",
+        "setup": "Squeeze Momentum (LazyBear)",
+        "side": "short",
+        "a_setup": false,
+        "time": "10:15",
+        "bias": "range",
+        "rsi": 34.3,
+        "market": "high",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 1.92,
+        "swing": "normal",
+        "last30": "with the trade",
+        "volume": "normal",
+        "gap": "no gap",
+        "day_move": "day flat",
+        "weekday": "Wednesday",
+        "acct": "main"
+      },
+      "exit_cost": true,
+      "why_lost": [
+        "gave_back",
+        "against_market",
+        "news_headwind",
+        "b_setup",
+        "far_from_level"
+      ]
     }
   ],
   "deposits": [
