@@ -94,19 +94,23 @@ def _alpaca_fetch(cfg, ticker: str, start: datetime, end: datetime) -> pd.DataFr
 
 
 # ------------------------------------------------------------------ provider: Massive (formerly Polygon.io)
-# Free "Stocks Basic" plan: 2 years of history, end-of-day, about 5 requests a minute, one key.
+# Free "Stocks Basic" plan: 2 years of history, about 5 requests a minute. Paid plans: 5 years
+# (Starter), 10 years (Developer), all since 2003 (Advanced), no call limit. One key either way.
 # Terms (massive.com/legal/market-data-terms-of-service): personal use only, never shared (so the
 # files stay on this Mac and are never uploaded), delete within 30 days if the account ends
 # ("python3 history.py delete"), and the data may not be used to train an AI or machine-learning
 # model - so it is used for backtests and the evening tests only, never fed to the learner.
 MASSIVE_API = "https://api.massive.com/v2/aggs/ticker/{t}/range/5/minute/{a}/{b}"
-MASSIVE_GAP = 12.5           # seconds between requests (5 a minute)
+MASSIVE_GAP = [0.25]         # seconds between requests: paid plans have no call limit; slows to
+                             # 12.5 s (5 a minute) by itself if Massive says "too many requests"
+MASSIVE_YEARS = 10           # how far back to ask; older than the plan allows simply comes back empty
 
 
 def _massive_fetch(cfg, ticker: str, start: datetime, end: datetime) -> pd.DataFrame:
     import requests
     key = settings(cfg)["key_id"]
-    start = max(start, datetime.now(timezone.utc) - timedelta(days=729))
+    years = int(settings(cfg).get("years", MASSIVE_YEARS))
+    start = max(start, datetime.now(timezone.utc) - timedelta(days=int(365.25 * years) - 2))
     rows, a = [], start
     while a < end:
         b = min(a + timedelta(days=40), end)       # about 40 days stays under the 50,000-minute cap
@@ -114,14 +118,18 @@ def _massive_fetch(cfg, ticker: str, start: datetime, end: datetime) -> pd.DataF
         params = {"adjusted": "true", "sort": "asc", "limit": 50000, "apiKey": key}
         while url:
             for attempt in range(6):
-                wait = MASSIVE_GAP - (time.time() - _last_call[0])
+                wait = MASSIVE_GAP[0] - (time.time() - _last_call[0])
                 if wait > 0:
                     time.sleep(wait)
                 _last_call[0] = time.time()
                 r = requests.get(url, params=params, timeout=60)
                 if r.status_code == 429:
+                    MASSIVE_GAP[0] = 12.5            # free plan: 5 requests a minute
                     time.sleep(60)
                     continue
+                break
+            if r.status_code == 403 and a < datetime.now(timezone.utc) - timedelta(days=700):
+                url = None                           # older than this plan allows: skip that stretch
                 break
             if r.status_code >= 300:
                 raise RuntimeError(f"Massive said {r.status_code}: {r.text[:200]}")
@@ -182,7 +190,7 @@ def _av_fetch(cfg, ticker: str, start: datetime, end: datetime) -> pd.DataFrame:
 
 SOURCES = {   # name -> (fetch function, first year it has, may the learner study it?)
     "alphavantage": (_av_fetch, 2000, True),
-    "massive": (_massive_fetch, datetime.now().year - 2, False),
+    "massive": (_massive_fetch, datetime.now().year - MASSIVE_YEARS, False),
     "alpaca": (_alpaca_fetch, 2016, True),           # on hold: sign-up not open to Canada
 }
 
