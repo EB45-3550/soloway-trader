@@ -280,6 +280,8 @@ class Autopilot:
                  "stop_pct": (x.get("ctx") or {}).get("stop_pct")}
                 for x in self.broker.closed + ([rec] if rec is not None and rec not in self.broker.closed else [])
                 if str(x.get("exit_date", "")).startswith(day)]
+        # trades closed earlier today before a restart (the practice account starts fresh on restart)
+        rows = [r for r in getattr(self, "earlier_today", []) if r.get("day") == day] + rows
         try:
             (st.HERE / "practice_today.json").write_text(json.dumps({"date": day, "closed": rows}, default=str))
         except Exception:

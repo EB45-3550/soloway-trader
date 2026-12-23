@@ -11,7 +11,7 @@ from __future__ import annotations
 from collections import defaultdict
 
 COSTS_FROM = "2026-12-23"
-WIDE_FROM = "2026-12-24"      # practice account allowed stops up to 0.75% (1.5% target) from this day     # first day trades are charged slippage on the exit as well as the entry
+WIDE_FROM = "2026-12-23"      # practice account allowed stops up to 0.75% (1.5% target) from this day (Erik restarted it mid-day)     # first day trades are charged slippage on the exit as well as the entry
 
 
 def _days(rows):

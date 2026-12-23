@@ -522,6 +522,12 @@ def live_day(cfg, demo: bool) -> Autopilot:
         pcfg["bench_after_consecutive_failures"] = 999
         shadow = Autopilot(pcfg, demo, sim=True, learn_file=LESSONS, sim_name="live_practice", practice_all=True)
         shadow.learner = ap.learner                   # one shared memory of lessons
+        try:                                          # keep today's earlier practice trades after a restart
+            pt = json.loads((st.HERE / "practice_today.json").read_text())
+            if pt.get("date") == datetime.now(ET).strftime("%Y-%m-%d"):
+                shadow.earlier_today = pt.get("closed", [])
+        except Exception:
+            pass
         shadow.daily_frames = ap.daily_frames
         shadow.market_risk = ap.market_risk
         ap.shadow = shadow
