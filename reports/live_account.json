@@ -1,5 +1,5 @@
 {
-  "cash": 98633.7914938424,
+  "cash": 98988.42959481338,
   "positions": {
     "AMZN": {
       "ticker": "AMZN",
@@ -11,13 +11,13 @@
       "initial_stop": 272.2604511101989,
       "target": 268.1968622876588,
       "shares": 2,
-      "bars_held": 26,
+      "bars_held": 29,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": false,
-      "last_bar": "2026-12-23 12:25",
+      "last_bar": "2026-12-23 12:40",
       "mfe_R": 0.6614190875496979,
-      "mae_R": 0.5714686255671714,
+      "mae_R": 0.6969833627802497,
       "ctx": {
         "ticker": "AMZN",
         "setup": "Squeeze Momentum (LazyBear)",
@@ -49,11 +49,11 @@
       "initial_stop": 228.68677152836608,
       "target": 232.13431079763794,
       "shares": 2,
-      "bars_held": 22,
+      "bars_held": 25,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": false,
-      "last_bar": "2026-12-23 12:25",
+      "last_bar": "2026-12-23 12:40",
       "mfe_R": 0.7170787448289501,
       "mae_R": 0.831851063015827,
       "ctx": {
@@ -76,45 +76,6 @@
         "weekday": "Wednesday",
         "acct": "main",
         "pattern": "bull flag"
-      }
-    },
-    "LRCX": {
-      "ticker": "LRCX",
-      "setup": "RSI-2 dip buy",
-      "side": "short",
-      "entry_date": "2026-12-23 11:10",
-      "entry": 177.3545213897705,
-      "stop": 177.3545213897705,
-      "initial_stop": 178.24129399671932,
-      "target": 175.58097617587285,
-      "shares": 2,
-      "bars_held": 16,
-      "partial_done": true,
-      "realized": 0.8514790571922504,
-      "a_setup": false,
-      "last_bar": "2026-12-23 12:25",
-      "mfe_R": 1.0876768097751153,
-      "mae_R": 0.5361920717422778,
-      "ctx": {
-        "ticker": "LRCX",
-        "setup": "RSI-2 dip buy",
-        "side": "short",
-        "a_setup": false,
-        "time": "11:05",
-        "bias": "down",
-        "rsi": 51.8,
-        "market": "high",
-        "news": "mixed/neutral",
-        "stop_pct": 0.5,
-        "dist_atr": 7.89,
-        "swing": "wild",
-        "last30": "against the trade",
-        "volume": "normal",
-        "gap": "gap with the trade",
-        "day_move": "day flat",
-        "weekday": "Wednesday",
-        "acct": "main",
-        "pattern": "double bottom"
       }
     }
   },
@@ -182,7 +143,7 @@
       ],
       "RSI-2 dip buy": [
         "2026-12",
-        1
+        0
       ],
       "inside-bar breakout": [
         "2026-12",
@@ -1939,6 +1900,46 @@
         "b_setup",
         "far_from_level"
       ]
+    },
+    {
+      "ticker": "LRCX",
+      "setup": "RSI-2 dip buy",
+      "side": "short",
+      "entry_date": "2026-12-23 11:10",
+      "entry": 177.35,
+      "exit_date": "2026-12-23 12:40",
+      "exit": 177.39,
+      "shares": 3,
+      "pnl": 0.78,
+      "R": 0.29,
+      "exit_reason": "trail/breakeven stop",
+      "a_setup": false,
+      "bars_held": 19,
+      "mfe_R": 1.09,
+      "mae_R": 0.68,
+      "ctx": {
+        "ticker": "LRCX",
+        "setup": "RSI-2 dip buy",
+        "side": "short",
+        "a_setup": false,
+        "time": "11:05",
+        "bias": "down",
+        "rsi": 51.8,
+        "market": "high",
+        "news": "mixed/neutral",
+        "stop_pct": 0.5,
+        "dist_atr": 7.89,
+        "swing": "wild",
+        "last30": "against the trade",
+        "volume": "normal",
+        "gap": "gap with the trade",
+        "day_move": "day flat",
+        "weekday": "Wednesday",
+        "acct": "main",
+        "pattern": "double bottom"
+      },
+      "exit_cost": true,
+      "why_lost": []
     }
   ],
   "deposits": [
