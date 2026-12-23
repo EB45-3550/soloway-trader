@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Wednesday December 23, 2026 09:50 New York time
+SOLOWAY TRADER REPORT - Wednesday December 23, 2026 10:05 New York time
 ======================================================================
 Long price history: not connected yet (only Yahoo's ~59 days of 5-minute prices).
 
@@ -8,67 +8,81 @@ LIVE PAPER TRADING (real prices, pretend money)
   Last 5 trading days:
     2026-12-21: 1 trades, 0 won, P&L -1.43
     2026-12-22: 29 trades, 14 won, P&L -11.26
-  Practice account on live prices today (takes every setup, quarter size, to learn faster): 1 trades, 0 won, -1.0R, 16 open
+  Practice account on live prices today (takes every setup, quarter size, to learn faster): 8 trades, 2 won, -5.0R, 40 open
   Latest activity:
-    [2026-12-23 09:45] PRACTICE ACN: partial at 1R - sold 1 @ 223.60  P&L +1.08
-    [2026-12-23 09:45] PRACTICE AZO: why it lost: stopped out within 2 bars: entry too early or stop inside normal noise; the overall market was in a downtrend / hi
-    [2026-12-23 09:45] PRACTICE AZO: stop - sold 1 @ 2971.21  P&L -15.38
-    [2026-12-23 09:50] PRACTICE CHTR: BUY 4 @ 176.21 (break-and-back, A-setup)  stop 175.32 (-0.50%)  target 177.97 (+1.00%)  max loss $3.52 = 0.01% of account
-    [2026-12-23 09:50] PRACTICE APO: strategy 'Squeeze Momentum (LazyBear)' is on trial: quarter size
-    [2026-12-23 09:50] PRACTICE APO: BUY 6 @ 115.69 (Squeeze Momentum (LazyBear))  stop 115.11 (-0.50%)  target 116.85 (+1.00%)  max loss $3.47 = 0.01% of account
-    [2026-12-23 09:50] PRACTICE BX: BUY 6 @ 113.04 (Bollinger + RSI (ChartArt))  stop 112.47 (-0.50%)  target 114.17 (+1.00%)  max loss $3.39 = 0.01% of account
-    [2026-12-23 09:50] PRACTICE CARR: SELL SHORT 15 @ 50.03 (Bollinger + RSI (ChartArt))  stop 50.28 (-0.50%)  target 49.53 (+1.00%)  max loss $3.75 = 0.02% of acco
-    [2026-12-23 09:50] PRACTICE DLR: SELL SHORT 4 @ 171.63 (WaveTrend (LazyBear))  stop 172.48 (-0.50%)  target 169.91 (+1.00%)  max loss $3.43 = 0.01% of account
-    [2026-12-23 09:50] PRACTICE PYPL: SELL SHORT 13 @ 55.85 (Bollinger + RSI (ChartArt))  stop 56.13 (-0.50%)  target 55.29 (+1.00%)  max loss $3.63 = 0.01% of acco
-    [2026-12-23 09:50] PRACTICE TT: SELL SHORT 1 @ 393.54 (Bollinger + RSI (ChartArt))  stop 395.51 (-0.50%)  target 389.61 (+1.00%)  max loss $1.97 = 0.01% of acco
-    [2026-12-23 09:50] PRACTICE TJX: SELL SHORT 5 @ 137.82 (RSI-2 dip buy)  stop 138.51 (-0.50%)  target 136.44 (+1.00%)  max loss $3.45 = 0.01% of account
+    [2026-12-23 10:05] PRACTICE HUM: BUY 1 @ 431.68 (inside-bar breakout)  stop 429.52 (-0.50%)  target 436.00 (+1.00%)  max loss $2.16 = 0.01% of account
+    [2026-12-23 10:05] PRACTICE BKNG: SELL SHORT 5 @ 153.04 (double-top, A-setup)  stop 153.80 (-0.50%)  target 151.51 (+1.00%)  max loss $3.83 = 0.02% of account
+    [2026-12-23 10:05] PRACTICE GEV: BUY 1 @ 801.77 (break-and-back, A-setup)  stop 797.77 (-0.50%)  target 809.79 (+1.00%)  max loss $4.01 = 0.02% of account
+    [2026-12-23 10:05] PRACTICE CVNA: BUY 9 @ 81.74 (opening-range breakout)  stop 81.33 (-0.50%)  target 82.55 (+1.00%)  max loss $3.68 = 0.01% of account
+    [2026-12-23 10:05] PRACTICE NFLX: test trade at quarter size for retired strategy 'opening-range breakout'
+    [2026-12-23 10:05] PRACTICE NFLX: BUY 12 @ 64.28 (opening-range breakout)  stop 63.96 (-0.50%)  target 64.92 (+1.00%)  max loss $3.86 = 0.02% of account
+    [2026-12-23 10:05] PRACTICE ISRG: SELL SHORT 1 @ 432.59 (WaveTrend (LazyBear))  stop 434.76 (-0.50%)  target 428.27 (+1.00%)  max loss $2.16 = 0.01% of account
+    [2026-12-23 10:05] PRACTICE DXCM: SELL SHORT 9 @ 80.30 (inside-bar breakout)  stop 80.71 (-0.50%)  target 79.50 (+1.00%)  max loss $3.61 = 0.01% of account
+    [2026-12-23 10:05] PRACTICE BSX: test trade at quarter size for retired strategy 'trend pullback (Holy Grail)'
+    [2026-12-23 10:05] PRACTICE BSX: BUY 16 @ 46.08 (trend pullback (Holy Grail))  stop 45.85 (-0.50%)  target 46.54 (+1.00%)  max loss $3.69 = 0.01% of account
+    [2026-12-23 10:05] PRACTICE BMY: SELL SHORT 13 @ 56.02 (gap fade)  stop 56.30 (-0.50%)  target 55.46 (+1.00%)  max loss $3.64 = 0.01% of account
+    [2026-12-23 10:05] PRACTICE DE: SELL SHORT 1 @ 632.57 (Bollinger + RSI (ChartArt))  stop 635.74 (-0.50%)  target 626.25 (+1.00%)  max loss $3.16 = 0.01% of acco
   Setups seen but passed over on 2026-12-23 (count of 5-minute checks):
-    SPY:   3x setup found, but it went against the daily trend
-    QQQ:   2x setup found, but it needed a stop wider than your 0.5% cap
+    SPY:   4x setup found, but it went against the daily trend
+    SPY:   1x setup found, but skipped: strategy 'Bollinger + RSI (ChartArt)' is retired (it kept losing)
+    QQQ:   3x setup found, but it needed a stop wider than your 0.5% cap
+    QQQ:   1x setup found, but skipped: strategy 'Bollinger + RSI (ChartArt)' is retired (it kept losing)
     AAPL:   4x setup found, but it went against the daily trend
     MSFT:   3x setup found, but it went against the daily trend
     NVDA:   4x setup found, but it went against the daily trend
-    AMZN:   2x setup found, but it needed a stop wider than your 0.5% cap
-    AMZN:   1x setup found, but skipped: strategy 'break-and-back' keeps losing on AMZN
+    AMZN:   3x setup found, but it needed a stop wider than your 0.5% cap
+    AMZN:   2x setup found, but skipped: strategy 'break-and-back' keeps losing on AMZN
     META:   1x setup found, but it needed a stop wider than your 0.5% cap
-    GOOGL:   3x setup found, but it went against the daily trend
-    AMD:   3x setup found, but it needed a stop wider than your 0.5% cap
+    GOOGL:   4x setup found, but it went against the daily trend
+    AMD:   4x setup found, but it needed a stop wider than your 0.5% cap
     TSLA:   2x setup found, but it needed a stop wider than your 0.5% cap
-    COHR:   3x setup found, but it needed a stop wider than your 0.5% cap
+    COHR:   4x setup found, but it needed a stop wider than your 0.5% cap
     MU:   4x setup found, but it needed a stop wider than your 0.5% cap
-    CIEN:   4x setup found, but it needed a stop wider than your 0.5% cap
+    CIEN:   5x setup found, but it needed a stop wider than your 0.5% cap
     DDOG:   3x setup found, but it went against the daily trend
+    DDOG:   1x setup found, but it needed a stop wider than your 0.5% cap
     FFIV:   1x setup found, but it needed a stop wider than your 0.5% cap
     FLEX:   4x setup found, but it needed a stop wider than your 0.5% cap
     OKTA:   2x setup found, but it needed a stop wider than your 0.5% cap
     OKTA:   1x setup found, but it went against the daily trend
-    LITE:   5x setup found, but it needed a stop wider than your 0.5% cap
-    BE:   5x setup found, but it needed a stop wider than your 0.5% cap
+    LITE:   7x setup found, but it needed a stop wider than your 0.5% cap
+    BE:   6x setup found, but it needed a stop wider than your 0.5% cap
     CRWD:   5x setup found, but it needed a stop wider than your 0.5% cap
     MRVL:   5x setup found, but it went against the daily trend
     AXON:   1x setup found, but it needed a stop wider than your 0.5% cap
     AXON:   1x setup found, but it went against the daily trend
-    SMCI:   3x setup found, but it went against the daily trend
+    SMCI:   4x setup found, but it went against the daily trend
+    SMCI:   1x setup found, but it needed a stop wider than your 0.5% cap
     INTC:   2x setup found, but it went against the daily trend
     LRCX:   2x setup found, but it went against the daily trend
-    ORCL:   4x setup found, but it needed a stop wider than your 0.5% cap
+    ORCL:   5x setup found, but it needed a stop wider than your 0.5% cap
     MPWR:   3x setup found, but it needed a stop wider than your 0.5% cap
-    DELL:   3x setup found, but it went against the daily trend
-    AKAM:   4x setup found, but it needed a stop wider than your 0.5% cap
+    MPWR:   1x setup found, but it went against the daily trend
+    DELL:   5x setup found, but it went against the daily trend
+    DELL:   2x setup found, but it needed a stop wider than your 0.5% cap
+    AKAM:   5x setup found, but it needed a stop wider than your 0.5% cap
+    AKAM:   2x setup found, but it went against the daily trend
     JBL:   1x setup found, but it needed a stop wider than your 0.5% cap
-    PLTR:   2x setup found, but it needed a stop wider than your 0.5% cap
+    PLTR:   4x setup found, but it needed a stop wider than your 0.5% cap
     KLAC:   2x setup found, but it went against the daily trend
-    PANW:   2x setup found, but it needed a stop wider than your 0.5% cap
-    FICO:   1x setup found, but it went against the daily trend
+    PANW:   3x setup found, but it needed a stop wider than your 0.5% cap
+    FICO:   2x setup found, but it went against the daily trend
     MCHP:   5x setup found, but it went against the daily trend
     RDDT:   2x setup found, but it needed a stop wider than your 0.5% cap
     GC=F:   1x setup found, but it went against the daily trend
-    MRNA:   3x setup found, but it went against the daily trend
-    SNDK:   1x setup found, but it went against the daily trend
+    MRNA:   6x setup found, but it went against the daily trend
+    SNDK:   2x setup found, but it went against the daily trend
     TER:   1x setup found, but it went against the daily trend
+    FTNT:   3x setup found, but it needed a stop wider than your 0.5% cap
     FTNT:   1x setup found, but it went against the daily trend
-    HOOD:   1x setup found, but it went against the daily trend
-    HPE:   2x setup found, but it went against the daily trend
+    HOOD:   3x setup found, but it went against the daily trend
+    HPE:   3x setup found, but it went against the daily trend
+    HPE:   1x setup found, but it needed a stop wider than your 0.5% cap
+    WDC:   2x setup found, but it needed a stop wider than your 0.5% cap
+    COIN:   1x setup found, but it needed a stop wider than your 0.5% cap
+    STX:   2x setup found, but it needed a stop wider than your 0.5% cap
+    ANET:   3x setup found, but it needed a stop wider than your 0.5% cap
+    AMAT:   1x setup found, but it went against the daily trend
 
 DAILY SCORECARD (win rate, and average result per trade in R; the 5-day trend should rise)
   From 2026-12-23 trades also pay the exit cost, so results are a little lower than before that date (about 0.04R a trade) - not a real drop. Days before it are marked *.
@@ -77,7 +91,7 @@ DAILY SCORECARD (win rate, and average result per trade in R; the 5-day trend sh
    *2026-12-22:   29 trades  won  48%  avg +0.01R   | 5-day: won 47%, avg -0.02R
   Practice account (every setup, live prices):
    *2026-12-22:  114 trades  won  45%  avg -0.06R   | 5-day: won 45%, avg -0.06R
-    2026-12-23:    1 trades  won   0%  avg -1.04R   | 5-day: won 44%, avg -0.07R
+    2026-12-23:    8 trades  won  25%  avg -0.62R   | 5-day: won 43%, avg -0.10R
   Older trades without the exit cost (3000): avg -0.037R as recorded, -0.077R with the exit cost added (left as recorded in the files).
 
 STUDYING PAST CHARTS: 514 stocks studied so far
