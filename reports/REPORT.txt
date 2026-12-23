@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Tuesday December 22, 2026 18:52 New York time
+SOLOWAY TRADER REPORT - Tuesday December 22, 2026 19:22 New York time
 ======================================================================
 Long price history: not connected yet (only Yahoo's ~59 days of 5-minute prices).
 
@@ -9,18 +9,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-21: 1 trades, 0 won, P&L -1.43
     2026-12-22: 29 trades, 14 won, P&L -11.26
   Latest activity:
-    [2026-12-17 14:30] PRACTICE ZTS: strategy 'inside-bar breakout' is on trial: quarter size
-    [2026-12-17 14:30] PRACTICE ZTS: SELL SHORT 10 @ 77.81 (inside-bar breakout)  stop 78.20 (-0.50%)  target 77.04 (+1.00%)  max loss $3.89 = 0.02% of account
-    [2026-12-17 15:00] PRACTICE ZTS: why it lost: the overall market was in a downtrend / high-risk mode; lower-quality B-setup (no extra confluence)
-    [2026-12-17 15:00] PRACTICE ZTS: stop - sold 10 @ 78.20  P&L -4.05
-    [2026-12-18 09:30] PRACTICE === Day 2026-12-17 done: 2 trades, P&L -8.09, account $24,994.11 ===
-    [2026-12-18 15:05] PRACTICE ZTS: strategy 'double-top' is on trial: quarter size
-    [2026-12-18 15:05] PRACTICE ZTS: SELL SHORT 9 @ 80.15 (double-top)  stop 80.55 (-0.50%)  target 79.35 (+1.00%)  max loss $3.61 = 0.01% of account
     [2026-12-18 15:35] PRACTICE ZTS: why it lost: the overall market was in a downtrend / high-risk mode; entered late in the day with little time to work; lower-qu
     [2026-12-18 15:35] PRACTICE ZTS: stop - sold 9 @ 80.55  P&L -3.75
     [2026-12-21 09:30] PRACTICE === Day 2026-12-18 done: 1 trades, P&L -3.75, account $24,990.36 ===
     [2026-12-22 18:22] Studied ZTS (52 days): 31 practice trades, 13 won, P&L -9.66. Total trades learned from: 13261
     [2026-12-22 18:22] All available days studied. Waiting for new market data...
+    [2026-12-22 18:52] Report sent to GitHub.
+    [2026-12-22 18:52] All available days studied. Waiting for new market data...
+    [2026-12-22 19:22] Updated to the newest version: report_upload.py
+    [2026-12-22 19:22] Restarting to use the new version...
+    [2026-12-22 19:22] Live dashboard: http://localhost:8050  (open it in your browser)
+    [2026-12-22 19:22] ALWAYS-ON started. Leave this window open; it keeps your Mac awake. Ctrl+C to stop.
+    [2026-12-22 19:22] Safety: stop <= 0.5% | daily loss limit 1.0% | flat by 15:50 | pretend money
   Setups seen but passed over on 2026-12-22 (count of 5-minute checks):
     SPY:   1x setup found, but position size came out to zero shares
     SPY:   1x setup found, but skipped: strategy 'trend pullback (Holy Grail)' is retired (it kept losing)
