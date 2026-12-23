@@ -1,5 +1,5 @@
 {
-  "cash": 99527.42347442328,
+  "cash": 99014.78098840034,
   "positions": {
     "ANET": {
       "ticker": "ANET",
@@ -11,11 +11,11 @@
       "initial_stop": 228.68677152836608,
       "target": 232.13431079763794,
       "shares": 2,
-      "bars_held": 43,
+      "bars_held": 46,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": false,
-      "last_bar": "2026-12-23 14:10",
+      "last_bar": "2026-12-23 14:25",
       "mfe_R": 0.7170787448289501,
       "mae_R": 0.831851063015827,
       "ctx": {
@@ -38,6 +38,44 @@
         "weekday": "Wednesday",
         "acct": "main",
         "pattern": "bull flag"
+      }
+    },
+    "COHR": {
+      "ticker": "COHR",
+      "setup": "break-and-back",
+      "side": "long",
+      "entry_date": "2026-12-23 14:30",
+      "entry": 256.3212430114746,
+      "stop": 255.03963679641726,
+      "initial_stop": 255.03963679641726,
+      "target": 258.88445544158935,
+      "shares": 2,
+      "bars_held": 0,
+      "partial_done": false,
+      "realized": 0.0,
+      "a_setup": true,
+      "last_bar": "2026-12-23 14:25",
+      "mfe_R": 0.0,
+      "mae_R": 0.0,
+      "ctx": {
+        "ticker": "COHR",
+        "setup": "break-and-back",
+        "side": "long",
+        "a_setup": true,
+        "time": "14:25",
+        "bias": "up",
+        "rsi": 67.3,
+        "market": "high",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 1.17,
+        "swing": "normal",
+        "last30": "with the trade",
+        "volume": "normal",
+        "gap": "gap against the trade",
+        "day_move": "day already moved our way",
+        "weekday": "Wednesday",
+        "acct": "main"
       }
     }
   },
@@ -70,7 +108,8 @@
     "LRCX": 3,
     "FTNT": 6,
     "CRWD": 2,
-    "TER": 2
+    "TER": 2,
+    "COHR": 2
   },
   "discipline": {
     "strikes": {
@@ -135,7 +174,7 @@
     "risk_today": {
       "2026-12-21": 0.007266146577636573,
       "2026-12-22": 0.12474476926201497,
-      "2026-12-23": 0.03996434232920828
+      "2026-12-23": 0.04252784742244376
     }
   },
   "closed": [
