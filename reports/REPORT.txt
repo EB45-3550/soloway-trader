@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Wednesday December 23, 2026 21:33 New York time
+SOLOWAY TRADER REPORT - Wednesday December 23, 2026 21:53 New York time
 ======================================================================
 Long price history (massive): 255 stocks, years 2016-2026, prices from 2016-12-27, 0.78 GB on disk.
 
@@ -10,18 +10,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-22: 29 trades, 14 won, P&L -11.26
     2026-12-23: 25 trades, 12 won, P&L -9.07
   Latest activity:
-    [2026-12-23 21:01] 10-year strategy test: GOOGL done (15 stocks so far).
-    [2026-12-23 21:01] 10-year strategy test: replaying META...
-    [2026-12-23 21:05] 10-year strategy test: META done (16 stocks so far).
-    [2026-12-23 21:05] 10-year strategy test: replaying GOOG...
-    [2026-12-23 21:12] 10-year strategy test: GOOG done (17 stocks so far).
-    [2026-12-23 21:12] Report sent to GitHub.
-    [2026-12-23 21:12] 10-year strategy test: replaying INTC...
     [2026-12-23 21:19] 10-year strategy test: INTC done (18 stocks so far).
     [2026-12-23 21:19] 10-year strategy test: replaying LLY...
     [2026-12-23 21:26] 10-year strategy test: LLY done (19 stocks so far).
     [2026-12-23 21:26] 10-year strategy test: replaying MRVL...
     [2026-12-23 21:33] 10-year strategy test: MRVL done (20 stocks so far).
+    [2026-12-23 21:33] Report sent to GitHub.
+    [2026-12-23 21:33] 10-year strategy test: replaying ORCL...
+    [2026-12-23 21:41] 10-year strategy test: ORCL done (21 stocks so far).
+    [2026-12-23 21:41] 10-year strategy test: replaying PLTR...
+    [2026-12-23 21:46] 10-year strategy test: PLTR done (22 stocks so far).
+    [2026-12-23 21:46] 10-year strategy test: replaying PANW...
+    [2026-12-23 21:53] 10-year strategy test: PANW done (23 stocks so far).
   Setups seen but passed over on 2026-12-23 (count of 5-minute checks):
     SPY:   3x setup found, but it went against the daily trend
     QQQ:   3x setup found, but an unfilled gap sat in the way (ceiling)
