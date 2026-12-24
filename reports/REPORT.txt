@@ -1,34 +1,34 @@
-SOLOWAY TRADER REPORT - Thursday December 24, 2026 11:50 New York time
+SOLOWAY TRADER REPORT - Thursday December 24, 2026 12:10 New York time
 ======================================================================
 Long price history (massive): 255 stocks, years 2016-2026, prices from 2016-12-27, 0.78 GB on disk.
 
 LIVE PAPER TRADING (real prices, pretend money)
-  Account value: $99,989.41  (-0.02% since start), including open trades worth $2,230.36
-    MRVL open trade: now 162.30, profit/loss so far -0.09
-    AMZN open trade: now 273.61, profit/loss so far -3.12
+  Account value: $99,987.05  (-0.03% since start), including open trades worth $2,228.00
+    MRVL open trade: now 162.62, profit/loss so far -2.33
+    AMZN open trade: now 273.58, profit/loss so far -3.24
   Live trades: 60, won 28, total P&L -20.19
   Last 5 trading days:
     2026-12-21: 1 trades, 0 won, P&L -1.43
     2026-12-22: 29 trades, 14 won, P&L -11.26
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 5 trades, 2 won, P&L +1.57
-  Practice account on live prices today (takes every setup, quarter size, to learn faster): 80 trades, 33 won, -10.9R, 18 open
+  Practice account on live prices today (takes every setup, quarter size, to learn faster): 84 trades, 36 won, -9.2R, 14 open
   Open now:
     MRVL: short 7 @ 162.29, stop 163.10, target 160.66 (SuperTrend flip, since 10:50)
     AMZN: long 4 @ 274.39, stop 273.02, target 277.13 (inside-bar breakout, since 11:15)
   Latest activity:
-    [2026-12-24 11:10] PRACTICE CRWD: why it lost: was up at least half the risk, then reversed to the stop: should have locked gains sooner; bought after the move 
-    [2026-12-24 11:10] PRACTICE CRWD: stop - sold 2 @ 259.66  P&L -3.89
-    [2026-12-24 11:10] PRACTICE AMAT: trail/breakeven stop - sold 1 @ 301.26  P&L -0.06
-    [2026-12-24 11:15] Report sent to GitHub.
-    [2026-12-24 11:20] PRACTICE HON: target - sold 2 @ 234.25  P&L +4.54
-    [2026-12-24 11:20] PRACTICE VLO: target - sold 1 @ 368.71  P&L +4.13
-    [2026-12-24 11:25] PRACTICE ACN: trail/breakeven stop - sold 2 @ 224.15  P&L +4.57
-    [2026-12-24 11:25] PRACTICE AJG: partial at 1R - sold 1 @ 285.37  P&L +1.36
-    [2026-12-24 11:35] Report sent to GitHub.
     [2026-12-24 11:45] PANW: why it lost: news was negative or high-impact when it entered; entry was far from the level, so the stop had to sit far away
     [2026-12-24 11:45] PANW: stop - sold 2 @ 500.40  P&L -5.23
     [2026-12-24 11:45] PRACTICE NTAP: trail/breakeven stop - sold 2 @ 206.98  P&L +6.41
+    [2026-12-24 11:50] Report sent to GitHub.
+    [2026-12-24 11:50] PRACTICE KEYS: partial at 1R - sold 1 @ 310.92  P&L +1.50
+    [2026-12-24 11:50] PRACTICE GEV: 1R target - sold 1 @ 816.49  P&L +3.94
+    [2026-12-24 11:50] PRACTICE BIIB: trail/breakeven stop - sold 1 @ 304.27  P&L +1.98
+    [2026-12-24 11:55] PRACTICE JBL: partial at 1R - sold 1 @ 301.43  P&L +1.45
+    [2026-12-24 12:00] PRACTICE JBL: trail/breakeven stop - sold 1 @ 302.54  P&L +0.35
+    [2026-12-24 12:00] PRACTICE VRSK: partial at 1R - sold 1 @ 214.56  P&L +1.02
+    [2026-12-24 12:00] PRACTICE SN: why it lost: was up at least half the risk, then reversed to the stop: should have locked gains sooner; bought after the move wa
+    [2026-12-24 12:00] PRACTICE SN: stop - sold 3 @ 247.43  P&L -5.46
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
@@ -200,10 +200,10 @@ DAILY SCORECARD (win rate, and average result per trade in R; the 5-day trend sh
   Practice account (every setup, live prices):
    *2026-12-22:  114 trades  won  45%  avg -0.06R   | 5-day: won 45%, avg -0.06R
     2026-12-23:  188 trades  won  40%  avg -0.19R   | 5-day: won 42%, avg -0.14R
-    2026-12-24:   80 trades  won  41%  avg -0.14R   | 5-day: won 42%, avg -0.14R
+    2026-12-24:   84 trades  won  43%  avg -0.11R   | 5-day: won 42%, avg -0.13R
   Practice wider-stop trial (since 2026-12-23: stops up to 0.75%, target 1.5%):
-    stop 0.5% or less:  233 trades  won  39%  avg -0.21R
-    stop over 0.5%   :   35 trades  won  51%  avg +0.07R
+    stop 0.5% or less:  236 trades  won  39%  avg -0.20R
+    stop over 0.5%   :   36 trades  won  50%  avg +0.04R
   Older trades without the exit cost (3000): avg -0.037R as recorded, -0.077R with the exit cost added (left as recorded in the files).
 
 STUDYING PAST CHARTS: 514 stocks studied so far
