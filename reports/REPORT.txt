@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Thursday December 24, 2026 13:34 New York time
+SOLOWAY TRADER REPORT - Thursday December 24, 2026 13:54 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,18 +11,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-24 13:00] ALWAYS-ON started. Leave this window open; it keeps your Mac awake. Ctrl+C to stop.
-    [2026-12-24 13:00] Safety: stop <= 0.5% | daily loss limit 1.0% | flat by 15:50 | pretend money
-    [2026-12-24 13:05] Price history: saved 88 more stock-years. Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
-    [2026-12-24 13:05] 10-year strategy test: replaying BLK...
-    [2026-12-24 13:12] 10-year strategy test: BLK done (123 stocks so far).
-    [2026-12-24 13:12] Report sent to GitHub.
-    [2026-12-24 13:12] 10-year strategy test: replaying SYK...
     [2026-12-24 13:19] 10-year strategy test: SYK done (124 stocks so far).
     [2026-12-24 13:19] 10-year strategy test: replaying COF...
     [2026-12-24 13:26] 10-year strategy test: COF done (125 stocks so far).
     [2026-12-24 13:26] 10-year strategy test: replaying OKTA...
     [2026-12-24 13:34] 10-year strategy test: OKTA done (126 stocks so far).
+    [2026-12-24 13:34] Report sent to GitHub.
+    [2026-12-24 13:34] 10-year strategy test: replaying RKT...
+    [2026-12-24 13:39] 10-year strategy test: RKT done (127 stocks so far).
+    [2026-12-24 13:39] 10-year strategy test: replaying WELL...
+    [2026-12-24 13:47] 10-year strategy test: WELL done (128 stocks so far).
+    [2026-12-24 13:47] 10-year strategy test: replaying SBUX...
+    [2026-12-24 13:54] 10-year strategy test: SBUX done (129 stocks so far).
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
