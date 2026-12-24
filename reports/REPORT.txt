@@ -1,6 +1,6 @@
-SOLOWAY TRADER REPORT - Wednesday December 23, 2026 19:13 New York time
+SOLOWAY TRADER REPORT - Wednesday December 23, 2026 19:50 New York time
 ======================================================================
-Long price history (massive): 105 stocks, years 2016-2026, prices from 2016-12-27, 0.35 GB on disk.
+Long price history (massive): 159 stocks, years 2016-2026, prices from 2016-12-27, 0.51 GB on disk.
 
 LIVE PAPER TRADING (real prices, pretend money)
   Account value: $99,991.04  (-0.02% since start)
@@ -10,10 +10,6 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-22: 29 trades, 14 won, P&L -11.26
     2026-12-23: 25 trades, 12 won, P&L -9.07
   Latest activity:
-    [2026-12-23 18:35] 10-year strategy test: replaying MU...
-    [2026-12-23 18:42] 10-year strategy test: MU done (7 stocks so far).
-    [2026-12-23 18:42] 10-year strategy test: replaying AAPL...
-    [2026-12-23 18:49] 10-year strategy test: AAPL done (8 stocks so far).
     [2026-12-23 18:49] 10-year strategy test: replaying TSLA...
     [2026-12-23 18:56] 10-year strategy test: TSLA done (9 stocks so far).
     [2026-12-23 18:57] Report sent to GitHub.
@@ -22,6 +18,10 @@ LIVE PAPER TRADING (real prices, pretend money)
     [2026-12-23 19:06] Price history: saved 41 more stock-years. Long price history (massive): 105 stocks, years 2016-2026, prices from 2016-12-27, 0.35 GB on disk.
     [2026-12-23 19:06] 10-year strategy test: replaying AMD...
     [2026-12-23 19:13] 10-year strategy test: AMD done (11 stocks so far).
+    [2026-12-23 19:13] Report sent to GitHub.
+    [2026-12-23 19:43] Price history: saved 593 more stock-years. Long price history (massive): 159 stocks, years 2016-2026, prices from 2016-12-27, 0.51 GB on disk
+    [2026-12-23 19:43] 10-year strategy test: replaying AVGO...
+    [2026-12-23 19:50] 10-year strategy test: AVGO done (12 stocks so far).
   Setups seen but passed over on 2026-12-23 (count of 5-minute checks):
     SPY:   3x setup found, but it went against the daily trend
     QQQ:   3x setup found, but an unfilled gap sat in the way (ceiling)
