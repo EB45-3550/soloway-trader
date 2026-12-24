@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Thursday December 24, 2026 07:22 New York time
+SOLOWAY TRADER REPORT - Thursday December 24, 2026 07:44 New York time
 ======================================================================
 Long price history (massive): 255 stocks, years 2016-2026, prices from 2016-12-27, 0.78 GB on disk.
 
@@ -10,18 +10,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-22: 29 trades, 14 won, P&L -11.26
     2026-12-23: 25 trades, 12 won, P&L -9.07
   Latest activity:
-    [2026-12-24 06:47] 10-year strategy test: SCHW done (100 stocks so far).
-    [2026-12-24 06:47] 10-year strategy test: replaying MDT...
-    [2026-12-24 06:54] 10-year strategy test: MDT done (101 stocks so far).
-    [2026-12-24 06:54] 10-year strategy test: replaying SNPS...
-    [2026-12-24 07:01] 10-year strategy test: SNPS done (102 stocks so far).
-    [2026-12-24 07:01] Report sent to GitHub.
-    [2026-12-24 07:01] 10-year strategy test: replaying ISRG...
     [2026-12-24 07:08] 10-year strategy test: ISRG done (103 stocks so far).
     [2026-12-24 07:08] 10-year strategy test: replaying ETN...
     [2026-12-24 07:15] 10-year strategy test: ETN done (104 stocks so far).
     [2026-12-24 07:15] 10-year strategy test: replaying BMY...
     [2026-12-24 07:22] 10-year strategy test: BMY done (105 stocks so far).
+    [2026-12-24 07:22] Report sent to GitHub.
+    [2026-12-24 07:22] 10-year strategy test: replaying VLO...
+    [2026-12-24 07:29] 10-year strategy test: VLO done (106 stocks so far).
+    [2026-12-24 07:29] 10-year strategy test: replaying COP...
+    [2026-12-24 07:36] 10-year strategy test: COP done (107 stocks so far).
+    [2026-12-24 07:37] 10-year strategy test: replaying HPE...
+    [2026-12-24 07:44] 10-year strategy test: HPE done (108 stocks so far).
   Setups seen but passed over on 2026-12-23 (count of 5-minute checks):
     SPY:   3x setup found, but it went against the daily trend
     QQQ:   3x setup found, but an unfilled gap sat in the way (ceiling)
