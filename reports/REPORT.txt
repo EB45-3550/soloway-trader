@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Thursday December 24, 2026 03:19 New York time
+SOLOWAY TRADER REPORT - Thursday December 24, 2026 03:39 New York time
 ======================================================================
 Long price history (massive): 255 stocks, years 2016-2026, prices from 2016-12-27, 0.78 GB on disk.
 
@@ -10,18 +10,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-22: 29 trades, 14 won, P&L -11.26
     2026-12-23: 25 trades, 12 won, P&L -9.07
   Latest activity:
-    [2026-12-24 02:43] 10-year strategy test: GE done (64 stocks so far).
-    [2026-12-24 02:43] 10-year strategy test: replaying ANET...
-    [2026-12-24 02:50] 10-year strategy test: ANET done (65 stocks so far).
-    [2026-12-24 02:50] 10-year strategy test: replaying AMGN...
-    [2026-12-24 02:57] 10-year strategy test: AMGN done (66 stocks so far).
-    [2026-12-24 02:57] Report sent to GitHub.
-    [2026-12-24 02:57] 10-year strategy test: replaying C...
     [2026-12-24 03:04] 10-year strategy test: C done (67 stocks so far).
     [2026-12-24 03:04] 10-year strategy test: replaying ACN...
     [2026-12-24 03:11] 10-year strategy test: ACN done (68 stocks so far).
     [2026-12-24 03:11] 10-year strategy test: replaying GILD...
     [2026-12-24 03:19] 10-year strategy test: GILD done (69 stocks so far).
+    [2026-12-24 03:19] Report sent to GitHub.
+    [2026-12-24 03:19] 10-year strategy test: replaying UBER...
+    [2026-12-24 03:25] 10-year strategy test: UBER done (70 stocks so far).
+    [2026-12-24 03:25] 10-year strategy test: replaying TMO...
+    [2026-12-24 03:32] 10-year strategy test: TMO done (71 stocks so far).
+    [2026-12-24 03:32] 10-year strategy test: replaying NXPI...
+    [2026-12-24 03:39] 10-year strategy test: NXPI done (72 stocks so far).
   Setups seen but passed over on 2026-12-23 (count of 5-minute checks):
     SPY:   3x setup found, but it went against the daily trend
     QQQ:   3x setup found, but an unfilled gap sat in the way (ceiling)
