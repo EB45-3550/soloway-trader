@@ -1,24 +1,24 @@
-AGREEMENT YARDSTICK (2026-12-23 17:33)
+AGREEMENT YARDSTICK (2026-12-24 17:22)
 Did trades do better when other strategies pointed the same way within about 10 minutes?
 A gap counts only if luck alone explains it less than 1% of the time AND it holds in both halves.
 
 OLDER days:
-  alone          3038 trades, won  41%, avg -0.118R
+  alone          3047 trades, won  41%, avg -0.118R
   same family     726 trades, won  52%, avg +0.090R   vs alone: +0.208R, luck chance 0.000
-  other family   1462 trades, won  51%, avg +0.052R   vs alone: +0.170R, luck chance 0.000
-  conflict       2043 trades, won  42%, avg -0.118R   vs alone: -0.000R, luck chance 0.987
+  other family   1457 trades, won  51%, avg +0.053R   vs alone: +0.172R, luck chance 0.000
+  conflict       2039 trades, won  42%, avg -0.118R   vs alone: -0.000R, luck chance 0.992
 
 NEWER days (from 2026-11-13):
-  alone          2925 trades, won  45%, avg -0.093R
-  same family     616 trades, won  46%, avg -0.054R   vs alone: +0.039R, luck chance 0.330
-  other family   1221 trades, won  45%, avg -0.092R   vs alone: +0.000R, luck chance 0.987
-  conflict       1693 trades, won  41%, avg -0.158R   vs alone: -0.065R, luck chance 0.020
+  alone          3087 trades, won  45%, avg -0.093R
+  same family     635 trades, won  46%, avg -0.044R   vs alone: +0.048R, luck chance 0.220
+  other family   1307 trades, won  46%, avg -0.071R   vs alone: +0.022R, luck chance 0.446
+  conflict       1811 trades, won  40%, avg -0.165R   vs alone: -0.073R, luck chance 0.007
 
 ALL:
-  alone          5963 trades, won  43%, avg -0.106R
-  same family    1342 trades, won  49%, avg +0.024R   vs alone: +0.130R, luck chance 0.000
-  other family   2683 trades, won  48%, avg -0.014R   vs alone: +0.092R, luck chance 0.000
-  conflict       3736 trades, won  42%, avg -0.136R   vs alone: -0.031R, luck chance 0.113
+  alone          6134 trades, won  43%, avg -0.105R
+  same family    1361 trades, won  50%, avg +0.027R   vs alone: +0.133R, luck chance 0.000
+  other family   2764 trades, won  48%, avg -0.005R   vs alone: +0.100R, luck chance 0.000
+  conflict       3850 trades, won  41%, avg -0.141R   vs alone: -0.035R, luck chance 0.065
 
 VERDICT:
   same family: no reliable difference from trading alone
