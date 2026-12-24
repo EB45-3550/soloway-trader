@@ -139,3 +139,59 @@
 **Read tonight (Wednesday = gold intraday):** "intraday momentum" studies: Gao, Han, Li & Zhou, "Market intraday momentum" (https://www3.nd.edu/~zda/intramom.pdf), and follow-up work on commodity futures, including gold (https://hull-repository.worktribe.com/OutputFile/3303156). The finding is that the first half-hour's return (measured from the previous close) predicts the last half-hour's, explained by late-day hedging and informed trading. The trade is entered for the last 30 minutes only, so its edge sits in the close itself (gold futures' main session settles at 13:30 ET). It is essentially the "follow the day's direction near the close" idea dropped on 2026-12-22 after a published test lost heavily after costs. Gains per trade are a few basis points, below our 0.06% round-trip cost. Not added.
 
 **Tests:** all imports OK; `simulate --demo --days 5` ran without errors.
+
+## 2026-12-24 (Thursday, Christmas Eve - 1 pm early close)
+
+**Running count of ideas and strategies tried: 13** (no new one tonight; the outside-value day test was the 13th).
+
+**Cost change:** all days from 12-23 pay the exit cost too; 12-22 and earlier (marked *) did not, so they look about 0.04R better than they would today. Not a real drop.
+
+**Scorecard (REPORT.txt)**
+- Main: *12-22 29 trades 48% won +0.01R; 12-23 25 trades 48% -0.13R; 12-24 7 trades 43% +0.04R. 5-day: 47% won, -0.06R (was -0.07R). Account $99,994 (-0.02%). Seven trades on a half day is far too few to call better.
+- Practice: *12-22 114 trades 45% -0.06R; 12-23 188 trades 40% -0.19R; 12-24 98 trades 48% -0.01R. 5-day: 43%, -0.11R. Today was the best practice day on both win rate and average R, but see bug fix 1: practice trades stopped at 10:05 today, so today is only morning trades.
+- Practice wider-stop trial (since 12-23): stop 0.5% or less 247 trades, 41% won, -0.15R; stop over 0.5% 39 trades, 51% won, +0.04R. Wider-stop trades were better on both days (12-23: 11 trades -0.11 vs 177 at -0.19; 12-24: 28 trades +0.10 vs 70 at -0.05), but 39 trades is too few. 10-year STOP LIMIT COMPARISON (157 stocks, ~1 million trades, raw setups): 0.5% -0.251R, 0.75% -0.228R, 1.0% -0.218R; 0.5%/1% target -0.252R vs 0.75%/1.5% target -0.228R; 0 good years out of 10 for all. The wider stop loses about 0.02R less per trade over 10 years, still losing. No recommendation; keeping or ending the trial is Erik's call.
+- Better: practice today, main 5-day average a touch. Worse: nothing new beyond noise.
+
+**Live trades in lessons.json** (main 54 trades 12-22 to 12-24; practice 400; study 3,000 from 10-08 to 12-23, all with exit cost)
+- Main by setup: RSI-2 18 trades +0.04R, break-and-back 7 -0.02R, flag breakout 6 -0.38R, Bollinger+RSI 5 +0.69R. Shorts 36 +0.09R, longs 18 -0.26R. Exits: 19 stops at -1.02R; end of day +0.34R, trails +0.76R, targets +1.54R. Too few per bucket to act on.
+- Practice by setup: VIX Fix 41 trades +0.50R (graveyard strategy, still traded by practice), VWAP reclaim 11 +0.25R, Squeeze 18 +0.16R; worst RSI-2 57 -0.30R, break-and-back 59 -0.25R, Holy Grail 19 -0.32R. Hours: 11:xx 122 trades +0.01R best, 13:xx 33 -0.46R worst (all from 12-22). Patterns at entry: bear flag 46 +0.17R, none 313 -0.15R, bull flag 15 -0.06R.
+- **Side (looked at carefully):** practice shorts 227 trades 34% won -0.28R vs longs 173 trades 55% +0.12R, and shorts were worse on all 3 days. Study shorts also worse (older half -0.14 vs -0.09, newer -0.12 vs -0.02). But the main account shows the opposite (shorts +0.09R, longs -0.26R), and on the market-health file's full 14,162 trades the newer half has shorts BETTER than longs (-0.079R vs -0.126R) while the older half had them worse. It does not hold across samples; it most likely reflects a rising pre-holiday market. No change.
+- Study by setup (3,000): only ORB is positive (57 trades +0.04R); worst Holy Grail -0.18R, SuperTrend -0.17R, inside-bar -0.15R. Older half -0.115R, newer -0.063R. Patterns: double top 71 -0.18R, bull flag 147 -0.12R, bear flag 119 +0.01R (bear flags are again the least bad pattern, in practice and study).
+- Why losers lost (practice): against the market 225, B-setup 190, far from the level 77, opening chop 65, no follow-through 45, instant stop 40.
+- Stocks (8+ live trades): best TSLA +0.28R, TTWO +0.22R, BE +0.15R; worst ON -0.52R, LITE -0.52R, AMAT -0.41R. 8-10 trades each: noise.
+
+**Gold (GC=F):** main today: no trade (8 setups passed over for going against the daily trend). Practice today: 1 trade, WaveTrend short, -0.53R (time stop). All live gold so far: 5 trades, all shorts, net about -1.1R. Overnight range breakout (gold): on trial, 11 trades -0.24R. Overnight false break (gold): on trial, 2 trades +0.65R.
+
+**ANT (Anthropic, practice only, first day):** 1 trade: Bollinger+RSI short, 0.65% stop, +0.41R (trailing stop). Far too early to say anything.
+
+**Strategy statuses:** nothing incubating or proven; none passes robustness. Only on trial: the two gold strategies. Retired today: RSI-2 (2,377 trades -0.07R), Holy Grail (810, -0.08R), break-and-back (2,346, -0.08R) and VWAP reclaim (476, -0.09R; it was briefly back on trial). Also retired: double-top, range-fade, ORB, inside-bar, MACD, SuperTrend, Squeeze, Bollinger+RSI, double top/bottom break, triangle, head and shoulders. Graveyard: gap fade, VIX Fix, WaveTrend, Bollinger squeeze, flag breakout, channel breakout, double-bottom. New skip pair: break-and-back on PCAR. Ten-year replay agrees: every book strategy loses in every year (best gap fade -0.12R, worst RSI-2 -0.65R).
+
+**Evening tests (all dated today)**
+- Market health (57 days, 14,162 trades; cut-offs set before 11-13, judged on 6,893 newer trades): six-sign sizing -0.133R per unit vs current rule -0.103R on newer days. Worse. No recommendation.
+- Noise band, 59 days: SPY +0.076%/trade (luck 0.23), QQQ +0.127% (luck 0.15); 2 years of 1-hour bars: SPY -0.057%, QQQ +0.003%; 10 years of 5-minute bars: SPY -0.039% (1 good year of 10), QQQ -0.010% (2 of 10). Not an edge.
+- Trend Join: 59 days 258 trades 4% won -0.504% (older -0.461, newer -0.547); 10 years 43,829 trades -0.069%, every year negative. Clear loser.
+- QQQ opening-range breakout: 59 days, buy-only with 0.5% cap +0.071% (luck 0.28) vs buy at 10:00 -0.306%; 10 years: buy-only -0.035%/-0.047%, 1 good year of 10, no better than the 10:00 baseline (-0.045%). Not an edge.
+- Busy-stock opening breakout (10 years): busy -0.173%/trade (36,005 trades) vs other days -0.159%; older -0.189, newer -0.157. No edge.
+- Random entries: Bollinger+RSI (1,583, edge +0.18R), RSI-2 (2,377, +0.08R), WaveTrend (120, +0.22R, luck 0.004) beat random, but all lose or are flat in R; "beats random" only means "loses less than random". 12 strategies are worse than random.
+- Let winners run (14,161 trades, 57 days): -0.085R vs -0.092R as traded, gap +0.007R (luck 0.33); older +0.007 (0.55), newer +0.008 (0.23). No real difference.
+- Agreement: older days same-family +0.21R, other-family +0.17R (luck 0.000); newer days +0.05R (0.22) and +0.02R (0.45). Does not hold.
+- Bottoming tail (503 symbols, 20 years daily): -0.211% vs ordinary -0.028%; worse in both halves. Not an edge.
+- Two-close breakout (67 stocks, 59 days): A 5,932 trades 36% won -0.217R; B 3,388 trades 40% -0.216R; per-day difference +0.004R, luck 0.41. **Prediction (within 0.05R, luck above 1%) held** again, now with the fixed verdict.
+- Daily-range target filter (14,161 trades): 22% skipped (predicted under 15%). Skipped -0.058R vs kept -0.090R (skipped were better; luck 0.96). Older: skipped -0.005 vs kept -0.080; newer: -0.134 vs -0.099 (luck 0.08). Practice: skipped 50 trades -0.39R vs kept -0.07R (luck 0.014, optimistic). **Prediction did not hold** (more skipped, and skipped not worse overall). Halves disagree; not recommended.
+- Outside-value day test (first full result; 156 stocks, 10-year replay, 1,031,847 trades): 65% of stock-days were outside days (predicted about a third). Outside -0.252R vs inside -0.251R; older -0.267 vs -0.265, newer -0.236 vs -0.237; luck 0.28 overall. **Prediction partly held**: trades on outside days still lose and the gap is not beyond luck, but outside days are twice as common as predicted and are not "a little better" (a tie). Not recommended.
+- 10-year strategy replay (157 of 263 stocks): every strategy negative, 0 good years of 10 for all. See statuses above.
+- No "WARNING - times nothing ran". Long price history: Massive, 263 stocks, prices from 2016-12-27, 0.81 GB; used only for testing.
+- Market calendar checked: HOLIDAYS and EARLY_CLOSE already hold the 2027 NYSE dates (Jan 1, Jan 18, Feb 15, Mar 26, May 31, Jun 18, Jul 5, Sep 6, Nov 25, Dec 24; early close Nov 26). Today's early close worked: last main entry 11:15, everything closed by 12:50.
+
+**Recommendation:** none. No test passes luck below 1%, holds in both halves, beats its baseline and makes money after full costs.
+
+**Trading-rule change tonight: none.** The practice short/long gap does not hold across samples (see above).
+
+**Bug fixes**
+1. `always_on.py` (practice account only): the practice account stopped taking new trades every day once 1.5% of its money had been put at risk: 12-22 last entry 13:40, 12-23 12:15, 12-24 10:05, with nothing after while the market was open. Cause: the daily risk cap is checked by the broker's `Discipline`, which reads the TOP-LEVEL `max_daily_risk_pct` (1.5%), while the practice set-up only raised the intraday one to 100. Hand check from the uploaded trades: summed risk (shares x entry x stop %) of practice entries was $375 on 12-22 and $374 on 12-24 = 1.5% of the $25,000 practice account; 12-23 was $654 because the mid-day restart reset the count. With the fix the code allows a trade at 1.49% used (before: "daily risk cap reached"); the main account still refuses it. The fix sets the top-level value to 100 for the practice copy only, which was the clear intent and is what Erik asked for (as many practice trades as possible). Practice will now trade all day, so from tomorrow it will have more trades, including afternoon ones, which have been weaker: keep that in mind when comparing practice days. Fresh reviewer's verdict: OK - claim confirmed in the code, deep copy so the main account is untouched, no hard limit loosened, all three Discipline keys now set for practice. Its side note: the main account's real cap is therefore the top-level 1.5% (the intraday 3.0% does nothing) - the stricter direction, so left alone; and always_on.py already sets the main account's three-strikes limit to 999 (an earlier choice, not changed tonight).
+
+**Read tonight (Thursday = stock day trading):** Zarattini, Barbon & Aziz (2024), "A Profitable Day Trading Strategy For The U.S. Equity Market" (https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4729284): a 5-minute opening-range breakout traded only on "stocks in play" (high relative volume in the first minutes), stop at a fraction of the daily ATR, held to the close; they report large returns after commissions. Our idea 4 (busy-stock opening breakout) is the same core rule, and over 10 years on 263 stocks it lost -0.173%/trade, no better than other days, with our conservative fills and 0.05% extra slippage. The paper's result likely depends on 1-minute-level fills, very low costs and the top-20 relative-volume ranking. Not added: no new reason it would work with our bars, stop cap and costs.
+
+**Predictions vs actual:** two-close breakout - held (see above). Daily-range target filter - did not hold. Outside-value day test - partly held (still losing, no gap beyond luck; but 65% outside days, not a third). Overnight false break (gold) - no written prediction (added before the rule), 2 trades.
+
+**Tests:** all imports OK; `simulate --demo --days 5` ran without errors.

@@ -543,6 +543,10 @@ def live_day(cfg, demo: bool) -> Autopilot:
                                  "max_stop_pct": PRACTICE_MAX_STOP, "target_pct": PRACTICE_TARGET})
         pcfg["three_strikes_per_day"] = 999
         pcfg["bench_after_consecutive_failures"] = 999
+        # the daily risk cap is checked by the broker's Discipline, which reads the TOP-LEVEL
+        # max_daily_risk_pct (1.5%), not the intraday one above - without this the practice
+        # account stopped taking trades once 1.5% of its money had been put at risk (mid-morning)
+        pcfg["max_daily_risk_pct"] = 100.0
         shadow = Autopilot(pcfg, demo, sim=True, learn_file=LESSONS, sim_name="live_practice", practice_all=True)
         shadow.learner = ap.learner                   # one shared memory of lessons
         _early_close_rules(shadow.icfg, datetime.now(ET))
