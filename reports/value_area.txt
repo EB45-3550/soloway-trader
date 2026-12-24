@@ -1,0 +1,17 @@
+OUTSIDE-VALUE DAY TEST (2026-12-24 18:06)  - measuring only, from a video Erik shared
+Outside day = yesterday closed, or today opened, outside yesterday's value area (70% of its volume). Trades: the 10-year strategy replay (raw setups, 0.5% stop, full costs).
+Prediction written before the first run: about a third of days are outside days; trades on them do a little better than inside days but still lose after costs, and the gap is not clearly beyond luck.
+
+156 stocks; 240507 of 369084 stock-days were outside days (65%).
+ALL
+   outside days:  670887 trades  won  34%  avg -0.252R   (luck chance it's above 0: 1.000)
+   inside days :  360960 trades  won  34%  avg -0.251R   (luck chance outside beats inside: 0.279)
+OLDER half (to 2022-01-19)
+   outside days:  335806 trades  won  33%  avg -0.267R   (luck chance it's above 0: 1.000)
+   inside days :  180117 trades  won  34%  avg -0.265R   (luck chance outside beats inside: 0.607)
+NEWER half (from 2022-01-19)
+   outside days:  335081 trades  won  34%  avg -0.236R   (luck chance it's above 0: 1.000)
+   inside days :  180843 trades  won  34%  avg -0.237R   (luck chance outside beats inside: 0.079)
+
+Verdict: no proof that outside days are worth trading differently - not recommended
+Prediction did not hold (outside share 65%, outside -0.252R vs inside -0.251R).
