@@ -1,5 +1,5 @@
 {
-  "cash": 96758.44165486685,
+  "cash": 97759.04346970118,
   "positions": {
     "MRVL": {
       "ticker": "MRVL",
@@ -11,11 +11,11 @@
       "initial_stop": 163.09876639114378,
       "target": 160.66445644500735,
       "shares": 7,
-      "bars_held": 9,
+      "bars_held": 12,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": false,
-      "last_bar": "2026-12-24 11:30",
+      "last_bar": "2026-12-24 11:45",
       "mfe_R": 0.598485372651888,
       "mae_R": 0.7918934665264141,
       "ctx": {
@@ -49,13 +49,13 @@
       "initial_stop": 273.0181217585449,
       "target": 277.133972840332,
       "shares": 4,
-      "bars_held": 4,
+      "bars_held": 7,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": false,
-      "last_bar": "2026-12-24 11:30",
+      "last_bar": "2026-12-24 11:45",
       "mfe_R": 0.04368969141465634,
-      "mae_R": 0.4155141550998464,
+      "mae_R": 0.7143614559098805,
       "ctx": {
         "ticker": "AMZN",
         "setup": "inside-bar breakout",
@@ -72,44 +72,6 @@
         "last30": "flat",
         "volume": "light",
         "gap": "gap with the trade",
-        "day_move": "day flat",
-        "weekday": "Thursday",
-        "acct": "main"
-      }
-    },
-    "PANW": {
-      "ticker": "PANW",
-      "setup": "break-and-back",
-      "side": "long",
-      "entry_date": "2026-12-24 11:15",
-      "entry": 502.91556544189456,
-      "stop": 500.4009876146851,
-      "initial_stop": 500.4009876146851,
-      "target": 507.94472109631346,
-      "shares": 2,
-      "bars_held": 4,
-      "partial_done": false,
-      "realized": 0.0,
-      "a_setup": true,
-      "last_bar": "2026-12-24 11:30",
-      "mfe_R": 0.0,
-      "mae_R": 0.5967430718332244,
-      "ctx": {
-        "ticker": "PANW",
-        "setup": "break-and-back",
-        "side": "long",
-        "a_setup": true,
-        "time": "11:10",
-        "bias": "up",
-        "rsi": 55.0,
-        "market": "normal",
-        "news": "high-impact",
-        "stop_pct": 0.5,
-        "dist_atr": 1.16,
-        "swing": "normal",
-        "last30": "flat",
-        "volume": "normal",
-        "gap": "no gap",
         "day_move": "day flat",
         "weekday": "Thursday",
         "acct": "main"
@@ -157,7 +119,7 @@
       "2026-12-21": 1,
       "2026-12-22": 15,
       "2026-12-23": 13,
-      "2026-12-24": 2
+      "2026-12-24": 3
     },
     "streak": {
       "overnight range breakout (gold)": [
@@ -166,7 +128,7 @@
       ],
       "break-and-back": [
         "2026-12",
-        1
+        2
       ],
       "double-top": [
         "2026-12",
@@ -2641,6 +2603,48 @@
       },
       "exit_cost": true,
       "why_lost": []
+    },
+    {
+      "ticker": "PANW",
+      "setup": "break-and-back",
+      "side": "long",
+      "entry_date": "2026-12-24 11:15",
+      "entry": 502.92,
+      "exit_date": "2026-12-24 11:45",
+      "exit": 500.3,
+      "shares": 2,
+      "pnl": -5.23,
+      "R": -1.04,
+      "exit_reason": "stop",
+      "a_setup": true,
+      "bars_held": 7,
+      "mfe_R": 0.0,
+      "mae_R": 1.08,
+      "ctx": {
+        "ticker": "PANW",
+        "setup": "break-and-back",
+        "side": "long",
+        "a_setup": true,
+        "time": "11:10",
+        "bias": "up",
+        "rsi": 55.0,
+        "market": "normal",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 1.16,
+        "swing": "normal",
+        "last30": "flat",
+        "volume": "normal",
+        "gap": "no gap",
+        "day_move": "day flat",
+        "weekday": "Thursday",
+        "acct": "main"
+      },
+      "exit_cost": true,
+      "why_lost": [
+        "news_headwind",
+        "far_from_level"
+      ]
     }
   ],
   "deposits": [
