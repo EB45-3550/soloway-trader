@@ -1,45 +1,6 @@
 {
-  "cash": 98852.924625292,
-  "positions": {
-    "MRVL": {
-      "ticker": "MRVL",
-      "setup": "SuperTrend flip",
-      "side": "short",
-      "entry_date": "2026-12-24 10:50",
-      "entry": 162.28732974243164,
-      "stop": 163.09876639114378,
-      "initial_stop": 163.09876639114378,
-      "target": 160.66445644500735,
-      "shares": 7,
-      "bars_held": 22,
-      "partial_done": false,
-      "realized": 0.0,
-      "a_setup": false,
-      "last_bar": "2026-12-24 12:35",
-      "mfe_R": 0.7583249697875363,
-      "mae_R": 0.7918934665264141,
-      "ctx": {
-        "ticker": "MRVL",
-        "setup": "SuperTrend flip",
-        "side": "short",
-        "a_setup": false,
-        "time": "10:45",
-        "bias": "down",
-        "rsi": 46.7,
-        "market": "normal",
-        "news": "high-impact",
-        "stop_pct": 0.5,
-        "dist_atr": 3.04,
-        "swing": "wild",
-        "last30": "flat",
-        "volume": "light",
-        "gap": "gap with the trade",
-        "day_move": "day flat",
-        "weekday": "Thursday",
-        "acct": "main"
-      }
-    }
-  },
+  "cash": 99994.49352907849,
+  "positions": {},
   "full_shares": {
     "GC=F": 0.08,
     "TTWO": 2,
@@ -126,7 +87,7 @@
       ],
       "SuperTrend flip": [
         "2026-12",
-        1
+        0
       ],
       "Squeeze Momentum (LazyBear)": [
         "2026-12",
@@ -2650,6 +2611,45 @@
         "news_headwind",
         "b_setup"
       ]
+    },
+    {
+      "ticker": "MRVL",
+      "setup": "SuperTrend flip",
+      "side": "short",
+      "entry_date": "2026-12-24 10:50",
+      "entry": 162.29,
+      "exit_date": "2026-12-24 12:50",
+      "exit": 161.48,
+      "shares": 7,
+      "pnl": 5.56,
+      "R": 0.98,
+      "exit_reason": "end of day - no overnight risk",
+      "a_setup": false,
+      "bars_held": 24,
+      "mfe_R": 1.65,
+      "mae_R": 0.79,
+      "ctx": {
+        "ticker": "MRVL",
+        "setup": "SuperTrend flip",
+        "side": "short",
+        "a_setup": false,
+        "time": "10:45",
+        "bias": "down",
+        "rsi": 46.7,
+        "market": "normal",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 3.04,
+        "swing": "wild",
+        "last30": "flat",
+        "volume": "light",
+        "gap": "gap with the trade",
+        "day_move": "day flat",
+        "weekday": "Thursday",
+        "acct": "main"
+      },
+      "exit_cost": true,
+      "why_lost": []
     }
   ],
   "deposits": [
