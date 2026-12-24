@@ -1,23 +1,20 @@
-SOLOWAY TRADER REPORT - Thursday December 24, 2026 12:25 New York time
+SOLOWAY TRADER REPORT - Thursday December 24, 2026 12:40 New York time
 ======================================================================
 Long price history (massive): 255 stocks, years 2016-2026, prices from 2016-12-27, 0.78 GB on disk.
 
 LIVE PAPER TRADING (real prices, pretend money)
-  Account value: $99,989.55  (-0.02% since start), including open trades worth $1,136.62
-    MRVL open trade: now 162.20, profit/loss so far +0.61
+  Account value: $99,991.30  (-0.02% since start), including open trades worth $1,138.37
+    MRVL open trade: now 161.95, profit/loss so far +2.36
   Live trades: 61, won 28, total P&L -23.87
   Last 5 trading days:
     2026-12-21: 1 trades, 0 won, P&L -1.43
     2026-12-22: 29 trades, 14 won, P&L -11.26
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 6 trades, 2 won, P&L -2.11
-  Practice account on live prices today (takes every setup, quarter size, to learn faster): 84 trades, 36 won, -9.2R, 14 open
+  Practice account on live prices today (takes every setup, quarter size, to learn faster): 85 trades, 36 won, -10.3R, 13 open
   Open now:
     MRVL: short 7 @ 162.29, stop 163.10, target 160.66 (SuperTrend flip, since 10:50)
   Latest activity:
-    [2026-12-24 11:50] PRACTICE KEYS: partial at 1R - sold 1 @ 310.92  P&L +1.50
-    [2026-12-24 11:50] PRACTICE GEV: 1R target - sold 1 @ 816.49  P&L +3.94
-    [2026-12-24 11:50] PRACTICE BIIB: trail/breakeven stop - sold 1 @ 304.27  P&L +1.98
     [2026-12-24 11:55] PRACTICE JBL: partial at 1R - sold 1 @ 301.43  P&L +1.45
     [2026-12-24 12:00] PRACTICE JBL: trail/breakeven stop - sold 1 @ 302.54  P&L +0.35
     [2026-12-24 12:00] PRACTICE VRSK: partial at 1R - sold 1 @ 214.56  P&L +1.02
@@ -27,6 +24,9 @@ LIVE PAPER TRADING (real prices, pretend money)
     [2026-12-24 12:10] AMZN: why it lost: went nowhere and was closed by the time stop: setup had no momentum; news was negative or high-impact when it entered; low
     [2026-12-24 12:10] AMZN: time stop - sold 4 @ 273.52  P&L -3.68
     [2026-12-24 12:15] PRACTICE DLR: partial at 1R - sold 2 @ 174.86  P&L +1.67
+    [2026-12-24 12:25] Report sent to GitHub.
+    [2026-12-24 12:30] PRACTICE AMD: why it lost: was up at least half the risk, then reversed to the stop: should have locked gains sooner; bought after the move w
+    [2026-12-24 12:30] PRACTICE AMD: stop - sold 1 @ 485.74  P&L -3.52
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
@@ -198,10 +198,10 @@ DAILY SCORECARD (win rate, and average result per trade in R; the 5-day trend sh
   Practice account (every setup, live prices):
    *2026-12-22:  114 trades  won  45%  avg -0.06R   | 5-day: won 45%, avg -0.06R
     2026-12-23:  188 trades  won  40%  avg -0.19R   | 5-day: won 42%, avg -0.14R
-    2026-12-24:   84 trades  won  43%  avg -0.11R   | 5-day: won 42%, avg -0.13R
+    2026-12-24:   85 trades  won  42%  avg -0.12R   | 5-day: won 42%, avg -0.14R
   Practice wider-stop trial (since 2026-12-23: stops up to 0.75%, target 1.5%):
     stop 0.5% or less:  236 trades  won  39%  avg -0.20R
-    stop over 0.5%   :   36 trades  won  50%  avg +0.04R
+    stop over 0.5%   :   37 trades  won  49%  avg +0.01R
   Older trades without the exit cost (3000): avg -0.037R as recorded, -0.077R with the exit cost added (left as recorded in the files).
 
 STUDYING PAST CHARTS: 514 stocks studied so far
