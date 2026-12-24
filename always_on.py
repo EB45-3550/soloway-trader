@@ -72,8 +72,29 @@ def log(msg: str):
         f.write(line + "\n")
 
 
+# NYSE holidays and 1 pm early closes (from the NYSE calendar; add new years here)
+HOLIDAYS = {"2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31",
+            "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"}
+EARLY_CLOSE = {"2026-12-24": "13:00", "2027-11-26": "13:00"}
+
+
+def close_time(now) -> str:
+    return EARLY_CLOSE.get(now.strftime("%Y-%m-%d"), "16:00")
+
+
 def market_open(now) -> bool:
-    return now.weekday() < 5 and "09:30" <= now.strftime("%H:%M") < "16:00"
+    if now.strftime("%Y-%m-%d") in HOLIDAYS:
+        return False
+    return now.weekday() < 5 and "09:30" <= now.strftime("%H:%M") < close_time(now)
+
+
+def _early_close_rules(icfg: dict, now) -> None:
+    """On a 1 pm early-close day: no new trades after 12:30, everything closed by 12:50."""
+    c = close_time(now)
+    if c != "16:00":
+        h, m = map(int, c.split(":"))
+        icfg["no_entries_after"] = min(icfg["no_entries_after"], f"{h - 1:02d}:{m + 30:02d}")
+        icfg["flatten_at"] = min(icfg["flatten_at"], f"{h - 1:02d}:{m + 50:02d}")
 
 
 # ----------------------------------------------------------------------------- studying
@@ -494,6 +515,7 @@ def live_day(cfg, demo: bool) -> Autopilot:
     # loss limit still closes everything and stops trading for the day
     ap.broker.disc.cfg = {**ap.broker.disc.cfg, "three_strikes_per_day": 999}
     ap.icfg["three_strikes_per_day"] = 999
+    _early_close_rules(ap.icfg, datetime.now(ET))
     extra = [] if cfg.get("broker") == "alpaca" else cfg.get("extra_markets", EXTRA_MARKETS)   # Alpaca can't trade futures
     watch = cfg["watchlist"] + [t for t in extra if t not in cfg["watchlist"]]
     if cfg.get("live_sp500", True):
@@ -523,6 +545,7 @@ def live_day(cfg, demo: bool) -> Autopilot:
         pcfg["bench_after_consecutive_failures"] = 999
         shadow = Autopilot(pcfg, demo, sim=True, learn_file=LESSONS, sim_name="live_practice", practice_all=True)
         shadow.learner = ap.learner                   # one shared memory of lessons
+        _early_close_rules(shadow.icfg, datetime.now(ET))
         try:                                          # keep today's earlier practice trades after a restart
             pt = json.loads((st.HERE / "practice_today.json").read_text())
             if pt.get("date") == datetime.now(ET).strftime("%Y-%m-%d"):
