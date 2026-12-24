@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Thursday December 24, 2026 02:36 New York time
+SOLOWAY TRADER REPORT - Thursday December 24, 2026 02:57 New York time
 ======================================================================
 Long price history (massive): 255 stocks, years 2016-2026, prices from 2016-12-27, 0.78 GB on disk.
 
@@ -10,18 +10,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-22: 29 trades, 14 won, P&L -11.26
     2026-12-23: 25 trades, 12 won, P&L -9.07
   Latest activity:
-    [2026-12-24 02:00] 10-year strategy test: DIS done (58 stocks so far).
-    [2026-12-24 02:00] 10-year strategy test: replaying MRK...
-    [2026-12-24 02:07] 10-year strategy test: MRK done (59 stocks so far).
-    [2026-12-24 02:07] 10-year strategy test: replaying KLAC...
-    [2026-12-24 02:14] 10-year strategy test: KLAC done (60 stocks so far).
-    [2026-12-24 02:15] Report sent to GitHub.
-    [2026-12-24 02:15] 10-year strategy test: replaying PG...
     [2026-12-24 02:22] 10-year strategy test: PG done (61 stocks so far).
     [2026-12-24 02:22] 10-year strategy test: replaying NOW...
     [2026-12-24 02:29] 10-year strategy test: NOW done (62 stocks so far).
     [2026-12-24 02:29] 10-year strategy test: replaying HD...
     [2026-12-24 02:36] 10-year strategy test: HD done (63 stocks so far).
+    [2026-12-24 02:36] Report sent to GitHub.
+    [2026-12-24 02:36] 10-year strategy test: replaying GE...
+    [2026-12-24 02:43] 10-year strategy test: GE done (64 stocks so far).
+    [2026-12-24 02:43] 10-year strategy test: replaying ANET...
+    [2026-12-24 02:50] 10-year strategy test: ANET done (65 stocks so far).
+    [2026-12-24 02:50] 10-year strategy test: replaying AMGN...
+    [2026-12-24 02:57] 10-year strategy test: AMGN done (66 stocks so far).
   Setups seen but passed over on 2026-12-23 (count of 5-minute checks):
     SPY:   3x setup found, but it went against the daily trend
     QQQ:   3x setup found, but an unfilled gap sat in the way (ceiling)
