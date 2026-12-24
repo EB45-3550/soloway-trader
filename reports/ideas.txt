@@ -1,33 +1,33 @@
-IDEA TESTS (2026-12-23 17:15)  - measuring only
+IDEA TESTS (2026-12-24 17:03)  - measuring only
 Costs 0.030% each way. Seven ideas tested in all, so a result counts only with a luck chance below 1%.
 
 1. NOISE-BAND BREAKOUT (Zarattini, Aziz & Barbon 2024)
-  SPY, 5-minute bars, checks every half hour: 59 days of data (2026-10-01 to 2026-12-23)
-    study's exits: 50 trades on 45 days, won 30%, avg +0.067% a trade, total +3.34% (about +19% a year), Sharpe 1.51, luck chance 0.262 -> not proven
-    with 0.5% stop and 1% daily limit: 49 trades on 45 days, won 29%, avg +0.054% a trade, total +2.64% (about +15% a year), Sharpe 1.16, luck chance 0.312 -> not proven
-    (holding SPY the whole time: -3.9%)
-  QQQ, 5-minute bars, checks every half hour: 59 days of data (2026-10-01 to 2026-12-23)
-    study's exits: 56 trades on 45 days, won 38%, avg +0.106% a trade, total +5.91% (about +33% a year), Sharpe 2.14, luck chance 0.183 -> not proven
-    with 0.5% stop and 1% daily limit: 55 trades on 45 days, won 33%, avg +0.101% a trade, total +5.56% (about +31% a year), Sharpe 2.00, luck chance 0.199 -> not proven
-    (holding QQQ the whole time: -8.8%)
-  SPY, 1-hour bars, checks every hour (rougher, longer): 729 days of data (2024-01-30 to 2026-12-23)
-    study's exits: 506 trades on 715 days, won 34%, avg -0.058% a trade, total -29.25% (about -10% a year), Sharpe -1.69, luck chance 0.998 -> not proven
-    with 0.5% stop and 1% daily limit: 508 trades on 715 days, won 32%, avg -0.068% a trade, total -34.55% (about -12% a year), Sharpe -2.12, luck chance 1.000 -> not proven
-    (holding SPY the whole time: +49.7%)
-  QQQ, 1-hour bars, checks every hour (rougher, longer): 729 days of data (2024-01-30 to 2026-12-23)
-    study's exits: 466 trades on 715 days, won 42%, avg +0.001% a trade, total +0.44% (about +0% a year), Sharpe 0.02, luck chance 0.489 -> not proven
-    with 0.5% stop and 1% daily limit: 468 trades on 715 days, won 41%, avg +0.003% a trade, total +1.64% (about +1% a year), Sharpe 0.07, luck chance 0.456 -> not proven
-    (holding QQQ the whole time: +58.6%)
+  SPY, 5-minute bars, checks every half hour: 59 days of data (2026-10-02 to 2026-12-24)
+    study's exits: 50 trades on 45 days, won 30%, avg +0.076% a trade, total +3.78% (about +21% a year), Sharpe 1.72, luck chance 0.234 -> not proven
+    with 0.5% stop and 1% daily limit: 49 trades on 45 days, won 29%, avg +0.063% a trade, total +3.07% (about +17% a year), Sharpe 1.36, luck chance 0.283 -> not proven
+    (holding SPY the whole time: -4.1%)
+  QQQ, 5-minute bars, checks every half hour: 59 days of data (2026-10-02 to 2026-12-24)
+    study's exits: 53 trades on 45 days, won 40%, avg +0.127% a trade, total +6.74% (about +38% a year), Sharpe 2.46, luck chance 0.149 -> not proven
+    with 0.5% stop and 1% daily limit: 52 trades on 45 days, won 35%, avg +0.123% a trade, total +6.39% (about +36% a year), Sharpe 2.33, luck chance 0.163 -> not proven
+    (holding QQQ the whole time: -9.4%)
+  SPY, 1-hour bars, checks every hour (rougher, longer): 729 days of data (2024-01-31 to 2026-12-24)
+    study's exits: 505 trades on 715 days, won 34%, avg -0.057% a trade, total -28.65% (about -10% a year), Sharpe -1.66, luck chance 0.997 -> not proven
+    with 0.5% stop and 1% daily limit: 507 trades on 715 days, won 33%, avg -0.067% a trade, total -33.96% (about -12% a year), Sharpe -2.08, luck chance 1.000 -> not proven
+    (holding SPY the whole time: +51.3%)
+  QQQ, 1-hour bars, checks every hour (rougher, longer): 729 days of data (2024-01-31 to 2026-12-24)
+    study's exits: 463 trades on 715 days, won 43%, avg +0.003% a trade, total +1.20% (about +0% a year), Sharpe 0.04, luck chance 0.470 -> not proven
+    with 0.5% stop and 1% daily limit: 465 trades on 715 days, won 41%, avg +0.005% a trade, total +2.40% (about +1% a year), Sharpe 0.10, luck chance 0.436 -> not proven
+    (holding QQQ the whole time: +61.8%)
 
 3. QQQ OPENING-RANGE BREAKOUT (first 30 minutes), costs included
   QQQ: 59 days of 5-minute data (far too few to confirm the video's 61%)
   buy-only, stop at the range low (video): 32 trades on 32 days, won 53%, avg +0.012% a trade, total +0.37% (about +3% a year), Sharpe 0.24, luck chance 0.466 -> not proven
   buy-only, stop no wider than 0.5%: 32 trades on 32 days, won 53%, avg +0.071% a trade, total +2.29% (about +18% a year), Sharpe 1.67, luck chance 0.276 -> not proven
-  two-sided (buys and short sales), stop at the other side: 56 trades on 56 days, won 48%, avg +0.070% a trade, total +3.90% (about +18% a year), Sharpe 1.11, luck chance 0.300 -> not proven
-  two-sided, stop no wider than 0.5%: 56 trades on 56 days, won 43%, avg +0.085% a trade, total +4.73% (about +21% a year), Sharpe 1.47, luck chance 0.244 -> not proven
-  just buy at 10:00 every day, sell at the close: 58 trades on 58 days, won 50%, avg -0.300% a trade, total -17.41% (about -76% a year), Sharpe -3.59, luck chance 0.957 -> not proven
+  two-sided (buys and short sales), stop at the other side: 55 trades on 55 days, won 49%, avg +0.086% a trade, total +4.71% (about +22% a year), Sharpe 1.36, luck chance 0.262 -> not proven
+  two-sided, stop no wider than 0.5%: 55 trades on 55 days, won 44%, avg +0.096% a trade, total +5.29% (about +24% a year), Sharpe 1.67, luck chance 0.218 -> not proven
+  just buy at 10:00 every day, sell at the close: 57 trades on 57 days, won 49%, avg -0.306% a trade, total -17.44% (about -77% a year), Sharpe -3.63, luck chance 0.958 -> not proven
 
 2. TREND JOIN (buy strong stocks breaking above yesterday's high, premarket high and today's high)
-  503 stocks, 59 days of 5-minute data; premarket data found on 9691 stock-days
-  0.5% stop, 1% target, out by 15:50: 270 trades on 40 days, won 5%, avg -0.495% a trade, total -13.36% (about -84% a year), Sharpe -19.42, luck chance 1.000 -> not proven
-  older half of trades (by date) avg -0.465%, newer half avg -0.524%
+  503 stocks, 59 days of 5-minute data; premarket data found on 9853 stock-days
+  0.5% stop, 1% target, out by 15:50: 258 trades on 38 days, won 4%, avg -0.504% a trade, total -12.99% (about -86% a year), Sharpe -19.66, luck chance 1.000 -> not proven
+  older half of trades (by date) avg -0.461%, newer half avg -0.547%
