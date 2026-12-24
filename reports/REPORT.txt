@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Wednesday December 23, 2026 20:53 New York time
+SOLOWAY TRADER REPORT - Wednesday December 23, 2026 21:12 New York time
 ======================================================================
 Long price history (massive): 255 stocks, years 2016-2026, prices from 2016-12-27, 0.78 GB on disk.
 
@@ -10,18 +10,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-22: 29 trades, 14 won, P&L -11.26
     2026-12-23: 25 trades, 12 won, P&L -9.07
   Latest activity:
-    [2026-12-23 19:51] Updated to the newest version: confirm.py
-    [2026-12-23 19:51] Restarting to use the new version...
-    [2026-12-23 19:51] Live dashboard: http://localhost:8050  (open it in your browser)
-    [2026-12-23 19:51] ALWAYS-ON started. Leave this window open; it keeps your Mac awake. Ctrl+C to stop.
-    [2026-12-23 19:51] Safety: stop <= 0.5% | daily loss limit 1.0% | flat by 15:50 | pretend money
-    [2026-12-23 20:17] Price history: saved 507 more stock-years. Long price history (massive): 205 stocks, years 2016-2026, prices from 2016-12-27, 0.64 GB on disk
-    [2026-12-23 20:17] 10-year strategy test: replaying AMZN...
     [2026-12-23 20:24] 10-year strategy test: AMZN done (13 stocks so far).
     [2026-12-23 20:24] Report sent to GitHub.
     [2026-12-23 20:52] Price history: saved 550 more stock-years. Long price history (massive): 255 stocks, years 2016-2026, prices from 2016-12-27, 0.78 GB on disk
     [2026-12-23 20:52] 10-year strategy test: replaying SNDK...
     [2026-12-23 20:53] 10-year strategy test: SNDK done (14 stocks so far).
+    [2026-12-23 20:54] Report sent to GitHub.
+    [2026-12-23 20:54] 10-year strategy test: replaying GOOGL...
+    [2026-12-23 21:01] 10-year strategy test: GOOGL done (15 stocks so far).
+    [2026-12-23 21:01] 10-year strategy test: replaying META...
+    [2026-12-23 21:05] 10-year strategy test: META done (16 stocks so far).
+    [2026-12-23 21:05] 10-year strategy test: replaying GOOG...
+    [2026-12-23 21:12] 10-year strategy test: GOOG done (17 stocks so far).
   Setups seen but passed over on 2026-12-23 (count of 5-minute checks):
     SPY:   3x setup found, but it went against the daily trend
     QQQ:   3x setup found, but an unfilled gap sat in the way (ceiling)
