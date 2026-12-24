@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Thursday December 24, 2026 00:28 New York time
+SOLOWAY TRADER REPORT - Thursday December 24, 2026 00:50 New York time
 ======================================================================
 Long price history (massive): 255 stocks, years 2016-2026, prices from 2016-12-27, 0.78 GB on disk.
 
@@ -10,18 +10,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-22: 29 trades, 14 won, P&L -11.26
     2026-12-23: 25 trades, 12 won, P&L -9.07
   Latest activity:
-    [2026-12-24 00:21] Studied XEL (1 days), XYL (1 days), YUM (1 days), ZBRA (1 days): 3 practice trades, 1 won, P&L -3.22. Total trades learned from: 14055
-    [2026-12-23 10:20] PRACTICE ZBH: test trade at quarter size for retired strategy 'RSI-2 dip buy'
-    [2026-12-23 10:20] PRACTICE ZBH: BUY 7 @ 104.53 (RSI-2 dip buy)  stop 104.01 (-0.50%)  target 105.58 (+1.00%)  max loss $3.66 = 0.01% of account
-    [2026-12-23 11:10] PRACTICE ZTS: test trade at quarter size for retired strategy 'RSI-2 dip buy'
-    [2026-12-23 11:10] PRACTICE ZTS: BUY 9 @ 82.38 (RSI-2 dip buy)  stop 81.96 (-0.50%)  target 83.20 (+1.00%)  max loss $3.71 = 0.01% of account
-    [2026-12-23 11:50] PRACTICE ZBH: partial at 1R - sold 3 @ 105.05  P&L +1.50
-    [2026-12-23 12:10] PRACTICE ZTS: time stop - sold 9 @ 82.40  P&L +0.06
     [2026-12-23 13:00] PRACTICE ZBH: trail/breakeven stop - sold 4 @ 105.00  P&L +1.80
     [2026-12-23 15:55] PRACTICE === Day 2026-12-23 done: 2 trades, P&L +3.36, account $25,003.37 ===
     [2026-12-24 00:21] Studied ZBH (1 days), ZTS (1 days): 2 practice trades, 2 won, P&L +3.36. Total trades learned from: 14057
     [2026-12-24 00:21] 10-year strategy test: replaying STX...
     [2026-12-24 00:28] 10-year strategy test: STX done (45 stocks so far).
+    [2026-12-24 00:29] Report sent to GitHub.
+    [2026-12-24 00:29] 10-year strategy test: replaying JNJ...
+    [2026-12-24 00:36] 10-year strategy test: JNJ done (46 stocks so far).
+    [2026-12-24 00:36] 10-year strategy test: replaying MA...
+    [2026-12-24 00:43] 10-year strategy test: MA done (47 stocks so far).
+    [2026-12-24 00:43] 10-year strategy test: replaying IBM...
+    [2026-12-24 00:50] 10-year strategy test: IBM done (48 stocks so far).
   Setups seen but passed over on 2026-12-23 (count of 5-minute checks):
     SPY:   3x setup found, but it went against the daily trend
     QQQ:   3x setup found, but an unfilled gap sat in the way (ceiling)
