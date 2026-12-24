@@ -1,6 +1,6 @@
-SOLOWAY TRADER REPORT - Thursday December 24, 2026 13:00 New York time
+SOLOWAY TRADER REPORT - Thursday December 24, 2026 13:12 New York time
 ======================================================================
-Long price history (massive): 255 stocks, years 2016-2026, prices from 2016-12-27, 0.78 GB on disk.
+Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
 LIVE PAPER TRADING (real prices, pretend money)
   Account value: $99,994.49  (-0.02% since start)
@@ -10,20 +10,19 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-22: 29 trades, 14 won, P&L -11.26
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
-  Practice account on live prices today (takes every setup, quarter size, to learn faster): 98 trades, 48 won, -0.6R, 0 open
   Latest activity:
-    [2026-12-24 12:50] PRACTICE TTWO: end of day - no overnight risk - closed 3 @ 211.34  P&L +1.80
-    [2026-12-24 12:50] PRACTICE KEYS: end of day - no overnight risk - closed 1 @ 307.08  P&L +5.33
-    [2026-12-24 12:50] PRACTICE KKR: end of day - no overnight risk - closed 8 @ 94.21  P&L +0.02
-    [2026-12-24 12:50] PRACTICE AJG: end of day - no overnight risk - closed 1 @ 285.84  P&L +1.83
-    [2026-12-24 12:50] PRACTICE APO: end of day - no overnight risk - closed 6 @ 116.62  P&L +0.86
-    [2026-12-24 12:50] PRACTICE DAL: end of day - no overnight risk - closed 9 @ 84.39  P&L +0.15
-    [2026-12-24 12:50] PRACTICE ADI: end of day - no overnight risk - closed 1 @ 360.24  P&L +5.93
-    [2026-12-24 12:45] PRACTICE XYZ: why it lost: the overall market was in a downtrend / high-risk mode; entered in the first 30 minutes, when moves are erratic; l
-    [2026-12-24 12:50] PRACTICE XYZ: end of day - no overnight risk - closed 10 @ 74.29  P&L -2.70
     [2026-12-24 13:00] === Day 2026-12-24 done: 7 trades, P&L +3.45, account $99,994.49 ===
     [2026-12-24 13:00] PRACTICE === Day 2026-12-24 done: 98 trades, P&L +0.83, account $25,000.81 ===
     [2026-12-24 13:00] Market closed: live trading done for today.
+    [2026-12-24 13:00] Report sent to GitHub.
+    [2026-12-24 13:00] Updated to the newest version: always_on.py, value_area.py
+    [2026-12-24 13:00] Restarting to use the new version...
+    [2026-12-24 13:00] Live dashboard: http://localhost:8050  (open it in your browser)
+    [2026-12-24 13:00] ALWAYS-ON started. Leave this window open; it keeps your Mac awake. Ctrl+C to stop.
+    [2026-12-24 13:00] Safety: stop <= 0.5% | daily loss limit 1.0% | flat by 15:50 | pretend money
+    [2026-12-24 13:05] Price history: saved 88 more stock-years. Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
+    [2026-12-24 13:05] 10-year strategy test: replaying BLK...
+    [2026-12-24 13:12] 10-year strategy test: BLK done (123 stocks so far).
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
