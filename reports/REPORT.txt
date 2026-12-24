@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Thursday December 24, 2026 04:40 New York time
+SOLOWAY TRADER REPORT - Thursday December 24, 2026 05:01 New York time
 ======================================================================
 Long price history (massive): 255 stocks, years 2016-2026, prices from 2016-12-27, 0.78 GB on disk.
 
@@ -10,18 +10,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-22: 29 trades, 14 won, P&L -11.26
     2026-12-23: 25 trades, 12 won, P&L -9.07
   Latest activity:
-    [2026-12-24 04:05] 10-year strategy test: BA done (76 stocks so far).
-    [2026-12-24 04:05] 10-year strategy test: replaying APH...
-    [2026-12-24 04:12] 10-year strategy test: APH done (77 stocks so far).
-    [2026-12-24 04:12] 10-year strategy test: replaying MCD...
-    [2026-12-24 04:19] 10-year strategy test: MCD done (78 stocks so far).
-    [2026-12-24 04:19] Report sent to GitHub.
-    [2026-12-24 04:19] 10-year strategy test: replaying LIN...
     [2026-12-24 04:26] 10-year strategy test: LIN done (79 stocks so far).
     [2026-12-24 04:26] 10-year strategy test: replaying INTU...
     [2026-12-24 04:33] 10-year strategy test: INTU done (80 stocks so far).
     [2026-12-24 04:33] 10-year strategy test: replaying PM...
     [2026-12-24 04:40] 10-year strategy test: PM done (81 stocks so far).
+    [2026-12-24 04:40] Report sent to GitHub.
+    [2026-12-24 04:40] 10-year strategy test: replaying MS...
+    [2026-12-24 04:47] 10-year strategy test: MS done (82 stocks so far).
+    [2026-12-24 04:47] 10-year strategy test: replaying MPWR...
+    [2026-12-24 04:54] 10-year strategy test: MPWR done (83 stocks so far).
+    [2026-12-24 04:54] 10-year strategy test: replaying FTNT...
+    [2026-12-24 05:01] 10-year strategy test: FTNT done (84 stocks so far).
   Setups seen but passed over on 2026-12-23 (count of 5-minute checks):
     SPY:   3x setup found, but it went against the daily trend
     QQQ:   3x setup found, but an unfilled gap sat in the way (ceiling)
