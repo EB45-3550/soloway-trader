@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Thursday December 24, 2026 09:05 New York time
+SOLOWAY TRADER REPORT - Thursday December 24, 2026 09:27 New York time
 ======================================================================
 Long price history (massive): 255 stocks, years 2016-2026, prices from 2016-12-27, 0.78 GB on disk.
 
@@ -10,18 +10,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-22: 29 trades, 14 won, P&L -11.26
     2026-12-23: 25 trades, 12 won, P&L -9.07
   Latest activity:
-    [2026-12-24 08:36] Live dashboard: http://localhost:8050  (open it in your browser)
-    [2026-12-24 08:36] ALWAYS-ON started. Leave this window open; it keeps your Mac awake. Ctrl+C to stop.
-    [2026-12-24 08:36] Safety: stop <= 0.5% | daily loss limit 1.0% | flat by 15:50 | pretend money
-    [2026-12-24 08:36] 10-year strategy test: replaying NEE...
-    [2026-12-24 08:43] 10-year strategy test: NEE done (116 stocks so far).
-    [2026-12-24 08:43] Report sent to GitHub.
-    [2026-12-24 08:43] 10-year strategy test: replaying CMCSA...
     [2026-12-24 08:50] 10-year strategy test: CMCSA done (117 stocks so far).
     [2026-12-24 08:50] 10-year strategy test: replaying GLW...
     [2026-12-24 08:57] 10-year strategy test: GLW done (118 stocks so far).
     [2026-12-24 08:58] 10-year strategy test: replaying AXP...
     [2026-12-24 09:05] 10-year strategy test: AXP done (119 stocks so far).
+    [2026-12-24 09:05] Report sent to GitHub.
+    [2026-12-24 09:05] 10-year strategy test: replaying UNP...
+    [2026-12-24 09:12] 10-year strategy test: UNP done (120 stocks so far).
+    [2026-12-24 09:12] 10-year strategy test: replaying TTWO...
+    [2026-12-24 09:19] 10-year strategy test: TTWO done (121 stocks so far).
+    [2026-12-24 09:19] 10-year strategy test: replaying PSX...
+    [2026-12-24 09:27] 10-year strategy test: PSX done (122 stocks so far).
   Setups seen but passed over on 2026-12-23 (count of 5-minute checks):
     SPY:   3x setup found, but it went against the daily trend
     QQQ:   3x setup found, but an unfilled gap sat in the way (ceiling)
