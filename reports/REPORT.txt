@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Thursday December 24, 2026 03:58 New York time
+SOLOWAY TRADER REPORT - Thursday December 24, 2026 04:19 New York time
 ======================================================================
 Long price history (massive): 255 stocks, years 2016-2026, prices from 2016-12-27, 0.78 GB on disk.
 
@@ -10,18 +10,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-22: 29 trades, 14 won, P&L -11.26
     2026-12-23: 25 trades, 12 won, P&L -9.07
   Latest activity:
-    [2026-12-24 03:25] 10-year strategy test: UBER done (70 stocks so far).
-    [2026-12-24 03:25] 10-year strategy test: replaying TMO...
-    [2026-12-24 03:32] 10-year strategy test: TMO done (71 stocks so far).
-    [2026-12-24 03:32] 10-year strategy test: replaying NXPI...
-    [2026-12-24 03:39] 10-year strategy test: NXPI done (72 stocks so far).
-    [2026-12-24 03:39] Report sent to GitHub.
-    [2026-12-24 03:39] 10-year strategy test: replaying PEP...
     [2026-12-24 03:46] 10-year strategy test: PEP done (73 stocks so far).
     [2026-12-24 03:46] 10-year strategy test: replaying HOOD...
     [2026-12-24 03:51] 10-year strategy test: HOOD done (74 stocks so far).
     [2026-12-24 03:51] 10-year strategy test: replaying ADBE...
     [2026-12-24 03:58] 10-year strategy test: ADBE done (75 stocks so far).
+    [2026-12-24 03:58] Report sent to GitHub.
+    [2026-12-24 03:58] 10-year strategy test: replaying BA...
+    [2026-12-24 04:05] 10-year strategy test: BA done (76 stocks so far).
+    [2026-12-24 04:05] 10-year strategy test: replaying APH...
+    [2026-12-24 04:12] 10-year strategy test: APH done (77 stocks so far).
+    [2026-12-24 04:12] 10-year strategy test: replaying MCD...
+    [2026-12-24 04:19] 10-year strategy test: MCD done (78 stocks so far).
   Setups seen but passed over on 2026-12-23 (count of 5-minute checks):
     SPY:   3x setup found, but it went against the daily trend
     QQQ:   3x setup found, but an unfilled gap sat in the way (ceiling)
