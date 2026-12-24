@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Thursday December 24, 2026 14:35 New York time
+SOLOWAY TRADER REPORT - Thursday December 24, 2026 14:56 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,18 +11,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-24 14:01] 10-year strategy test: ABT done (130 stocks so far).
-    [2026-12-24 14:01] 10-year strategy test: replaying RTX...
-    [2026-12-24 14:07] 10-year strategy test: RTX done (131 stocks so far).
-    [2026-12-24 14:07] 10-year strategy test: replaying MCK...
-    [2026-12-24 14:14] 10-year strategy test: MCK done (132 stocks so far).
-    [2026-12-24 14:14] Report sent to GitHub.
-    [2026-12-24 14:14] 10-year strategy test: replaying CDNS...
     [2026-12-24 14:21] 10-year strategy test: CDNS done (133 stocks so far).
     [2026-12-24 14:21] 10-year strategy test: replaying TER...
     [2026-12-24 14:28] 10-year strategy test: TER done (134 stocks so far).
     [2026-12-24 14:28] 10-year strategy test: replaying ADP...
     [2026-12-24 14:35] 10-year strategy test: ADP done (135 stocks so far).
+    [2026-12-24 14:35] Report sent to GitHub.
+    [2026-12-24 14:35] 10-year strategy test: replaying VRTX...
+    [2026-12-24 14:42] 10-year strategy test: VRTX done (136 stocks so far).
+    [2026-12-24 14:42] 10-year strategy test: replaying SMCI...
+    [2026-12-24 14:49] 10-year strategy test: SMCI done (137 stocks so far).
+    [2026-12-24 14:49] 10-year strategy test: replaying SPGI...
+    [2026-12-24 14:56] 10-year strategy test: SPGI done (138 stocks so far).
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
