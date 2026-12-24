@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Wednesday December 23, 2026 22:34 New York time
+SOLOWAY TRADER REPORT - Wednesday December 23, 2026 22:50 New York time
 ======================================================================
 Long price history (massive): 255 stocks, years 2016-2026, prices from 2016-12-27, 0.78 GB on disk.
 
@@ -10,18 +10,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-22: 29 trades, 14 won, P&L -11.26
     2026-12-23: 25 trades, 12 won, P&L -9.07
   Latest activity:
-    [2026-12-23 22:06] 10-year strategy test: CRWD done (25 stocks so far).
-    [2026-12-23 22:06] 10-year strategy test: replaying DELL...
-    [2026-12-23 22:13] 10-year strategy test: DELL done (26 stocks so far).
-    [2026-12-23 22:13] Report sent to GitHub.
-    [2026-12-23 22:13] 10-year strategy test: replaying BRK-B...
-    [2026-12-23 22:13] 10-year strategy test: BRK-B done (27 stocks so far).
-    [2026-12-23 22:13] 10-year strategy test: replaying WMT...
     [2026-12-23 22:20] 10-year strategy test: WMT done (28 stocks so far).
     [2026-12-23 22:20] 10-year strategy test: replaying BE...
     [2026-12-23 22:27] 10-year strategy test: BE done (29 stocks so far).
     [2026-12-23 22:27] 10-year strategy test: replaying V...
     [2026-12-23 22:34] 10-year strategy test: V done (30 stocks so far).
+    [2026-12-23 22:34] Report sent to GitHub.
+    [2026-12-23 22:34] 10-year strategy test: replaying LRCX...
+    [2026-12-23 22:41] 10-year strategy test: LRCX done (31 stocks so far).
+    [2026-12-23 22:41] 10-year strategy test: replaying GEV...
+    [2026-12-23 22:43] 10-year strategy test: GEV done (32 stocks so far).
+    [2026-12-23 22:43] 10-year strategy test: replaying COST...
+    [2026-12-23 22:50] 10-year strategy test: COST done (33 stocks so far).
   Setups seen but passed over on 2026-12-23 (count of 5-minute checks):
     SPY:   3x setup found, but it went against the daily trend
     QQQ:   3x setup found, but an unfilled gap sat in the way (ceiling)
