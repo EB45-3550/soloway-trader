@@ -1,5 +1,5 @@
 {
-  "cash": 97759.04346970118,
+  "cash": 98852.924625292,
   "positions": {
     "MRVL": {
       "ticker": "MRVL",
@@ -11,11 +11,11 @@
       "initial_stop": 163.09876639114378,
       "target": 160.66445644500735,
       "shares": 7,
-      "bars_held": 16,
+      "bars_held": 19,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": false,
-      "last_bar": "2026-12-24 12:05",
+      "last_bar": "2026-12-24 12:20",
       "mfe_R": 0.598485372651888,
       "mae_R": 0.7918934665264141,
       "ctx": {
@@ -31,44 +31,6 @@
         "stop_pct": 0.5,
         "dist_atr": 3.04,
         "swing": "wild",
-        "last30": "flat",
-        "volume": "light",
-        "gap": "gap with the trade",
-        "day_move": "day flat",
-        "weekday": "Thursday",
-        "acct": "main"
-      }
-    },
-    "AMZN": {
-      "ticker": "AMZN",
-      "setup": "inside-bar breakout",
-      "side": "long",
-      "entry_date": "2026-12-24 11:15",
-      "entry": 274.3900721191406,
-      "stop": 273.0181217585449,
-      "initial_stop": 273.0181217585449,
-      "target": 277.133972840332,
-      "shares": 4,
-      "bars_held": 11,
-      "partial_done": false,
-      "realized": 0.0,
-      "a_setup": false,
-      "last_bar": "2026-12-24 12:05",
-      "mfe_R": 0.04368969141465634,
-      "mae_R": 0.7143614559098805,
-      "ctx": {
-        "ticker": "AMZN",
-        "setup": "inside-bar breakout",
-        "side": "long",
-        "a_setup": false,
-        "time": "11:10",
-        "bias": "up",
-        "rsi": 62.4,
-        "market": "normal",
-        "news": "high-impact",
-        "stop_pct": 0.5,
-        "dist_atr": 0.89,
-        "swing": "normal",
         "last30": "flat",
         "volume": "light",
         "gap": "gap with the trade",
@@ -119,7 +81,7 @@
       "2026-12-21": 1,
       "2026-12-22": 15,
       "2026-12-23": 13,
-      "2026-12-24": 3
+      "2026-12-24": 4
     },
     "streak": {
       "overnight range breakout (gold)": [
@@ -152,7 +114,7 @@
       ],
       "inside-bar breakout": [
         "2026-12",
-        0
+        1
       ],
       "channel breakout (Turtle)": [
         "2026-12",
@@ -2644,6 +2606,49 @@
       "why_lost": [
         "news_headwind",
         "far_from_level"
+      ]
+    },
+    {
+      "ticker": "AMZN",
+      "setup": "inside-bar breakout",
+      "side": "long",
+      "entry_date": "2026-12-24 11:15",
+      "entry": 274.39,
+      "exit_date": "2026-12-24 12:10",
+      "exit": 273.47,
+      "shares": 4,
+      "pnl": -3.68,
+      "R": -0.67,
+      "exit_reason": "time stop",
+      "a_setup": false,
+      "bars_held": 12,
+      "mfe_R": 0.04,
+      "mae_R": 0.78,
+      "ctx": {
+        "ticker": "AMZN",
+        "setup": "inside-bar breakout",
+        "side": "long",
+        "a_setup": false,
+        "time": "11:10",
+        "bias": "up",
+        "rsi": 62.4,
+        "market": "normal",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 0.89,
+        "swing": "normal",
+        "last30": "flat",
+        "volume": "light",
+        "gap": "gap with the trade",
+        "day_move": "day flat",
+        "weekday": "Thursday",
+        "acct": "main"
+      },
+      "exit_cost": true,
+      "why_lost": [
+        "no_follow_through",
+        "news_headwind",
+        "b_setup"
       ]
     }
   ],
