@@ -1,83 +1,90 @@
-SOLOWAY TRADER REPORT - Thursday December 24, 2026 11:00 New York time
+SOLOWAY TRADER REPORT - Thursday December 24, 2026 11:15 New York time
 ======================================================================
 Long price history (massive): 255 stocks, years 2016-2026, prices from 2016-12-27, 0.78 GB on disk.
 
 LIVE PAPER TRADING (real prices, pretend money)
-  Account value: $99,996.70  (-0.02% since start), including open trades worth $1,760.65
-    SMCI open trade: now 27.94, profit/loss so far +5.02
-    MRVL open trade: now 162.30, profit/loss so far -0.09
-  Live trades: 58, won 27, total P&L -24.01
+  Account value: $99,993.72  (-0.02% since start), including open trades worth $3,235.28
+    MRVL open trade: now 162.82, profit/loss so far -3.73
+    AMZN open trade: now 274.34, profit/loss so far -0.20
+    PANW open trade: now 502.82, profit/loss so far -0.19
+  Live trades: 59, won 28, total P&L -14.96
   Last 5 trading days:
     2026-12-21: 1 trades, 0 won, P&L -1.43
     2026-12-22: 29 trades, 14 won, P&L -11.26
     2026-12-23: 25 trades, 12 won, P&L -9.07
-    2026-12-24: 3 trades, 1 won, P&L -2.25
-  Practice account on live prices today (takes every setup, quarter size, to learn faster): 67 trades, 21 won, -22.3R, 31 open
+    2026-12-24: 4 trades, 2 won, P&L +6.80
+  Practice account on live prices today (takes every setup, quarter size, to learn faster): 76 trades, 29 won, -18.0R, 22 open
   Open now:
-    SMCI: short 22 @ 28.17, stop 28.17, target 27.89 (Bollinger + RSI (ChartArt), since 10:10)
     MRVL: short 7 @ 162.29, stop 163.10, target 160.66 (SuperTrend flip, since 10:50)
+    AMZN: long 4 @ 274.39, stop 273.02, target 277.13 (inside-bar breakout, since 11:15)
+    PANW: long 2 @ 502.92, stop 500.40, target 507.94 (break-and-back, since 11:15)
   Latest activity:
-    [2026-12-24 10:50] PRACTICE LEN: stop - sold 12 @ 63.18  P&L -3.92
-    [2026-12-24 10:55] TSLA: why it lost: news was negative or high-impact when it entered; entered in the first 30 minutes, when moves are erratic
-    [2026-12-24 10:55] TSLA: stop - sold 3 @ 393.74  P&L -6.17
-    [2026-12-24 10:55] PRACTICE F: target - sold 31 @ 12.77  P&L +4.20
-    [2026-12-24 10:55] PRACTICE CRH: why it lost: went nowhere and was closed by the time stop: setup had no momentum; the overall market was in a downtrend / high-
-    [2026-12-24 10:55] PRACTICE CRH: time stop - sold 8 @ 88.15  P&L -1.96
-    [2026-12-24 10:55] PRACTICE PCG: why it lost: went nowhere and was closed by the time stop: setup had no momentum; bought after the move was already stretched (
-    [2026-12-24 10:55] PRACTICE PCG: time stop - sold 52 @ 14.94  P&L -0.83
-    [2026-12-24 10:55] PRACTICE URI: time stop - sold 1 @ 1142.35  P&L +0.98
-    [2026-12-24 10:55] PRACTICE INTU: why it lost: went nowhere and was closed by the time stop: setup had no momentum; the overall market was in a downtrend / high
-    [2026-12-24 10:55] PRACTICE INTU: time stop - sold 2 @ 283.61  P&L -0.05
-    [2026-12-24 10:55] PRACTICE GM: target - sold 4 @ 91.96  P&L +3.57
+    [2026-12-24 11:00] PRACTICE NVDA: trail/breakeven stop - sold 3 @ 142.77  P&L -0.09
+    [2026-12-24 11:05] PRACTICE HWM: trail/breakeven stop - sold 2 @ 248.99  P&L +1.37
+    [2026-12-24 11:05] PRACTICE MMM: trail/breakeven stop - sold 2 @ 187.11  P&L +1.61
+    [2026-12-24 11:05] PRACTICE LRCX: trail/breakeven stop - sold 2 @ 180.86  P&L +0.58
+    [2026-12-24 11:15] AMZN: test trade at quarter size for retired strategy 'inside-bar breakout'
+    [2026-12-24 11:15] AMZN: BUY 4 @ 274.39 (inside-bar breakout)  stop 273.02 (-0.50%)  target 277.13 (+1.00%)  max loss $5.49 = 0.01% of account
+    [2026-12-24 11:15] PANW: test trade at quarter size for retired strategy 'break-and-back'
+    [2026-12-24 11:15] PANW: BUY 2 @ 502.92 (break-and-back, A-setup)  stop 500.40 (-0.50%)  target 507.94 (+1.00%)  max loss $5.03 = 0.01% of account
+    [2026-12-24 11:10] PRACTICE PWR: 1R target - sold 1 @ 671.54  P&L +4.37
+    [2026-12-24 11:10] PRACTICE CRWD: why it lost: was up at least half the risk, then reversed to the stop: should have locked gains sooner; bought after the move 
+    [2026-12-24 11:10] PRACTICE CRWD: stop - sold 2 @ 259.66  P&L -3.89
+    [2026-12-24 11:10] PRACTICE AMAT: trail/breakeven stop - sold 1 @ 301.26  P&L -0.06
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
-    SPY:   2x setup found, but it went against the daily trend
+    SPY:   4x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
+    QQQ:   3x setup found, but skipped: strategy 'flag breakout' is in the graveyard
+    QQQ:   2x setup found, but skipped: strategy 'channel breakout (Turtle)' is in the graveyard
     QQQ:   2x setup found, but it needed a stop wider than your 0.5% cap
+    QQQ:   2x setup found, but skipped: strategy 'inside-bar breakout' is retired (it kept losing)
     QQQ:   2x setup found, but an unfilled gap sat in the way (ceiling)
-    QQQ:   1x setup found, but skipped: strategy 'channel breakout (Turtle)' is in the graveyard
-    QQQ:   1x setup found, but skipped: strategy 'inside-bar breakout' is retired (it kept losing)
-    QQQ:   1x setup found, but skipped: strategy 'flag breakout' is in the graveyard
-    AAPL:   3x setup found, but it went against the daily trend
+    AAPL:   4x setup found, but it went against the daily trend
     AAPL:   1x setup found, but skipped: strategy 'Bollinger + RSI (ChartArt)' is retired (it kept losing)
     AAPL:   1x setup found, but skipped: strategy 'WaveTrend (LazyBear)' is in the graveyard
     MSFT:   5x setup found, but it went against the daily trend
     MSFT:   3x setup found, but an unfilled gap sat in the way (ceiling)
-    NVDA:   4x setup found, but it went against the daily trend
+    NVDA:   5x setup found, but it went against the daily trend
     NVDA:   1x setup found, but skipped: strategy 'Bollinger + RSI (ChartArt)' is retired (it kept losing)
     NVDA:   1x setup found, but skipped: strategy 'WaveTrend (LazyBear)' is in the graveyard
     AMZN:   3x setup found, but skipped: strategy 'Williams VIX Fix bottom' is in the graveyard
     AMZN:   2x setup found, but it went against the daily trend
     AMZN:   2x setup found, but skipped: strategy 'trend pullback (Holy Grail)' is retired (it kept losing)
+    AMZN:   2x setup found, but skipped: strategy 'break-and-back' keeps losing on AMZN
     META:   3x setup found, but it went against the daily trend
     META:   2x setup found, but it needed a stop wider than your 0.5% cap
-    META:   1x setup found, but skipped: strategy 'flag breakout' is in the graveyard
-    GOOGL:   5x setup found, but it went against the daily trend
+    META:   2x setup found, but skipped: strategy 'flag breakout' is in the graveyard
+    META:   1x setup found, but skipped: strategy 'trend pullback (Holy Grail)' is retired (it kept losing)
+    GOOGL:   8x setup found, but it went against the daily trend
     GOOGL:   2x setup found, but an unfilled gap sat in the way (ceiling)
     AMD:   5x setup found, but it needed a stop wider than your 0.5% cap
+    AMD:   3x setup found, but skipped: strategy 'flag breakout' is in the graveyard
     AMD:   1x setup found, but skipped: strategy 'Bollinger + RSI (ChartArt)' is retired (it kept losing)
     AMD:   1x setup found, but skipped: strategy 'WaveTrend (LazyBear)' is in the graveyard
     AMD:   1x setup found, but skipped: strategy 'trend pullback (Holy Grail)' is retired (it kept losing)
     AMD:   1x setup found, but skipped: strategy 'inside-bar breakout' is retired (it kept losing)
-    AMD:   1x setup found, but skipped: strategy 'flag breakout' is in the graveyard
-    MRNA:   4x setup found, but it needed a stop wider than your 0.5% cap
+    AMD:   1x setup found, but skipped: strategy 'break-and-back' is retired (it kept losing)
+    MRNA:   5x setup found, but it needed a stop wider than your 0.5% cap
     MRNA:   3x setup found, but it went against the daily trend
     COHR:   5x setup found, but it needed a stop wider than your 0.5% cap
-    DDOG:   2x setup found, but it went against the daily trend
+    DDOG:   3x setup found, but it went against the daily trend
     LITE:   3x setup found, but it went against the daily trend
     LITE:   2x setup found, but it needed a stop wider than your 0.5% cap
     LITE:   1x setup found, but skipped: strategy 'WaveTrend (LazyBear)' is in the graveyard
-    SNDK:   6x setup found, but it went against the daily trend
+    SNDK:   7x setup found, but it went against the daily trend
     SNDK:   2x setup found, but it needed a stop wider than your 0.5% cap
-    FLEX:   7x setup found, but it needed a stop wider than your 0.5% cap
+    FLEX:   8x setup found, but it needed a stop wider than your 0.5% cap
     FLEX:   1x setup found, but skipped: strategy 'trend pullback (Holy Grail)' is retired (it kept losing)
-    COIN:  10x setup found, but it went against the daily trend
+    FLEX:   1x setup found, but skipped: strategy 'SuperTrend flip' is retired (it kept losing)
+    COIN:  11x setup found, but it went against the daily trend
     COIN:   1x setup found, but it needed a stop wider than your 0.5% cap
     COIN:   1x setup found, but skipped: strategy 'WaveTrend (LazyBear)' is in the graveyard
-    APP:   3x setup found, but it needed a stop wider than your 0.5% cap
+    APP:   6x setup found, but it needed a stop wider than your 0.5% cap
     APP:   2x setup found, but it went against the daily trend
-    APP:   1x setup found, but skipped: strategy 'Williams VIX Fix bottom' is in the graveyard
+    APP:   2x setup found, but skipped: strategy 'Williams VIX Fix bottom' is in the graveyard
     APP:   1x setup found, but skipped: strategy 'inside-bar breakout' is retired (it kept losing)
     APP:   1x setup found, but skipped: strategy 'trend pullback (Holy Grail)' is retired (it kept losing)
+    APP:   1x setup found, but skipped: strategy 'flag breakout' is in the graveyard
     AXON:   6x setup found, but it needed a stop wider than your 0.5% cap
     AXON:   4x setup found, but it went against the daily trend
     ANET:   6x setup found, but it needed a stop wider than your 0.5% cap
@@ -86,42 +93,47 @@ LIVE PAPER TRADING (real prices, pretend money)
     ANET:   1x setup found, but skipped: strategy 'channel breakout (Turtle)' is in the graveyard
     MPWR:   3x setup found, but it needed a stop wider than your 0.5% cap
     MPWR:   3x setup found, but it went against the daily trend
-    MPWR:   1x setup found, but skipped: strategy 'flag breakout' is in the graveyard
-    MU:   5x setup found, but it went against the daily trend
+    MPWR:   2x setup found, but skipped: strategy 'flag breakout' is in the graveyard
+    MU:   7x setup found, but it went against the daily trend
     MU:   1x setup found, but skipped: strategy 'Bollinger + RSI (ChartArt)' is retired (it kept losing)
     MU:   1x setup found, but it needed a stop wider than your 0.5% cap
     FTNT:   3x setup found, but it went against the daily trend
     FTNT:   2x setup found, but it needed a stop wider than your 0.5% cap
+    FTNT:   2x setup found, but skipped: strategy 'RSI-2 dip buy' is retired (it kept losing)
     HPE:   4x setup found, but it needed a stop wider than your 0.5% cap
     HPE:   1x setup found, but skipped: strategy 'break-and-back' is retired (it kept losing)
     HPE:   1x setup found, but skipped: strategy 'WaveTrend (LazyBear)' is in the graveyard
-    SMCI:   5x setup found, but it went against the daily trend
+    HPE:   1x setup found, but skipped: strategy 'inside-bar breakout' is retired (it kept losing)
+    HPE:   1x setup found, but skipped: strategy 'flag breakout' is in the graveyard
+    SMCI:   7x setup found, but it went against the daily trend
     SMCI:   1x setup found, but skipped: strategy 'Bollinger + RSI (ChartArt)' is retired (it kept losing)
-    TER:   2x setup found, but it went against the daily trend
+    TER:   4x setup found, but it went against the daily trend
     OKTA:   5x setup found, but it needed a stop wider than your 0.5% cap
     AKAM:   5x setup found, but it went against the daily trend
     AKAM:   3x setup found, but skipped: strategy 'Williams VIX Fix bottom' is in the graveyard
     AKAM:   2x setup found, but it needed a stop wider than your 0.5% cap
-    AKAM:   1x setup found, but skipped: strategy 'break-and-back' is retired (it kept losing)
-    MCHP:   2x setup found, but it needed a stop wider than your 0.5% cap
+    AKAM:   2x setup found, but skipped: strategy 'break-and-back' is retired (it kept losing)
+    MCHP:   4x setup found, but it needed a stop wider than your 0.5% cap
     MCHP:   2x setup found, but skipped: strategy 'Bollinger + RSI (ChartArt)' is retired (it kept losing)
-    MCHP:   1x setup found, but skipped: strategy 'WaveTrend (LazyBear)' is in the graveyard
+    MCHP:   2x setup found, but skipped: strategy 'WaveTrend (LazyBear)' is in the graveyard
     MCHP:   1x setup found, but skipped: strategy 'flag breakout' is in the graveyard
+    MCHP:   1x setup found, but skipped: strategy 'break-and-back' is retired (it kept losing)
     ORCL:   5x setup found, but an unfilled gap sat in the way (ceiling)
     ORCL:   2x setup found, but it needed a stop wider than your 0.5% cap
     ORCL:   1x setup found, but skipped: strategy 'Bollinger + RSI (ChartArt)' is retired (it kept losing)
-    DELL:  16x setup found, but it went against the daily trend
+    ORCL:   1x setup found, but skipped: strategy 'flag breakout' is in the graveyard
+    DELL:  17x setup found, but it went against the daily trend
     DELL:   1x setup found, but skipped: strategy 'WaveTrend (LazyBear)' is in the graveyard
     DELL:   1x setup found, but skipped: strategy 'Bollinger + RSI (ChartArt)' is retired (it kept losing)
     PANW:   2x setup found, but it needed a stop wider than your 0.5% cap
     PANW:   1x setup found, but it went against the daily trend
-    BE:   8x setup found, but it needed a stop wider than your 0.5% cap
+    BE:   9x setup found, but it needed a stop wider than your 0.5% cap
     MRVL:   3x setup found, but it went against the daily trend
     CRWD:   2x setup found, but it went against the daily trend
     CRWD:   2x setup found, but it needed a stop wider than your 0.5% cap
+    CRWD:   2x setup found, but skipped: strategy 'RSI-2 dip buy' is retired (it kept losing)
     CRWD:   1x setup found, but skipped: strategy 'flag breakout' is in the graveyard
     CRWD:   1x setup found, but skipped: strategy 'inside-bar breakout' is retired (it kept losing)
-    CRWD:   1x setup found, but skipped: strategy 'RSI-2 dip buy' is retired (it kept losing)
     FFIV:   4x setup found, but it needed a stop wider than your 0.5% cap
     FFIV:   3x setup found, but it went against the daily trend
     FFIV:   1x setup found, but skipped: strategy 'Williams VIX Fix bottom' is in the graveyard
@@ -131,24 +143,27 @@ LIVE PAPER TRADING (real prices, pretend money)
     LRCX:   1x setup found, but skipped: strategy 'WaveTrend (LazyBear)' is in the graveyard
     STX:   1x setup found, but it needed a stop wider than your 0.5% cap
     STX:   1x setup found, but skipped: strategy 'Williams VIX Fix bottom' is in the graveyard
-    CDNS:   2x setup found, but it went against the daily trend
+    CDNS:   4x setup found, but it went against the daily trend
     CDNS:   1x setup found, but skipped: strategy 'WaveTrend (LazyBear)' is in the graveyard
     CDNS:   1x setup found, but skipped: strategy 'Bollinger + RSI (ChartArt)' is retired (it kept losing)
     CDNS:   1x setup found, but skipped: strategy 'RSI-2 dip buy' is retired (it kept losing)
+    CHTR:   3x setup found, but it went against the daily trend
     CHTR:   3x setup found, but it needed a stop wider than your 0.5% cap
-    CHTR:   2x setup found, but it went against the daily trend
     CHTR:   1x setup found, but skipped: strategy 'inside-bar breakout' is retired (it kept losing)
     CHTR:   1x setup found, but skipped: strategy 'channel breakout (Turtle)' is in the graveyard
+    FICO:   3x setup found, but it went against the daily trend
     FICO:   2x setup found, but it needed a stop wider than your 0.5% cap
-    FICO:   2x setup found, but it went against the daily trend
-    ACN:   3x setup found, but skipped: strategy 'gap fade' is in the graveyard
+    FICO:   1x setup found, but skipped: strategy 'inside-bar breakout' is retired (it kept losing)
+    ACN:   5x setup found, but skipped: strategy 'gap fade' is in the graveyard
     ACN:   2x setup found, but an unfilled gap sat in the way (ceiling)
     ACN:   1x setup found, but skipped: strategy 'Bollinger + RSI (ChartArt)' is retired (it kept losing)
-    GC=F:   4x setup found, but it went against the daily trend
+    ACN:   1x setup found, but skipped: strategy 'inside-bar breakout' is retired (it kept losing)
+    GC=F:   7x setup found, but it went against the daily trend
     GC=F:   3x setup found, but skipped: strategy 'WaveTrend (LazyBear)' is in the graveyard
     GC=F:   2x setup found, but skipped: strategy 'Bollinger + RSI (ChartArt)' is retired (it kept losing)
     TSLA:   3x setup found, but it went against the daily trend
     TSLA:   2x setup found, but skipped: strategy 'break-and-back' is retired (it kept losing)
+    TSLA:   1x setup found, but skipped: strategy 'Williams VIX Fix bottom' is in the graveyard
     AMAT:   4x setup found, but it went against the daily trend
     AMAT:   1x setup found, but skipped: strategy 'WaveTrend (LazyBear)' is in the graveyard
     AMAT:   1x setup found, but skipped: strategy 'inside-bar breakout' is retired (it kept losing)
@@ -158,7 +173,9 @@ LIVE PAPER TRADING (real prices, pretend money)
     RDDT:   4x setup found, but it needed a stop wider than your 0.5% cap
     RDDT:   2x setup found, but skipped: strategy 'break-and-back' is retired (it kept losing)
     RDDT:   1x setup found, but skipped: strategy 'trend pullback (Holy Grail)' is retired (it kept losing)
-    KLAC:   6x setup found, but it went against the daily trend
+    RDDT:   1x setup found, but skipped: strategy 'Williams VIX Fix bottom' is in the graveyard
+    RDDT:   1x setup found, but skipped: strategy 'Squeeze Momentum (LazyBear)' is retired (it kept losing)
+    KLAC:   7x setup found, but it went against the daily trend
     CIEN:   3x setup found, but it went against the daily trend
     CIEN:   1x setup found, but it needed a stop wider than your 0.5% cap
     WDC:   3x setup found, but it needed a stop wider than your 0.5% cap
@@ -169,30 +186,30 @@ DAILY SCORECARD (win rate, and average result per trade in R; the 5-day trend sh
    *2026-12-21:    1 trades  won   0%  avg -0.79R   | 5-day: won 0%, avg -0.79R
    *2026-12-22:   29 trades  won  48%  avg +0.01R   | 5-day: won 47%, avg -0.02R
     2026-12-23:   25 trades  won  48%  avg -0.13R   | 5-day: won 47%, avg -0.07R
-    2026-12-24:    3 trades  won  33%  avg -0.14R   | 5-day: won 47%, avg -0.07R
+    2026-12-24:    4 trades  won  50%  avg +0.26R   | 5-day: won 47%, avg -0.05R
   Practice account (every setup, live prices):
    *2026-12-22:  114 trades  won  45%  avg -0.06R   | 5-day: won 45%, avg -0.06R
     2026-12-23:  188 trades  won  40%  avg -0.19R   | 5-day: won 42%, avg -0.14R
-    2026-12-24:   67 trades  won  31%  avg -0.33R   | 5-day: won 40%, avg -0.18R
+    2026-12-24:   76 trades  won  38%  avg -0.24R   | 5-day: won 41%, avg -0.16R
   Practice wider-stop trial (since 2026-12-23: stops up to 0.75%, target 1.5%):
-    stop 0.5% or less:  225 trades  won  36%  avg -0.26R
-    stop over 0.5%   :   30 trades  won  47%  avg -0.01R
+    stop 0.5% or less:  230 trades  won  38%  avg -0.24R
+    stop over 0.5%   :   34 trades  won  50%  avg +0.03R
   Older trades without the exit cost (3000): avg -0.037R as recorded, -0.077R with the exit cost added (left as recorded in the files).
 
 STUDYING PAST CHARTS: 514 stocks studied so far
 
-LEARNING REPORT - 14121 trades studied
+LEARNING REPORT - 14128 trades studied
 
-Why the 7861 losing trades lost (a trade can have several reasons):
-  6713x  lower-quality B-setup (no extra confluence)
-  4484x  the overall market was in a downtrend / high-risk mode
+Why the 7864 losing trades lost (a trade can have several reasons):
+  6716x  lower-quality B-setup (no extra confluence)
+  4487x  the overall market was in a downtrend / high-risk mode
   3014x  entry was far from the level, so the stop had to sit far away
-  1604x  went nowhere and was closed by the time stop: setup had no momentum
+  1607x  went nowhere and was closed by the time stop: setup had no momentum
   1530x  entered late in the day with little time to work
-  1349x  entered in the first 30 minutes, when moves are erratic
+  1352x  entered in the first 30 minutes, when moves are erratic
   1231x  was up at least half the risk, then reversed to the stop: should have locked gains sooner
   1082x  stopped out within 2 bars: entry too early or stop inside normal noise
-  521x  bought after the move was already stretched (RSI above 65)
+  522x  bought after the move was already stretched (RSI above 65)
   127x  ordinary loss - setup just did not work
    20x  news was negative or high-impact when it entered
 
@@ -231,7 +248,7 @@ Strategy book (ideas from other traders, tested on practice charts):
       from Larry Connors, 'Short Term Trading Strategies That Work': short sharp dips inside an uptrend tend to bounce
   Bollinger squeeze breakout     graveyard     80 trades  won 35%  avg -0.19R  | works on 25% of 8 stocks | new days: 1 trades -0.03R
       from John Bollinger, 'Bollinger on Bollinger Bands': quiet periods are followed by big moves; trade the break out of the squeeze
-  channel breakout (Turtle)      graveyard    336 trades  won 44%  avg -0.16R  | works on 34% of 44 stocks | new days: 18 trades -0.62R
+  channel breakout (Turtle)      graveyard    337 trades  won 44%  avg -0.16R  | works on 34% of 44 stocks | new days: 19 trades -0.59R
       from Richard Dennis and the Turtle Traders (Donchian channels): new highs on heavy volume tend to keep going
   gap fade                       graveyard    107 trades  won 34%  avg -0.24R  | works on 31% of 16 stocks | new days: 8 trades -0.54R
       from classic gap-fill trading (e.g. Linda Raschke, Mark Fisher): a gap that cannot extend in the first half hour often fills back
@@ -239,15 +256,15 @@ Strategy book (ideas from other traders, tested on practice charts):
       from price-action trading (Al Brooks, Nial Fuller): a pause bar inside the bar before it, then a break in the trend direction
   MACD trend cross               retired      839 trades  won 44%  avg -0.07R  | works on 46% of 110 stocks | new days: 59 trades -0.11R
       from Gerald Appel, MACD: momentum turning back in the direction of the trend
-  SuperTrend flip                retired     1073 trades  won 44%  avg -0.09R  | works on 36% of 144 stocks | new days: 72 trades -0.25R
+  SuperTrend flip                retired     1074 trades  won 45%  avg -0.09R  | works on 36% of 144 stocks | new days: 73 trades -0.23R
       from TradingView: SuperTrend by KivancOzbilgic: an ATR trailing line; trade when it flips from red to green or back
   Squeeze Momentum (LazyBear)    retired      702 trades  won 44%  avg -0.10R  | works on 40% of 77 stocks | new days: 46 trades -0.15R
       from TradingView: Squeeze Momentum Indicator by LazyBear (John Carter's TTM Squeeze): trade the first bar a volatility squeeze releases, in the momentum direction
-  WaveTrend (LazyBear)           graveyard    114 trades  won 39%  avg -0.17R  | works on 21% of 19 stocks | new days: 15 trades -0.07R
+  WaveTrend (LazyBear)           graveyard    116 trades  won 38%  avg -0.17R  | works on 21% of 19 stocks | new days: 17 trades -0.10R
       from TradingView: WaveTrend Oscillator by LazyBear: buy the cross up out of oversold, sell the cross down out of overbought
-  Williams VIX Fix bottom        graveyard    127 trades  won 46%  avg -0.01R  | works on 36% of 14 stocks | new days: 35 trades +0.38R
+  Williams VIX Fix bottom        graveyard    128 trades  won 46%  avg +0.01R  | works on 36% of 14 stocks | new days: 36 trades +0.41R
       from TradingView: CM_Williams_Vix_Fix by ChrisMoody (Larry Williams): a fear spike marks a likely low; buy when it fades
-  Bollinger + RSI (ChartArt)     retired     1569 trades  won 46%  avg -0.06R  | works on 48% of 211 stocks | new days: 85 trades -0.34R
+  Bollinger + RSI (ChartArt)     retired     1571 trades  won 46%  avg -0.06R  | works on 48% of 212 stocks | new days: 87 trades -0.31R
       from TradingView: Bollinger + RSI Double Strategy by ChartArt: buy back inside the lower band when RSI is oversold, and the mirror for shorts
   flag breakout                  graveyard    392 trades  won 41%  avg -0.15R  | works on 41% of 49 stocks | new days: 33 trades -0.25R
       from classic chart pattern (Gareth Soloway, Thomas Bulkowski's Encyclopedia of Chart Patterns): after a sharp move and a tight pause, trade the break out of the flag
