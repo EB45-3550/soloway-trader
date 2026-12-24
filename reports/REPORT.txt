@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Thursday December 24, 2026 01:11 New York time
+SOLOWAY TRADER REPORT - Thursday December 24, 2026 01:32 New York time
 ======================================================================
 Long price history (massive): 255 stocks, years 2016-2026, prices from 2016-12-27, 0.78 GB on disk.
 
@@ -10,18 +10,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-22: 29 trades, 14 won, P&L -11.26
     2026-12-23: 25 trades, 12 won, P&L -9.07
   Latest activity:
-    [2026-12-24 00:36] 10-year strategy test: JNJ done (46 stocks so far).
-    [2026-12-24 00:36] 10-year strategy test: replaying MA...
-    [2026-12-24 00:43] 10-year strategy test: MA done (47 stocks so far).
-    [2026-12-24 00:43] 10-year strategy test: replaying IBM...
-    [2026-12-24 00:50] 10-year strategy test: IBM done (48 stocks so far).
-    [2026-12-24 00:50] Report sent to GitHub.
-    [2026-12-24 00:50] 10-year strategy test: replaying ADI...
     [2026-12-24 00:57] 10-year strategy test: ADI done (49 stocks so far).
     [2026-12-24 00:57] 10-year strategy test: replaying KO...
     [2026-12-24 01:04] 10-year strategy test: KO done (50 stocks so far).
     [2026-12-24 01:04] 10-year strategy test: replaying CAT...
     [2026-12-24 01:11] 10-year strategy test: CAT done (51 stocks so far).
+    [2026-12-24 01:11] Report sent to GitHub.
+    [2026-12-24 01:11] 10-year strategy test: replaying GS...
+    [2026-12-24 01:18] 10-year strategy test: GS done (52 stocks so far).
+    [2026-12-24 01:18] 10-year strategy test: replaying QCOM...
+    [2026-12-24 01:25] 10-year strategy test: QCOM done (53 stocks so far).
+    [2026-12-24 01:25] 10-year strategy test: replaying COHR...
+    [2026-12-24 01:32] 10-year strategy test: COHR done (54 stocks so far).
   Setups seen but passed over on 2026-12-23 (count of 5-minute checks):
     SPY:   3x setup found, but it went against the daily trend
     QQQ:   3x setup found, but an unfilled gap sat in the way (ceiling)
