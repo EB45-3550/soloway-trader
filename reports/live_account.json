@@ -1,5 +1,5 @@
 {
-  "cash": 96365.21825209612,
+  "cash": 97568.4057835882,
   "positions": {
     "SMCI": {
       "ticker": "SMCI",
@@ -11,13 +11,13 @@
       "initial_stop": 28.30910715324783,
       "target": 27.88658316588593,
       "shares": 44,
-      "bars_held": 3,
+      "bars_held": 6,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": false,
-      "last_bar": "2026-12-24 10:20",
+      "last_bar": "2026-12-24 10:35",
       "mfe_R": 0.9817085534833484,
-      "mae_R": 0.06271883283997472,
+      "mae_R": 0.8998370929757323,
       "ctx": {
         "ticker": "SMCI",
         "setup": "Bollinger + RSI (ChartArt)",
@@ -49,13 +49,13 @@
       "initial_stop": 393.74054693811036,
       "target": 399.6763340778808,
       "shares": 3,
-      "bars_held": 2,
+      "bars_held": 5,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": true,
-      "last_bar": "2026-12-24 10:20",
+      "last_bar": "2026-12-24 10:35",
       "mfe_R": 0.26830006002540846,
-      "mae_R": 0.4630221383913101,
+      "mae_R": 0.6464889221130621,
       "ctx": {
         "ticker": "TSLA",
         "setup": "break-and-back",
@@ -72,44 +72,6 @@
         "last30": "flat",
         "volume": "light",
         "gap": "gap with the trade",
-        "day_move": "day flat",
-        "weekday": "Thursday",
-        "acct": "main"
-      }
-    },
-    "HPE": {
-      "ticker": "HPE",
-      "setup": "Bollinger + RSI (ChartArt)",
-      "side": "short",
-      "entry_date": "2026-12-24 10:15",
-      "entry": 50.39491777954102,
-      "stop": 50.64689236843872,
-      "initial_stop": 50.64689236843872,
-      "target": 49.89096860174561,
-      "shares": 24,
-      "bars_held": 2,
-      "partial_done": false,
-      "realized": 0.0,
-      "a_setup": false,
-      "last_bar": "2026-12-24 10:20",
-      "mfe_R": 0.0,
-      "mae_R": 0.7345345906638643,
-      "ctx": {
-        "ticker": "HPE",
-        "setup": "Bollinger + RSI (ChartArt)",
-        "side": "short",
-        "a_setup": false,
-        "time": "10:10",
-        "bias": "range",
-        "rsi": 70.8,
-        "market": "normal",
-        "news": "high-impact",
-        "stop_pct": 0.5,
-        "dist_atr": 0.41,
-        "swing": "wild",
-        "last30": "flat",
-        "volume": "normal",
-        "gap": "gap against the trade",
         "day_move": "day flat",
         "weekday": "Thursday",
         "acct": "main"
@@ -155,7 +117,8 @@
     "strikes": {
       "2026-12-21": 1,
       "2026-12-22": 15,
-      "2026-12-23": 13
+      "2026-12-23": 13,
+      "2026-12-24": 1
     },
     "streak": {
       "overnight range breakout (gold)": [
@@ -180,7 +143,7 @@
       ],
       "Bollinger + RSI (ChartArt)": [
         "2026-12",
-        0
+        1
       ],
       "RSI-2 dip buy": [
         "2026-12",
@@ -2515,6 +2478,49 @@
       },
       "exit_cost": true,
       "why_lost": []
+    },
+    {
+      "ticker": "HPE",
+      "setup": "Bollinger + RSI (ChartArt)",
+      "side": "short",
+      "entry_date": "2026-12-24 10:15",
+      "entry": 50.39,
+      "exit_date": "2026-12-24 10:25",
+      "exit": 50.66,
+      "shares": 24,
+      "pnl": -6.29,
+      "R": -1.04,
+      "exit_reason": "stop",
+      "a_setup": false,
+      "bars_held": 3,
+      "mfe_R": 0.0,
+      "mae_R": 1.27,
+      "ctx": {
+        "ticker": "HPE",
+        "setup": "Bollinger + RSI (ChartArt)",
+        "side": "short",
+        "a_setup": false,
+        "time": "10:10",
+        "bias": "range",
+        "rsi": 70.8,
+        "market": "normal",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 0.41,
+        "swing": "wild",
+        "last30": "flat",
+        "volume": "normal",
+        "gap": "gap against the trade",
+        "day_move": "day flat",
+        "weekday": "Thursday",
+        "acct": "main"
+      },
+      "exit_cost": true,
+      "why_lost": [
+        "news_headwind",
+        "opening_chop",
+        "b_setup"
+      ]
     }
   ],
   "deposits": [
