@@ -1,5 +1,5 @@
 {
-  "cash": 97568.4057835882,
+  "cash": 98236.05690858103,
   "positions": {
     "SMCI": {
       "ticker": "SMCI",
@@ -7,16 +7,16 @@
       "side": "short",
       "entry_date": "2026-12-24 10:10",
       "entry": 28.168265824127197,
-      "stop": 28.30910715324783,
+      "stop": 28.168265824127197,
       "initial_stop": 28.30910715324783,
       "target": 27.88658316588593,
-      "shares": 44,
-      "bars_held": 6,
-      "partial_done": false,
-      "realized": 0.0,
+      "shares": 22,
+      "bars_held": 10,
+      "partial_done": true,
+      "realized": 2.975188572875922,
       "a_setup": false,
-      "last_bar": "2026-12-24 10:35",
-      "mfe_R": 0.9817085534833484,
+      "last_bar": "2026-12-24 10:55",
+      "mfe_R": 1.9047406558280109,
       "mae_R": 0.8998370929757323,
       "ctx": {
         "ticker": "SMCI",
@@ -39,35 +39,35 @@
         "acct": "main"
       }
     },
-    "TSLA": {
-      "ticker": "TSLA",
-      "setup": "break-and-back",
-      "side": "long",
-      "entry_date": "2026-12-24 10:15",
-      "entry": 395.7191426513672,
-      "stop": 393.74054693811036,
-      "initial_stop": 393.74054693811036,
-      "target": 399.6763340778808,
-      "shares": 3,
-      "bars_held": 5,
+    "MRVL": {
+      "ticker": "MRVL",
+      "setup": "SuperTrend flip",
+      "side": "short",
+      "entry_date": "2026-12-24 10:50",
+      "entry": 162.28732974243164,
+      "stop": 163.09876639114378,
+      "initial_stop": 163.09876639114378,
+      "target": 160.66445644500735,
+      "shares": 7,
+      "bars_held": 2,
       "partial_done": false,
       "realized": 0.0,
-      "a_setup": true,
-      "last_bar": "2026-12-24 10:35",
-      "mfe_R": 0.26830006002540846,
-      "mae_R": 0.6464889221130621,
+      "a_setup": false,
+      "last_bar": "2026-12-24 10:55",
+      "mfe_R": 0.598485372651888,
+      "mae_R": 0.2497739670177546,
       "ctx": {
-        "ticker": "TSLA",
-        "setup": "break-and-back",
-        "side": "long",
-        "a_setup": true,
-        "time": "10:10",
-        "bias": "up",
-        "rsi": 57.7,
+        "ticker": "MRVL",
+        "setup": "SuperTrend flip",
+        "side": "short",
+        "a_setup": false,
+        "time": "10:45",
+        "bias": "down",
+        "rsi": 46.7,
         "market": "normal",
         "news": "high-impact",
         "stop_pct": 0.5,
-        "dist_atr": 0.74,
+        "dist_atr": 3.04,
         "swing": "wild",
         "last30": "flat",
         "volume": "light",
@@ -111,14 +111,15 @@
     "COHR": 2,
     "RDDT": 5,
     "SMCI": 44,
-    "HPE": 24
+    "HPE": 24,
+    "MRVL": 7
   },
   "discipline": {
     "strikes": {
       "2026-12-21": 1,
       "2026-12-22": 15,
       "2026-12-23": 13,
-      "2026-12-24": 1
+      "2026-12-24": 2
     },
     "streak": {
       "overnight range breakout (gold)": [
@@ -127,7 +128,7 @@
       ],
       "break-and-back": [
         "2026-12",
-        0
+        1
       ],
       "double-top": [
         "2026-12",
@@ -178,7 +179,7 @@
       "2026-12-21": 0.007266146577636573,
       "2026-12-22": 0.12474476926201497,
       "2026-12-23": 0.0644374827438353,
-      "2026-12-24": 0.024346917760072063
+      "2026-12-24": 0.030027018233648547
     }
   },
   "closed": [
@@ -2520,6 +2521,48 @@
         "news_headwind",
         "opening_chop",
         "b_setup"
+      ]
+    },
+    {
+      "ticker": "TSLA",
+      "setup": "break-and-back",
+      "side": "long",
+      "entry_date": "2026-12-24 10:15",
+      "entry": 395.72,
+      "exit_date": "2026-12-24 10:55",
+      "exit": 393.66,
+      "shares": 3,
+      "pnl": -6.17,
+      "R": -1.04,
+      "exit_reason": "stop",
+      "a_setup": true,
+      "bars_held": 9,
+      "mfe_R": 0.27,
+      "mae_R": 1.36,
+      "ctx": {
+        "ticker": "TSLA",
+        "setup": "break-and-back",
+        "side": "long",
+        "a_setup": true,
+        "time": "10:10",
+        "bias": "up",
+        "rsi": 57.7,
+        "market": "normal",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 0.74,
+        "swing": "wild",
+        "last30": "flat",
+        "volume": "light",
+        "gap": "gap with the trade",
+        "day_move": "day flat",
+        "weekday": "Thursday",
+        "acct": "main"
+      },
+      "exit_cost": true,
+      "why_lost": [
+        "news_headwind",
+        "opening_chop"
       ]
     }
   ],
