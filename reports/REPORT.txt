@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Friday December 25, 2026 13:28 New York time
+SOLOWAY TRADER REPORT - Friday December 25, 2026 13:47 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,18 +11,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-25 13:07] Win-rate search: CRWD done (26 of 100 stocks).
-    [2026-12-25 13:07] Win-rate search: replaying WMT...
-    [2026-12-25 13:11] Win-rate search: WMT done (27 of 100 stocks).
-    [2026-12-25 13:11] Report sent to GitHub.
-    [2026-12-25 13:11] Win-rate search: replaying BE...
-    [2026-12-25 13:15] Win-rate search: BE done (28 of 100 stocks).
-    [2026-12-25 13:15] Win-rate search: replaying V...
-    [2026-12-25 13:19] Win-rate search: V done (29 of 100 stocks).
-    [2026-12-25 13:19] Win-rate search: replaying JPM...
-    [2026-12-25 13:24] Win-rate search: JPM done (30 of 100 stocks).
-    [2026-12-25 13:24] Win-rate search: replaying COST...
     [2026-12-25 13:28] Win-rate search: COST done (31 of 100 stocks).
+    [2026-12-25 13:28] Report sent to GitHub.
+    [2026-12-25 13:28] Win-rate search: replaying MRNA...
+    [2026-12-25 13:32] Win-rate search: MRNA done (32 of 100 stocks).
+    [2026-12-25 13:32] Win-rate search: replaying APP...
+    [2026-12-25 13:35] Win-rate search: APP done (33 of 100 stocks).
+    [2026-12-25 13:35] Win-rate search: replaying LRCX...
+    [2026-12-25 13:39] Win-rate search: LRCX done (34 of 100 stocks).
+    [2026-12-25 13:39] Win-rate search: replaying DELL...
+    [2026-12-25 13:43] Win-rate search: DELL done (35 of 100 stocks).
+    [2026-12-25 13:43] Win-rate search: replaying AMAT...
+    [2026-12-25 13:47] Win-rate search: AMAT done (36 of 100 stocks).
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
