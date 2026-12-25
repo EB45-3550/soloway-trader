@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Thursday December 24, 2026 23:40 New York time
+SOLOWAY TRADER REPORT - Friday December 25, 2026 00:02 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,18 +11,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-24 23:05] 10-year strategy test: LYV done (200 stocks so far).
-    [2026-12-24 23:05] 10-year strategy test: replaying PYPL...
-    [2026-12-24 23:12] 10-year strategy test: PYPL done (201 stocks so far).
-    [2026-12-24 23:12] 10-year strategy test: replaying DUK...
-    [2026-12-24 23:19] 10-year strategy test: DUK done (202 stocks so far).
-    [2026-12-24 23:19] Report sent to GitHub.
-    [2026-12-24 23:19] 10-year strategy test: replaying COR...
-    [2026-12-24 23:26] 10-year strategy test: COR done (203 stocks so far).
-    [2026-12-24 23:26] 10-year strategy test: replaying CTAS...
     [2026-12-24 23:33] 10-year strategy test: CTAS done (204 stocks so far).
     [2026-12-24 23:33] 10-year strategy test: replaying KDP...
     [2026-12-24 23:40] 10-year strategy test: KDP done (205 stocks so far).
+    [2026-12-24 23:40] Report sent to GitHub.
+    [2026-12-24 23:40] 10-year strategy test: replaying MRSH...
+    [2026-12-24 23:41] 10-year strategy test: MRSH done (206 stocks so far).
+    [2026-12-24 23:41] 10-year strategy test: replaying PLD...
+    [2026-12-24 23:48] 10-year strategy test: PLD done (207 stocks so far).
+    [2026-12-24 23:48] 10-year strategy test: replaying MNST...
+    [2026-12-24 23:55] 10-year strategy test: MNST done (208 stocks so far).
+    [2026-12-24 23:55] 10-year strategy test: replaying EMR...
+    [2026-12-25 00:02] 10-year strategy test: EMR done (209 stocks so far).
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
