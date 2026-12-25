@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Friday December 25, 2026 18:30 New York time
+SOLOWAY TRADER REPORT - Friday December 25, 2026 18:47 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,18 +11,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-25 18:08] Evening test: every strategy over the long price history (summary so far)...
-    [2026-12-25 18:08] Win-rate search: replaying LITE...
-    [2026-12-25 18:13] Win-rate search: LITE done (40 of 100 stocks).
-    [2026-12-25 18:13] Report sent to GitHub.
-    [2026-12-25 18:13] Win-rate search: replaying BAC...
-    [2026-12-25 18:17] Win-rate search: BAC done (41 of 100 stocks).
-    [2026-12-25 18:17] Win-rate search: replaying WDC...
-    [2026-12-25 18:22] Win-rate search: WDC done (42 of 100 stocks).
-    [2026-12-25 18:22] Win-rate search: replaying TXN...
     [2026-12-25 18:26] Win-rate search: TXN done (43 of 100 stocks).
     [2026-12-25 18:26] Win-rate search: replaying STX...
     [2026-12-25 18:30] Win-rate search: STX done (44 of 100 stocks).
+    [2026-12-25 18:30] Report sent to GitHub.
+    [2026-12-25 18:30] Win-rate search: replaying UNH...
+    [2026-12-25 18:35] Win-rate search: UNH done (45 of 100 stocks).
+    [2026-12-25 18:35] Win-rate search: replaying JNJ...
+    [2026-12-25 18:39] Win-rate search: JNJ done (46 of 100 stocks).
+    [2026-12-25 18:39] Win-rate search: replaying IBM...
+    [2026-12-25 18:43] Win-rate search: IBM done (47 of 100 stocks).
+    [2026-12-25 18:43] Win-rate search: replaying MA...
+    [2026-12-25 18:47] Win-rate search: MA done (48 of 100 stocks).
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
