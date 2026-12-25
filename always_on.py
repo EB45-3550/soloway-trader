@@ -189,6 +189,16 @@ def history_batch(cfg, demo: bool, batch_size: int = 4) -> int:
     if not history.learning_allowed(cfg):
         # e.g. Massive's terms: no learning from it - use the spare time to replay every strategy
         # over the long history instead (results only, never fed to the learner)
+        import winrate                        # Erik's 70% win-rate question first (2026-12-25)
+        wtodo = [t for t in winrate.todo(cfg, have) if t not in winrate.done()]
+        if wtodo:
+            t = wtodo[0]
+            dashboard.write_status("studying", f"Win-rate search over the long history: {t}")
+            log(f"Win-rate search: replaying {t}...")
+            ok = winrate.study_stock(t, cfg, history.load, should_stop=lambda: market_open(datetime.now(ET)))
+            if ok:
+                log(f"Win-rate search: {t} done ({len(winrate.done())} of {winrate.STOCKS} stocks).")
+            return 1 if ok else 0
         import book_long
         todo = [t for t in history.wanted(cfg) if t in have and t not in book_long.done()]
         if not todo:
@@ -652,6 +662,7 @@ YARDSTICKS = [   # (module, report name, what it is) - in the order they run eac
     ("confirm", "confirm.txt", "two-close breakout test (Gareth Soloway video idea)"),
     ("range_filter", "range_filter.txt", "daily-range target filter (video idea)"),
     ("value_area", "value_area.txt", "outside-value day test (video idea, long price history)"),
+    ("winrate", "winrate.txt", "win-rate search: stops and targets for Erik's 70% goal"),
     ("book_long", "book_long.txt", "every strategy over the long price history (summary so far)"),
 ]
 
