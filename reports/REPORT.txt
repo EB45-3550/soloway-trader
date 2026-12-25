@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Thursday December 24, 2026 18:56 New York time
+SOLOWAY TRADER REPORT - Thursday December 24, 2026 19:19 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,18 +11,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-24 18:21] 10-year strategy test: HCA done (159 stocks so far).
-    [2026-12-24 18:21] 10-year strategy test: replaying PGR...
-    [2026-12-24 18:28] 10-year strategy test: PGR done (160 stocks so far).
-    [2026-12-24 18:28] 10-year strategy test: replaying ROST...
-    [2026-12-24 18:35] 10-year strategy test: ROST done (161 stocks so far).
-    [2026-12-24 18:35] Report sent to GitHub.
-    [2026-12-24 18:35] 10-year strategy test: replaying CME...
     [2026-12-24 18:42] 10-year strategy test: CME done (162 stocks so far).
     [2026-12-24 18:42] 10-year strategy test: replaying TRV...
     [2026-12-24 18:49] 10-year strategy test: TRV done (163 stocks so far).
     [2026-12-24 18:49] 10-year strategy test: replaying MO...
     [2026-12-24 18:56] 10-year strategy test: MO done (164 stocks so far).
+    [2026-12-24 18:56] Report sent to GitHub.
+    [2026-12-24 18:56] 10-year strategy test: replaying HON...
+    [2026-12-24 19:04] 10-year strategy test: HON done (165 stocks so far).
+    [2026-12-24 19:04] 10-year strategy test: replaying JCI...
+    [2026-12-24 19:11] 10-year strategy test: JCI done (166 stocks so far).
+    [2026-12-24 19:11] 10-year strategy test: replaying VST...
+    [2026-12-24 19:19] 10-year strategy test: VST done (167 stocks so far).
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
