@@ -1,4 +1,4 @@
-TWO-CLOSE BREAKOUT TEST (2026-12-24 18:04)  - measuring only, from Gareth Soloway's live video
+TWO-CLOSE BREAKOUT TEST (2026-12-25 18:05)  - measuring only, from Gareth Soloway's live video
 A = enter on the first close past the level (as now). B = enter only if the next 5-minute bar also closes past it.
 67 of 255 stocks, about 59 days of 5-minute bars; costs 0.030% each way; out by 15:50.
 Prediction written before the first run: no real difference (average R within about 0.05R, luck chance above 1%), because waiting a bar enters later, nearer the target.
