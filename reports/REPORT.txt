@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Friday December 25, 2026 02:45 New York time
+SOLOWAY TRADER REPORT - Friday December 25, 2026 03:06 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,18 +11,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-25 02:15] 10-year strategy test: CARR done (226 stocks so far).
-    [2026-12-25 02:15] 10-year strategy test: replaying WM...
-    [2026-12-25 02:22] 10-year strategy test: WM done (227 stocks so far).
-    [2026-12-25 02:23] 10-year strategy test: replaying TRGP...
-    [2026-12-25 02:30] 10-year strategy test: TRGP done (228 stocks so far).
-    [2026-12-25 02:30] Report sent to GitHub.
-    [2026-12-25 02:30] 10-year strategy test: replaying DAL...
     [2026-12-25 02:37] 10-year strategy test: DAL done (229 stocks so far).
     [2026-12-25 02:37] 10-year strategy test: replaying FLEX...
     [2026-12-25 02:44] 10-year strategy test: FLEX done (230 stocks so far).
     [2026-12-25 02:44] 10-year strategy test: replaying BNY...
     [2026-12-25 02:45] 10-year strategy test: BNY done (231 stocks so far).
+    [2026-12-25 02:45] Report sent to GitHub.
+    [2026-12-25 02:45] 10-year strategy test: replaying TEL...
+    [2026-12-25 02:52] 10-year strategy test: TEL done (232 stocks so far).
+    [2026-12-25 02:52] 10-year strategy test: replaying KEYS...
+    [2026-12-25 02:59] 10-year strategy test: KEYS done (233 stocks so far).
+    [2026-12-25 02:59] 10-year strategy test: replaying KMI...
+    [2026-12-25 03:06] 10-year strategy test: KMI done (234 stocks so far).
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
