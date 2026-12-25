@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Thursday December 24, 2026 22:36 New York time
+SOLOWAY TRADER REPORT - Thursday December 24, 2026 22:58 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,18 +11,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-24 22:01] 10-year strategy test: SO done (191 stocks so far).
-    [2026-12-24 22:01] 10-year strategy test: replaying CSX...
-    [2026-12-24 22:08] 10-year strategy test: CSX done (192 stocks so far).
-    [2026-12-24 22:08] 10-year strategy test: replaying PH...
-    [2026-12-24 22:15] 10-year strategy test: PH done (193 stocks so far).
-    [2026-12-24 22:15] Report sent to GitHub.
-    [2026-12-24 22:15] 10-year strategy test: replaying AMT...
     [2026-12-24 22:22] 10-year strategy test: AMT done (194 stocks so far).
     [2026-12-24 22:22] 10-year strategy test: replaying HUM...
     [2026-12-24 22:29] 10-year strategy test: HUM done (195 stocks so far).
     [2026-12-24 22:29] 10-year strategy test: replaying DVN...
     [2026-12-24 22:36] 10-year strategy test: DVN done (196 stocks so far).
+    [2026-12-24 22:36] Report sent to GitHub.
+    [2026-12-24 22:36] 10-year strategy test: replaying CL...
+    [2026-12-24 22:43] 10-year strategy test: CL done (197 stocks so far).
+    [2026-12-24 22:43] 10-year strategy test: replaying BX...
+    [2026-12-24 22:51] 10-year strategy test: BX done (198 stocks so far).
+    [2026-12-24 22:51] 10-year strategy test: replaying UPS...
+    [2026-12-24 22:58] 10-year strategy test: UPS done (199 stocks so far).
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
