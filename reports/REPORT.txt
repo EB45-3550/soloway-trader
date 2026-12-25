@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Friday December 25, 2026 00:23 New York time
+SOLOWAY TRADER REPORT - Friday December 25, 2026 00:44 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,18 +11,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-25 00:16] Studied WEC (1 days), WFC (1 days), WELL (1 days), WST (1 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14243
-    [2026-12-25 00:16] Studied WDC (1 days), WY (1 days), WSM (1 days), WMB (1 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14243
-    [2026-12-24 10:00] PRACTICE WYNN: test trade at quarter size for retired strategy 'Bollinger + RSI (ChartArt)'
-    [2026-12-24 10:00] PRACTICE WYNN: SELL SHORT 9 @ 80.31 (Bollinger + RSI (ChartArt))  stop 80.71 (-0.50%)  target 79.51 (+1.00%)  max loss $3.61 = 0.01% of accou
-    [2026-12-24 10:50] PRACTICE WYNN: why it lost: was up at least half the risk, then reversed to the stop: should have locked gains sooner; the overall market was
-    [2026-12-24 10:50] PRACTICE WYNN: stop - sold 9 @ 80.71  P&L -3.76
-    [2026-12-24 12:55] PRACTICE === Day 2026-12-24 done: 1 trades, P&L -3.76, account $24,996.24 ===
     [2026-12-25 00:16] Studied WTW (1 days), WDAY (1 days), WYNN (1 days), XEL (1 days): 1 practice trades, 0 won, P&L -3.76. Total trades learned from: 14244
     [2026-12-25 00:17] Studied XYL (1 days), YUM (1 days), ZBRA (1 days), ZBH (1 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
     [2026-12-25 00:17] Studied ZTS (1 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
     [2026-12-25 00:17] 10-year strategy test: replaying FIX...
     [2026-12-25 00:23] 10-year strategy test: FIX done (210 stocks so far).
+    [2026-12-25 00:23] Report sent to GitHub.
+    [2026-12-25 00:23] 10-year strategy test: replaying CPRT...
+    [2026-12-25 00:30] 10-year strategy test: CPRT done (211 stocks so far).
+    [2026-12-25 00:30] 10-year strategy test: replaying ALL...
+    [2026-12-25 00:37] 10-year strategy test: ALL done (212 stocks so far).
+    [2026-12-25 00:37] 10-year strategy test: replaying BIIB...
+    [2026-12-25 00:44] 10-year strategy test: BIIB done (213 stocks so far).
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
