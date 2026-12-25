@@ -1,7 +1,7 @@
-BOTTOMING-TAIL TEST (2026-12-24 17:39)  - measuring only
+BOTTOMING-TAIL TEST (2026-12-25 17:39)  - measuring only
 503 stocks and index funds, daily bars about 20 years. Next day: buy at the open, sell at the close, costs 0.03% each way.
-  ALL: after a tail 16276 days, won 47%, avg -0.211% | ordinary 2310419 days, avg -0.028% | gap -0.183%, luck chance 1.000
-  OLDER years (before 2017): after a tail 7912 days, won 45%, avg -0.299% | ordinary 1085983 days, avg -0.014% | gap -0.284%, luck chance 1.000
+  ALL: after a tail 16274 days, won 47%, avg -0.211% | ordinary 2310421 days, avg -0.028% | gap -0.183%, luck chance 1.000
+  OLDER years (before 2017): after a tail 7910 days, won 45%, avg -0.299% | ordinary 1085985 days, avg -0.014% | gap -0.284%, luck chance 1.000
   NEWER years (from 2017): after a tail 8364 days, won 49%, avg -0.129% | ordinary 1224436 days, avg -0.040% | gap -0.088%, luck chance 1.000
   by year (after a tail, avg % a day):  2007: -0.14, 2008: -0.62, 2009: -0.20, 2010: -0.28, 2011: -1.11, 2012: +0.04, 2013: -0.02, 2014: +0.12, 2015: -0.57, 2016: +0.05, 2017: -0.07, 2018: -0.26, 2019: +0.18, 2020: -0.76, 2021: +0.07, 2022: -0.17, 2023: +0.11, 2024: -0.10, 2025: +0.02, 2026: -0.15
 VERDICT: not proven better than an ordinary day
