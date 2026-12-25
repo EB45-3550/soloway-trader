@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Thursday December 24, 2026 19:26 New York time
+SOLOWAY TRADER REPORT - Thursday December 24, 2026 19:47 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,18 +11,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-24 19:04] 10-year strategy test: replaying JCI...
-    [2026-12-24 19:11] 10-year strategy test: JCI done (166 stocks so far).
-    [2026-12-24 19:11] 10-year strategy test: replaying VST...
-    [2026-12-24 19:19] 10-year strategy test: VST done (167 stocks so far).
-    [2026-12-24 19:19] Report sent to GitHub.
-    [2026-12-24 19:19] Updated to the newest version: always_on.py
-    [2026-12-24 19:19] Restarting to use the new version...
-    [2026-12-24 19:19] Live dashboard: http://localhost:8050  (open it in your browser)
-    [2026-12-24 19:19] ALWAYS-ON started. Leave this window open; it keeps your Mac awake. Ctrl+C to stop.
     [2026-12-24 19:19] Safety: stop <= 0.5% | daily loss limit 1.0% | flat by 15:50 | pretend money
     [2026-12-24 19:19] 10-year strategy test: replaying RCL...
     [2026-12-24 19:26] 10-year strategy test: RCL done (168 stocks so far).
+    [2026-12-24 19:26] Report sent to GitHub.
+    [2026-12-24 19:26] 10-year strategy test: replaying MSI...
+    [2026-12-24 19:33] 10-year strategy test: MSI done (169 stocks so far).
+    [2026-12-24 19:33] 10-year strategy test: replaying HONA...
+    [2026-12-24 19:34] 10-year strategy test: HONA done (170 stocks so far).
+    [2026-12-24 19:34] 10-year strategy test: replaying CI...
+    [2026-12-24 19:41] 10-year strategy test: CI done (171 stocks so far).
+    [2026-12-24 19:41] 10-year strategy test: replaying AXON...
+    [2026-12-24 19:47] 10-year strategy test: AXON done (172 stocks so far).
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
