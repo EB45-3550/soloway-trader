@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Friday December 25, 2026 02:10 New York time
+SOLOWAY TRADER REPORT - Friday December 25, 2026 02:30 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,18 +11,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-25 01:34] 10-year strategy test: APO done (220 stocks so far).
-    [2026-12-25 01:34] 10-year strategy test: replaying KR...
-    [2026-12-25 01:41] 10-year strategy test: KR done (221 stocks so far).
-    [2026-12-25 01:41] 10-year strategy test: replaying USB...
-    [2026-12-25 01:48] 10-year strategy test: USB done (222 stocks so far).
-    [2026-12-25 01:49] Report sent to GitHub.
-    [2026-12-25 01:49] 10-year strategy test: replaying AEP...
     [2026-12-25 01:56] 10-year strategy test: AEP done (223 stocks so far).
     [2026-12-25 01:56] 10-year strategy test: replaying ULTA...
     [2026-12-25 02:03] 10-year strategy test: ULTA done (224 stocks so far).
     [2026-12-25 02:03] 10-year strategy test: replaying DLR...
     [2026-12-25 02:10] 10-year strategy test: DLR done (225 stocks so far).
+    [2026-12-25 02:10] Report sent to GitHub.
+    [2026-12-25 02:10] 10-year strategy test: replaying CARR...
+    [2026-12-25 02:15] 10-year strategy test: CARR done (226 stocks so far).
+    [2026-12-25 02:15] 10-year strategy test: replaying WM...
+    [2026-12-25 02:22] 10-year strategy test: WM done (227 stocks so far).
+    [2026-12-25 02:23] 10-year strategy test: replaying TRGP...
+    [2026-12-25 02:30] 10-year strategy test: TRGP done (228 stocks so far).
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
