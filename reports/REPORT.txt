@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Friday December 25, 2026 01:06 New York time
+SOLOWAY TRADER REPORT - Friday December 25, 2026 01:27 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,18 +11,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-25 00:30] 10-year strategy test: CPRT done (211 stocks so far).
-    [2026-12-25 00:30] 10-year strategy test: replaying ALL...
-    [2026-12-25 00:37] 10-year strategy test: ALL done (212 stocks so far).
-    [2026-12-25 00:37] 10-year strategy test: replaying BIIB...
-    [2026-12-25 00:44] 10-year strategy test: BIIB done (213 stocks so far).
-    [2026-12-25 00:45] Report sent to GitHub.
-    [2026-12-25 00:45] 10-year strategy test: replaying MLM...
     [2026-12-25 00:51] 10-year strategy test: MLM done (214 stocks so far).
     [2026-12-25 00:51] 10-year strategy test: replaying ADSK...
     [2026-12-25 00:58] 10-year strategy test: ADSK done (215 stocks so far).
     [2026-12-25 00:59] 10-year strategy test: replaying SLB...
     [2026-12-25 01:06] 10-year strategy test: SLB done (216 stocks so far).
+    [2026-12-25 01:06] Report sent to GitHub.
+    [2026-12-25 01:06] 10-year strategy test: replaying PNC...
+    [2026-12-25 01:13] 10-year strategy test: PNC done (217 stocks so far).
+    [2026-12-25 01:13] 10-year strategy test: replaying ODFL...
+    [2026-12-25 01:20] 10-year strategy test: ODFL done (218 stocks so far).
+    [2026-12-25 01:20] 10-year strategy test: replaying KKR...
+    [2026-12-25 01:27] 10-year strategy test: KKR done (219 stocks so far).
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
