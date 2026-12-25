@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Friday December 25, 2026 16:20 New York time
+SOLOWAY TRADER REPORT - Friday December 25, 2026 16:37 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,18 +11,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-25 16:04] Win-rate search: PANW done (23 of 100 stocks).
-    [2026-12-25 16:04] Report sent to GitHub.
-    [2026-12-25 16:04] Win-rate search: replaying PLTR...
-    [2026-12-25 16:08] Win-rate search: PLTR done (24 of 100 stocks).
-    [2026-12-25 16:08] Win-rate search: replaying BRK-B...
-    [2026-12-25 16:08] Win-rate search: BRK-B done (25 of 100 stocks).
-    [2026-12-25 16:08] Win-rate search: replaying CRWD...
-    [2026-12-25 16:12] Win-rate search: CRWD done (26 of 100 stocks).
-    [2026-12-25 16:12] Win-rate search: replaying WMT...
     [2026-12-25 16:16] Win-rate search: WMT done (27 of 100 stocks).
     [2026-12-25 16:16] Win-rate search: replaying BE...
     [2026-12-25 16:20] Win-rate search: BE done (28 of 100 stocks).
+    [2026-12-25 16:20] Report sent to GitHub.
+    [2026-12-25 16:20] Win-rate search: replaying V...
+    [2026-12-25 16:25] Win-rate search: V done (29 of 100 stocks).
+    [2026-12-25 16:25] Win-rate search: replaying JPM...
+    [2026-12-25 16:29] Win-rate search: JPM done (30 of 100 stocks).
+    [2026-12-25 16:29] Win-rate search: replaying COST...
+    [2026-12-25 16:33] Win-rate search: COST done (31 of 100 stocks).
+    [2026-12-25 16:33] Win-rate search: replaying MRNA...
+    [2026-12-25 16:37] Win-rate search: MRNA done (32 of 100 stocks).
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
