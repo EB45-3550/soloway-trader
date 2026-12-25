@@ -195,3 +195,51 @@
 **Predictions vs actual:** two-close breakout - held (see above). Daily-range target filter - did not hold. Outside-value day test - partly held (still losing, no gap beyond luck; but 65% outside days, not a third). Overnight false break (gold) - no written prediction (added before the rule), 2 trades.
 
 **Tests:** all imports OK; `simulate --demo --days 5` ran without errors.
+
+## 2026-12-25 (Friday, Christmas Day - market closed)
+
+**Running count of ideas and strategies tried: 14** (no new one tonight; the win-rate search was the 14th; the noise-band cost test is a re-check of idea 1, not a new idea).
+
+**Holiday rule (step 3):** no live trades since the last review (last entry 2026-12-24 11:25), so no strategy logic changed and nothing added. All 12 evening tests finished today (first lines dated 2026-12-25). live_account.json and practice_today.json are still from 12-24, as expected on a holiday. No "WARNING - times nothing ran". Long price history: Massive, 263 stocks, prices from 2016-12-27, 0.81 GB, used only for testing.
+
+**Scorecard (unchanged since last night - no trading today)**
+- Main: *12-22 29 trades 48% won +0.01R; 12-23 25 trades 48% -0.13R; 12-24 7 trades 43% +0.04R. 5-day: 47% won, -0.06R. Account $99,994 (-0.02%).
+- Practice: *12-22 114 trades 45% -0.06R; 12-23 188 trades 40% -0.19R; 12-24 98 trades 48% -0.01R. 5-day: 43%, -0.11R.
+- Cost change: days marked * (before 12-23) paid no exit cost and look about 0.04R better than they would today.
+- **Break-even win rate vs the 70% goal** (trades since 12-23, all with full costs): main 32 trades, average win +0.76R, average loss -0.84R -> break-even 53%; actual 47%, so 6 points short of break-even and 23 points short of 70%. Practice 286 trades, +0.86R / -0.86R -> break-even 50%; actual 43%.
+- Practice wider-stop trial (since 12-23): stop 0.5% or less 247 trades 41% won -0.15R; stop over 0.5% 39 trades 51% won +0.04R. Still too few wider-stop trades. 10-year STOP LIMIT COMPARISON (255 of 263 stocks now, raw setups): 0.5% -0.248R, 0.75% -0.225R, 1.0% -0.217R; 0.5%/1% target -0.249R vs 0.75%/1.5% target -0.226R; 0 good years of 10 for all. Win-rate search (trader-style stops): practice stop at 1R target -0.076R, trader stop -0.078R, wide stop -0.051R. Wider stops lose a little less per trade everywhere, but all still lose. No recommendation; the trial is Erik's call.
+- Improved / got worse: nothing new (no trading).
+
+**Gold (GC=F):** no trading today. All live gold so far: 5 trades, all shorts, net -1.14R. Overnight range breakout (gold) on trial 11 trades -0.24R; overnight false break (gold) on trial 2 trades +0.65R.
+**ANT (practice only):** still 1 trade (12-24 Bollinger+RSI short, +0.41R). Too early.
+
+**Strategy statuses:** unchanged from last night (no new trades). Nothing incubating or proven; only the two gold strategies are on trial; the rest retired or in the graveyard (gap fade, VIX Fix, WaveTrend, Bollinger squeeze, flag breakout, channel breakout, double-bottom).
+
+**Evening tests (all dated 2026-12-25)**
+- Market health (57 days, 14,244 trades; cut-offs before 11-13, judged on 6,975 newer): six-sign sizing -0.139R per unit vs current rule -0.105R on newer days; mirrored -0.104R. No better. No recommendation.
+- Noise band, 59 days at 0.03% cost: SPY +0.076%/trade (luck 0.23), QQQ +0.127% (luck 0.15); 2 years of 1-hour bars: SPY -0.057%, QQQ +0.003%; 10 years: SPY -0.039% (1 good year of 10), QQQ -0.010% (2 of 10).
+- **Noise band at different costs (noise_costs.py, first full run; 10 years, 2,511 days).** QQQ: 0% +0.050%/trade (10/10 good years, luck 0.000), 0.01% +0.030% (9/10, luck 0.005, older +0.030%/day, newer +0.035%/day), 0.02% +0.010% (5/10, luck 0.19), 0.03% -0.010%. SPY: 0% +0.021% (luck 0.009), 0.01% +0.001% (4/10, luck 0.47), 0.02% -0.019%. Buy-and-hold: QQQ +18.8% a year, SPY +12.5%; the noise band on QQQ at 0.01% makes about +8.1% a year (simple sum). **Actual vs prediction: held exactly** - QQQ about +0.03% a trade at 0.01%, SPY about flat, neither beats buy-and-hold. QQQ at 0.01% is the first result in any test to pass luck below 1%, both halves and most years. But it fails the baseline (less than half of buy-and-hold per year), its edge is gone at 0.02% cost (our trader's own setting), and with Erik's 0.5% stop it is worse. Not recommended. Worth remembering if Erik ever wants a low-cost QQQ-only idea.
+- Trend Join: 59 days 268 trades 4% won -0.506% (older -0.464, newer -0.547); 10 years 43,829 trades -0.069%, every year negative. Clear loser.
+- QQQ opening-range breakout: 59 days buy-only 0.5% cap +0.071% (luck 0.28) vs buy at 10:00 -0.306%; 10 years buy-only -0.035% / -0.047%, 1 good year of 10, no better than buy at 10:00 (-0.045%). Not an edge.
+- Busy-stock opening breakout (10 years): busy -0.173% (36,005 trades) vs other days -0.159%; older -0.189, newer -0.157. No edge.
+- Random entries (first run with the new rule: random entries only from the signal's time onward, so verdicts are NOT comparable with earlier nights): no strategy is now better than random (best ORB +0.107R edge, luck 0.07; VWAP reclaim +0.048R, luck 0.055); channel breakout is worse than random (luck 0.98 the other way). Under the old rule Bollinger+RSI, RSI-2 and WaveTrend "beat random" - that came from the bias the fix removed.
+- Let winners run (14,243 trades, 57 days): -0.085R vs -0.093R as traded, gap +0.008R (luck 0.32); older +0.007 (0.55), newer +0.009 (0.23). No real difference.
+- Agreement: older days same-family +0.21R and other-family +0.17R vs alone (luck 0.000); newer days +0.05R (0.22) and +0.02R (0.40). Does not hold (and these luck figures are too optimistic).
+- Bottoming tail (503 symbols, 20 years daily): -0.211% vs ordinary -0.028%; worse in both halves. Not an edge.
+- Two-close breakout (67 stocks, 59 days): A 5,932 trades 36% -0.217R; B 3,388 trades 40% -0.216R; per-day gap +0.004R, luck 0.41. **Prediction held** (third night).
+- Daily-range target filter (14,243 trades): 22% skipped (predicted under 15%); skipped -0.058R vs kept -0.091R; older -0.005 vs -0.081, newer -0.134 vs -0.100 (luck 0.09); practice skipped 51 -0.36R vs kept -0.07R (luck 0.023). **Prediction did not hold**; halves disagree; not recommended.
+- Outside-value day (254 stocks, 10-year replay, 1.69 million trades): 64% outside days; outside -0.247R vs inside -0.250R; older -0.259/-0.262, newer -0.235/-0.238; luck 0.32. **Prediction partly held** (still losing, no gap beyond luck; but 64% outside, not a third). Not recommended.
+- **Win-rate search v2 (39 of 100 stocks done in the file; the Mac had reached 44 by 18:30).** Setups' own stops: median 0.254% of the price, 77% under the 0.5% minimum. All setups together at 0.02% cost: trader stop 0.25R target 71% won -0.092R, 0.33R 67% -0.089R, 0.5R 59% -0.084R, 1R 46% -0.078R, 2R 40% -0.073R; wide stop 0.25R 69% -0.058R, 2R 43% -0.047R; raw stops -0.32R to -0.42R. Older and newer halves within 0.01R everywhere. 119 combinations reach 65%+ wins; none makes money; none passes. Best average: gap fade, wide stop, 2R +0.034R (luck 0.19) - not real. With no costs, trader-stop lines run -0.013R to +0.008R. **Actual vs prediction: held** - ~70% wins only at 0.25-0.33R targets (or 0.25R with the wide stop), all losing about -0.09R (predicted -0.1 to -0.2R; a bit less bad), none passing; and with no costs the trader lines are close to 0R. Plain meaning: a 70% win rate is easy to reach with tiny targets, but it does not make money - the setups have no edge before costs, and costs then decide the loss. Chasing win rate with smaller targets would make average R slightly WORSE (-0.092R at 0.25R vs -0.078R at 1R).
+- 10-year strategy replay (255 of 263 stocks): every strategy negative, 0 good years of 10 for all; least bad gap fade -0.133R and MACD -0.142R, worst RSI-2 -0.656R (raw tiny stops make R losses larger than the trader's).
+
+**Recommendation:** none. Nothing passes all the checks at our realistic costs and beats its baseline.
+
+**Trading-rule change tonight: none** (holiday; no new trades). **Bug fixes: none.**
+
+**Market calendar:** checked again. HOLIDAYS has 2026-12-25 (today, correctly no trading) and the 2027 NYSE dates (Jan 1, Jan 18, Feb 15, Mar 26 Good Friday, May 31, Jun 18 Juneteenth observed, Jul 5, Sep 6, Nov 25, Dec 24 observed Christmas); EARLY_CLOSE 2027-11-26. No early close on 2027-07-02 or 2027-12-23 (correct: July 4 and Christmas fall on weekends). 2028 dates are not needed yet.
+
+**Read tonight (Friday = gold intraday):** "Overnight versus day returns in gold and gold related assets", Journal of Economics and Finance 42(3), 2018 (https://link.springer.com/10.1007/s12197-017-9403-0), plus "Gold Price Dynamics Around the Clock" (Copenhagen Business School thesis, https://research.cbs.dk/en/studentProjects/gold-price-dynamics-around-the-clock/). These look at when during the 24 hours gold's gains come, splitting returns into the overnight (Asian/London) part and the U.S. day session. What I took away: much of gold's long-run gain comes outside U.S. day hours, so a day-only account that is flat by 15:50 gets little of it, and our gold strategies already use the overnight range only as levels to trade against. These studies give no tested intraday entry rule with results after costs, so there is no written reason to add anything. Not added.
+
+**Predictions vs actual so far:** two-close breakout - held (3 nights). Daily-range target filter - did not hold. Outside-value day - partly held. Noise band at different costs - held. Win-rate search v2 - held. Overnight false break (gold) - no written prediction (added before the rule), 2 trades.
+
+**Tests:** all imports OK; `simulate --demo --days 5` ran without errors.
