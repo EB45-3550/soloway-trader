@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Friday December 25, 2026 12:55 New York time
+SOLOWAY TRADER REPORT - Friday December 25, 2026 13:11 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,18 +11,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-25 12:34] Win-rate search: GOOG done (17 of 100 stocks).
-    [2026-12-25 12:34] Win-rate search: replaying INTC...
-    [2026-12-25 12:38] Win-rate search: INTC done (18 of 100 stocks).
-    [2026-12-25 12:38] Report sent to GitHub.
-    [2026-12-25 12:38] Win-rate search: replaying MRVL...
-    [2026-12-25 12:43] Win-rate search: MRVL done (19 of 100 stocks).
-    [2026-12-25 12:43] Win-rate search: replaying LLY...
-    [2026-12-25 12:47] Win-rate search: LLY done (20 of 100 stocks).
-    [2026-12-25 12:47] Win-rate search: replaying ORCL...
-    [2026-12-25 12:51] Win-rate search: ORCL done (21 of 100 stocks).
-    [2026-12-25 12:51] Win-rate search: replaying CSCO...
     [2026-12-25 12:55] Win-rate search: CSCO done (22 of 100 stocks).
+    [2026-12-25 12:56] Report sent to GitHub.
+    [2026-12-25 12:56] Win-rate search: replaying PANW...
+    [2026-12-25 13:00] Win-rate search: PANW done (23 of 100 stocks).
+    [2026-12-25 13:00] Win-rate search: replaying PLTR...
+    [2026-12-25 13:03] Win-rate search: PLTR done (24 of 100 stocks).
+    [2026-12-25 13:03] Win-rate search: replaying BRK-B...
+    [2026-12-25 13:03] Win-rate search: BRK-B done (25 of 100 stocks).
+    [2026-12-25 13:03] Win-rate search: replaying CRWD...
+    [2026-12-25 13:07] Win-rate search: CRWD done (26 of 100 stocks).
+    [2026-12-25 13:07] Win-rate search: replaying WMT...
+    [2026-12-25 13:11] Win-rate search: WMT done (27 of 100 stocks).
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
