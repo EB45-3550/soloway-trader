@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Friday December 25, 2026 15:25 New York time
+SOLOWAY TRADER REPORT - Friday December 25, 2026 15:31 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,18 +11,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-25 15:03] Win-rate search: AAPL done (8 of 100 stocks).
-    [2026-12-25 15:03] Win-rate search: replaying TSLA...
-    [2026-12-25 15:08] Win-rate search: TSLA done (9 of 100 stocks).
-    [2026-12-25 15:08] Report sent to GitHub.
-    [2026-12-25 15:08] Win-rate search: replaying AVGO...
-    [2026-12-25 15:12] Win-rate search: AVGO done (10 of 100 stocks).
-    [2026-12-25 15:12] Win-rate search: replaying MSFT...
-    [2026-12-25 15:17] Win-rate search: MSFT done (11 of 100 stocks).
-    [2026-12-25 15:17] Win-rate search: replaying AMD...
-    [2026-12-25 15:21] Win-rate search: AMD done (12 of 100 stocks).
     [2026-12-25 15:21] Win-rate search: replaying AMZN...
     [2026-12-25 15:25] Win-rate search: AMZN done (13 of 100 stocks).
+    [2026-12-25 15:26] Report sent to GitHub.
+    [2026-12-25 15:26] Win-rate search: replaying GOOGL...
+    [2026-12-25 15:30] Win-rate search: GOOGL done (14 of 100 stocks).
+    [2026-12-25 15:30] Updated to the newest version: always_on.py, ideas.py, noise_costs.py
+    [2026-12-25 15:30] Restarting to use the new version...
+    [2026-12-25 15:30] Live dashboard: http://localhost:8050  (open it in your browser)
+    [2026-12-25 15:30] ALWAYS-ON started. Leave this window open; it keeps your Mac awake. Ctrl+C to stop.
+    [2026-12-25 15:30] Safety: stop <= 0.5% | daily loss limit 1.0% | flat by 15:50 | pretend money
+    [2026-12-25 15:30] Win-rate search: replaying SNDK...
+    [2026-12-25 15:31] Win-rate search: SNDK done (15 of 100 stocks).
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
