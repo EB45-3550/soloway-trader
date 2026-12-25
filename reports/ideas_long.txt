@@ -1,4 +1,4 @@
-LONG-HISTORY IDEA TESTS (2026-12-24 17:22)  - measuring only
+LONG-HISTORY IDEA TESTS (2026-12-25 17:22)  - measuring only
 Costs 0.030% each way. A result counts only with a luck chance below 1% and a positive result in most years.
 
 1. NOISE-BAND BREAKOUT (Zarattini, Aziz & Barbon 2024), 5-minute bars, checks every half hour
