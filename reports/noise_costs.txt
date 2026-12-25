@@ -1,0 +1,17 @@
+NOISE BAND AT DIFFERENT COSTS (2026-12-25 18:08)  - measuring only
+Study's exits, 5-minute bars, checks every half hour; cost is % of the price each way. Realistic for SPY/QQQ: about 0.005-0.01%; 0.03% is pessimistic.
+Prediction written before the first run: QQQ slightly positive at 0% and 0.01% (about +0.03% a trade at 0.01%), SPY about flat; neither beats buy-and-hold per year.
+
+QQQ: 2511 days (2016-12-27 to 2026-12-22). Buy-and-hold: +18.8% a year.
+   cost 0.00% each way: 2673 trades, avg +0.050% a trade, about +13.5% a year (simple sum) vs buy-and-hold +18.8%; older half +0.0508%/day, newer +0.0569%/day; good years 10/10; luck 0.000
+   cost 0.01% each way: 2673 trades, avg +0.030% a trade, about +8.1% a year (simple sum) vs buy-and-hold +18.8%; older half +0.0296%/day, newer +0.0353%/day; good years 9/10; luck 0.005
+   cost 0.02% each way: 2673 trades, avg +0.010% a trade, about +2.8% a year (simple sum) vs buy-and-hold +18.8%; older half +0.0084%/day, newer +0.0137%/day; good years 5/10; luck 0.191
+   cost 0.03% each way: 2673 trades, avg -0.010% a trade, about -2.6% a year (simple sum) vs buy-and-hold +18.8%; older half -0.0128%/day, newer -0.0080%/day; good years 2/10; luck 0.793
+
+SPY: 2511 days (2016-12-27 to 2026-12-22). Buy-and-hold: +12.5% a year.
+   cost 0.00% each way: 2710 trades, avg +0.021% a trade, about +5.6% a year (simple sum) vs buy-and-hold +12.5%; older half +0.0247%/day, newer +0.0200%/day; good years 10/10; luck 0.009
+   cost 0.01% each way: 2710 trades, avg +0.001% a trade, about +0.2% a year (simple sum) vs buy-and-hold +12.5%; older half +0.0034%/day, newer -0.0021%/day; good years 4/10; luck 0.473
+   cost 0.02% each way: 2710 trades, avg -0.019% a trade, about -5.3% a year (simple sum) vs buy-and-hold +12.5%; older half -0.0179%/day, newer -0.0243%/day; good years 1/10; luck 0.986
+   cost 0.03% each way: 2710 trades, avg -0.039% a trade, about -10.7% a year (simple sum) vs buy-and-hold +12.5%; older half -0.0392%/day, newer -0.0464%/day; good years 1/10; luck 1.000
+
+A result counts only with luck below 1% on daily results, positive in both halves and most years, at a realistic cost - and it should also be compared with simply holding the fund.
