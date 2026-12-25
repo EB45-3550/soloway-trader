@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Thursday December 24, 2026 20:10 New York time
+SOLOWAY TRADER REPORT - Thursday December 24, 2026 20:31 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,18 +11,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-24 19:34] 10-year strategy test: HONA done (170 stocks so far).
-    [2026-12-24 19:34] 10-year strategy test: replaying CI...
-    [2026-12-24 19:41] 10-year strategy test: CI done (171 stocks so far).
-    [2026-12-24 19:41] 10-year strategy test: replaying AXON...
-    [2026-12-24 19:47] 10-year strategy test: AXON done (172 stocks so far).
-    [2026-12-24 19:48] Report sent to GitHub.
-    [2026-12-24 19:48] 10-year strategy test: replaying CMI...
     [2026-12-24 19:55] 10-year strategy test: CMI done (173 stocks so far).
     [2026-12-24 19:55] 10-year strategy test: replaying CVNA...
     [2026-12-24 20:02] 10-year strategy test: CVNA done (174 stocks so far).
     [2026-12-24 20:02] 10-year strategy test: replaying WMB...
     [2026-12-24 20:10] 10-year strategy test: WMB done (175 stocks so far).
+    [2026-12-24 20:10] Report sent to GitHub.
+    [2026-12-24 20:10] 10-year strategy test: replaying CCL...
+    [2026-12-24 20:17] 10-year strategy test: CCL done (176 stocks so far).
+    [2026-12-24 20:17] 10-year strategy test: replaying SHW...
+    [2026-12-24 20:24] 10-year strategy test: SHW done (177 stocks so far).
+    [2026-12-24 20:24] 10-year strategy test: replaying FFIV...
+    [2026-12-24 20:31] 10-year strategy test: FFIV done (178 stocks so far).
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
