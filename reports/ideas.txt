@@ -1,4 +1,4 @@
-IDEA TESTS (2026-12-24 17:03)  - measuring only
+IDEA TESTS (2026-12-25 17:03)  - measuring only
 Costs 0.030% each way. Seven ideas tested in all, so a result counts only with a luck chance below 1%.
 
 1. NOISE-BAND BREAKOUT (Zarattini, Aziz & Barbon 2024)
@@ -13,11 +13,11 @@ Costs 0.030% each way. Seven ideas tested in all, so a result counts only with a
   SPY, 1-hour bars, checks every hour (rougher, longer): 729 days of data (2024-01-31 to 2026-12-24)
     study's exits: 505 trades on 715 days, won 34%, avg -0.057% a trade, total -28.65% (about -10% a year), Sharpe -1.66, luck chance 0.997 -> not proven
     with 0.5% stop and 1% daily limit: 507 trades on 715 days, won 33%, avg -0.067% a trade, total -33.96% (about -12% a year), Sharpe -2.08, luck chance 1.000 -> not proven
-    (holding SPY the whole time: +51.3%)
+    (holding SPY the whole time: +51.5%)
   QQQ, 1-hour bars, checks every hour (rougher, longer): 729 days of data (2024-01-31 to 2026-12-24)
     study's exits: 463 trades on 715 days, won 43%, avg +0.003% a trade, total +1.20% (about +0% a year), Sharpe 0.04, luck chance 0.470 -> not proven
     with 0.5% stop and 1% daily limit: 465 trades on 715 days, won 41%, avg +0.005% a trade, total +2.40% (about +1% a year), Sharpe 0.10, luck chance 0.436 -> not proven
-    (holding QQQ the whole time: +61.8%)
+    (holding QQQ the whole time: +62.1%)
 
 3. QQQ OPENING-RANGE BREAKOUT (first 30 minutes), costs included
   QQQ: 59 days of 5-minute data (far too few to confirm the video's 61%)
@@ -29,5 +29,5 @@ Costs 0.030% each way. Seven ideas tested in all, so a result counts only with a
 
 2. TREND JOIN (buy strong stocks breaking above yesterday's high, premarket high and today's high)
   503 stocks, 59 days of 5-minute data; premarket data found on 9853 stock-days
-  0.5% stop, 1% target, out by 15:50: 258 trades on 38 days, won 4%, avg -0.504% a trade, total -12.99% (about -86% a year), Sharpe -19.66, luck chance 1.000 -> not proven
-  older half of trades (by date) avg -0.461%, newer half avg -0.547%
+  0.5% stop, 1% target, out by 15:50: 268 trades on 39 days, won 4%, avg -0.506% a trade, total -13.55% (about -88% a year), Sharpe -19.74, luck chance 1.000 -> not proven
+  older half of trades (by date) avg -0.464%, newer half avg -0.547%
