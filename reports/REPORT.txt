@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Friday December 25, 2026 04:26 New York time
+SOLOWAY TRADER REPORT - Friday December 25, 2026 04:42 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,18 +11,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-25 03:51] 10-year strategy test: AJG done (241 stocks so far).
-    [2026-12-25 03:51] 10-year strategy test: replaying LEN...
-    [2026-12-25 03:58] 10-year strategy test: LEN done (242 stocks so far).
-    [2026-12-25 03:58] 10-year strategy test: replaying SRE...
-    [2026-12-25 04:05] 10-year strategy test: SRE done (243 stocks so far).
-    [2026-12-25 04:05] Report sent to GitHub.
-    [2026-12-25 04:05] 10-year strategy test: replaying TDG...
     [2026-12-25 04:12] 10-year strategy test: TDG done (244 stocks so far).
     [2026-12-25 04:12] 10-year strategy test: replaying EW...
     [2026-12-25 04:19] 10-year strategy test: EW done (245 stocks so far).
     [2026-12-25 04:19] 10-year strategy test: replaying PCAR...
     [2026-12-25 04:26] 10-year strategy test: PCAR done (246 stocks so far).
+    [2026-12-25 04:26] Report sent to GitHub.
+    [2026-12-25 04:26] 10-year strategy test: replaying RDDT...
+    [2026-12-25 04:28] 10-year strategy test: RDDT done (247 stocks so far).
+    [2026-12-25 04:28] 10-year strategy test: replaying FDX...
+    [2026-12-25 04:35] 10-year strategy test: FDX done (248 stocks so far).
+    [2026-12-25 04:35] 10-year strategy test: replaying LULU...
+    [2026-12-25 04:42] 10-year strategy test: LULU done (249 stocks so far).
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
