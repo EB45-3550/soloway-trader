@@ -87,9 +87,9 @@ def _download(tickers, period, interval, prepost=False):
     return out
 
 
-def noise_band(df: pd.DataFrame, cfg, check_minutes=(0, 30), tight=False, lookback=14):
-    """Returns (list of trade % results, {day: day % result})."""
-    cost = _cost_pct(cfg)
+def noise_band(df: pd.DataFrame, cfg, check_minutes=(0, 30), tight=False, lookback=14, cost=None):
+    """Returns (list of trade % results, {day: day % result}). cost = % each way (default: the trader's)."""
+    cost = _cost_pct(cfg) if cost is None else cost
     df = df[(df.index.strftime("%H:%M") >= "09:30") & (df.index.strftime("%H:%M") < "16:00")]
     days = [g for _, g in df.groupby(df.index.date)]
     moves = []                                    # per day: {time: |close/open - 1|}
