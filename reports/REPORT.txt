@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Friday December 25, 2026 11:48 New York time
+SOLOWAY TRADER REPORT - Friday December 25, 2026 12:05 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,18 +11,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-25 11:26] Safety: stop <= 0.5% | daily loss limit 1.0% | flat by 15:50 | pretend money
-    [2026-12-25 11:26] Win-rate search: replaying SPY...
-    [2026-12-25 11:31] Win-rate search: SPY done (1 of 100 stocks).
-    [2026-12-25 11:31] Report sent to GitHub.
-    [2026-12-25 11:31] Win-rate search: replaying QQQ...
-    [2026-12-25 11:35] Win-rate search: QQQ done (2 of 100 stocks).
-    [2026-12-25 11:35] Win-rate search: replaying IWM...
-    [2026-12-25 11:39] Win-rate search: IWM done (3 of 100 stocks).
-    [2026-12-25 11:39] Win-rate search: replaying DIA...
     [2026-12-25 11:43] Win-rate search: DIA done (4 of 100 stocks).
     [2026-12-25 11:43] Win-rate search: replaying GLD...
     [2026-12-25 11:48] Win-rate search: GLD done (5 of 100 stocks).
+    [2026-12-25 11:48] Report sent to GitHub.
+    [2026-12-25 11:48] Win-rate search: replaying NVDA...
+    [2026-12-25 11:52] Win-rate search: NVDA done (6 of 100 stocks).
+    [2026-12-25 11:52] Win-rate search: replaying MU...
+    [2026-12-25 11:56] Win-rate search: MU done (7 of 100 stocks).
+    [2026-12-25 11:56] Win-rate search: replaying AAPL...
+    [2026-12-25 12:01] Win-rate search: AAPL done (8 of 100 stocks).
+    [2026-12-25 12:01] Win-rate search: replaying TSLA...
+    [2026-12-25 12:05] Win-rate search: TSLA done (9 of 100 stocks).
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
