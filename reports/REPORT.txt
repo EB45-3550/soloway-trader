@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Friday December 25, 2026 03:22 New York time
+SOLOWAY TRADER REPORT - Friday December 25, 2026 03:44 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,18 +11,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-25 02:52] 10-year strategy test: TEL done (232 stocks so far).
-    [2026-12-25 02:52] 10-year strategy test: replaying KEYS...
-    [2026-12-25 02:59] 10-year strategy test: KEYS done (233 stocks so far).
-    [2026-12-25 02:59] 10-year strategy test: replaying KMI...
-    [2026-12-25 03:06] 10-year strategy test: KMI done (234 stocks so far).
-    [2026-12-25 03:07] Report sent to GitHub.
-    [2026-12-25 03:07] 10-year strategy test: replaying NOC...
     [2026-12-25 03:13] 10-year strategy test: NOC done (235 stocks so far).
     [2026-12-25 03:14] 10-year strategy test: replaying XYZ...
     [2026-12-25 03:15] 10-year strategy test: XYZ done (236 stocks so far).
     [2026-12-25 03:15] 10-year strategy test: replaying OXY...
     [2026-12-25 03:22] 10-year strategy test: OXY done (237 stocks so far).
+    [2026-12-25 03:22] Report sent to GitHub.
+    [2026-12-25 03:22] 10-year strategy test: replaying HBAN...
+    [2026-12-25 03:30] 10-year strategy test: HBAN done (238 stocks so far).
+    [2026-12-25 03:30] 10-year strategy test: replaying JBL...
+    [2026-12-25 03:37] 10-year strategy test: JBL done (239 stocks so far).
+    [2026-12-25 03:37] 10-year strategy test: replaying EQT...
+    [2026-12-25 03:44] 10-year strategy test: EQT done (240 stocks so far).
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
