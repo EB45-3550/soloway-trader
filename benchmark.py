@@ -96,7 +96,11 @@ def run(cfg=None, demo=False, out="benchmark.txt") -> str:
             if k is None:
                 continue
             a = _sim(g, k, t["side"], stop_pct)
-            pool = [i for i, h in enumerate(hm) if "09:45" <= h <= "15:30"]
+            # only from the signal onward: the side was chosen at the signal, so earlier moments
+            # would use information the random entry could not have had (fix 2026-12-25)
+            pool = [i for i, h in enumerate(hm) if i >= k and "09:45" <= h <= "15:30"]
+            if not pool:
+                continue
             rs = [_sim(g, i, t["side"], stop_pct) for i in rng.sample(pool, min(RANDOM_PER_TRADE, len(pool)))]
             rs = [r for r in rs if r is not None]
             if a is None or not rs:
