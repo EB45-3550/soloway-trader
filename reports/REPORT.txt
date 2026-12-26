@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Friday December 25, 2026 20:31 New York time
+SOLOWAY TRADER REPORT - Friday December 25, 2026 20:46 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,18 +11,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-25 20:10] Win-rate search: AMGN done (67 of 100 stocks).
-    [2026-12-25 20:10] Win-rate search: replaying C...
-    [2026-12-25 20:14] Win-rate search: C done (68 of 100 stocks).
-    [2026-12-25 20:14] Report sent to GitHub.
-    [2026-12-25 20:14] Win-rate search: replaying UBER...
-    [2026-12-25 20:18] Win-rate search: UBER done (69 of 100 stocks).
-    [2026-12-25 20:18] Win-rate search: replaying GILD...
-    [2026-12-25 20:22] Win-rate search: GILD done (70 of 100 stocks).
-    [2026-12-25 20:22] Win-rate search: replaying NXPI...
     [2026-12-25 20:26] Win-rate search: NXPI done (71 of 100 stocks).
     [2026-12-25 20:26] Win-rate search: replaying PEP...
     [2026-12-25 20:31] Win-rate search: PEP done (72 of 100 stocks).
+    [2026-12-25 20:31] Report sent to GitHub.
+    [2026-12-25 20:31] Win-rate search: replaying HOOD...
+    [2026-12-25 20:34] Win-rate search: HOOD done (73 of 100 stocks).
+    [2026-12-25 20:34] Win-rate search: replaying TMO...
+    [2026-12-25 20:38] Win-rate search: TMO done (74 of 100 stocks).
+    [2026-12-25 20:38] Win-rate search: replaying BA...
+    [2026-12-25 20:42] Win-rate search: BA done (75 of 100 stocks).
+    [2026-12-25 20:42] Win-rate search: replaying ADBE...
+    [2026-12-25 20:46] Win-rate search: ADBE done (76 of 100 stocks).
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
