@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Friday December 25, 2026 21:53 New York time
+SOLOWAY TRADER REPORT - Friday December 25, 2026 22:09 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,18 +11,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-25 21:33] Win-rate search: VZ done (87 of 100 stocks).
-    [2026-12-25 21:33] Win-rate search: replaying MS...
-    [2026-12-25 21:38] Win-rate search: MS done (88 of 100 stocks).
-    [2026-12-25 21:38] Report sent to GitHub.
-    [2026-12-25 21:38] Win-rate search: replaying PFE...
-    [2026-12-25 21:42] Win-rate search: PFE done (89 of 100 stocks).
-    [2026-12-25 21:42] Win-rate search: replaying MCHP...
-    [2026-12-25 21:46] Win-rate search: MCHP done (90 of 100 stocks).
-    [2026-12-25 21:46] Win-rate search: replaying KMB...
     [2026-12-25 21:51] Win-rate search: KMB done (91 of 100 stocks).
     [2026-12-25 21:51] Win-rate search: replaying CEG...
     [2026-12-25 21:53] Win-rate search: CEG done (92 of 100 stocks).
+    [2026-12-25 21:53] Report sent to GitHub.
+    [2026-12-25 21:53] Win-rate search: replaying COIN...
+    [2026-12-25 21:56] Win-rate search: COIN done (93 of 100 stocks).
+    [2026-12-25 21:56] Win-rate search: replaying BKNG...
+    [2026-12-25 22:00] Win-rate search: BKNG done (94 of 100 stocks).
+    [2026-12-25 22:00] Win-rate search: replaying SCHW...
+    [2026-12-25 22:04] Win-rate search: SCHW done (95 of 100 stocks).
+    [2026-12-25 22:04] Win-rate search: replaying MPC...
+    [2026-12-25 22:09] Win-rate search: MPC done (96 of 100 stocks).
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
