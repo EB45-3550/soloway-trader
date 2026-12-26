@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Friday December 25, 2026 20:46 New York time
+SOLOWAY TRADER REPORT - Friday December 25, 2026 21:04 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,18 +11,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-25 20:26] Win-rate search: NXPI done (71 of 100 stocks).
-    [2026-12-25 20:26] Win-rate search: replaying PEP...
-    [2026-12-25 20:31] Win-rate search: PEP done (72 of 100 stocks).
-    [2026-12-25 20:31] Report sent to GitHub.
-    [2026-12-25 20:31] Win-rate search: replaying HOOD...
-    [2026-12-25 20:34] Win-rate search: HOOD done (73 of 100 stocks).
-    [2026-12-25 20:34] Win-rate search: replaying TMO...
-    [2026-12-25 20:38] Win-rate search: TMO done (74 of 100 stocks).
-    [2026-12-25 20:38] Win-rate search: replaying BA...
     [2026-12-25 20:42] Win-rate search: BA done (75 of 100 stocks).
     [2026-12-25 20:42] Win-rate search: replaying ADBE...
     [2026-12-25 20:46] Win-rate search: ADBE done (76 of 100 stocks).
+    [2026-12-25 20:47] Report sent to GitHub.
+    [2026-12-25 20:47] Win-rate search: replaying APH...
+    [2026-12-25 20:51] Win-rate search: APH done (77 of 100 stocks).
+    [2026-12-25 20:51] Win-rate search: replaying FTNT...
+    [2026-12-25 20:55] Win-rate search: FTNT done (78 of 100 stocks).
+    [2026-12-25 20:55] Win-rate search: replaying MCD...
+    [2026-12-25 21:00] Win-rate search: MCD done (79 of 100 stocks).
+    [2026-12-25 21:00] Win-rate search: replaying LIN...
+    [2026-12-25 21:04] Win-rate search: LIN done (80 of 100 stocks).
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
