@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Friday December 25, 2026 19:22 New York time
+SOLOWAY TRADER REPORT - Friday December 25, 2026 19:39 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,18 +11,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-25 19:00] Win-rate search: CAT done (51 of 100 stocks).
-    [2026-12-25 19:00] Win-rate search: replaying ABBV...
-    [2026-12-25 19:04] Win-rate search: ABBV done (52 of 100 stocks).
-    [2026-12-25 19:05] Report sent to GitHub.
-    [2026-12-25 19:05] Win-rate search: replaying KO...
-    [2026-12-25 19:09] Win-rate search: KO done (53 of 100 stocks).
-    [2026-12-25 19:09] Win-rate search: replaying CRM...
-    [2026-12-25 19:13] Win-rate search: CRM done (54 of 100 stocks).
-    [2026-12-25 19:13] Win-rate search: replaying CVX...
     [2026-12-25 19:18] Win-rate search: CVX done (55 of 100 stocks).
     [2026-12-25 19:18] Win-rate search: replaying QCOM...
     [2026-12-25 19:22] Win-rate search: QCOM done (56 of 100 stocks).
+    [2026-12-25 19:22] Report sent to GitHub.
+    [2026-12-25 19:22] Win-rate search: replaying GS...
+    [2026-12-25 19:26] Win-rate search: GS done (57 of 100 stocks).
+    [2026-12-25 19:26] Win-rate search: replaying KLAC...
+    [2026-12-25 19:31] Win-rate search: KLAC done (58 of 100 stocks).
+    [2026-12-25 19:31] Win-rate search: replaying DIS...
+    [2026-12-25 19:35] Win-rate search: DIS done (59 of 100 stocks).
+    [2026-12-25 19:35] Win-rate search: replaying MRK...
+    [2026-12-25 19:39] Win-rate search: MRK done (60 of 100 stocks).
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
