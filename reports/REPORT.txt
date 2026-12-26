@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Friday December 25, 2026 19:57 New York time
+SOLOWAY TRADER REPORT - Friday December 25, 2026 20:14 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,18 +11,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-25 19:35] Win-rate search: DIS done (59 of 100 stocks).
-    [2026-12-25 19:35] Win-rate search: replaying MRK...
-    [2026-12-25 19:39] Win-rate search: MRK done (60 of 100 stocks).
-    [2026-12-25 19:39] Report sent to GitHub.
-    [2026-12-25 19:39] Win-rate search: replaying ANET...
-    [2026-12-25 19:44] Win-rate search: ANET done (61 of 100 stocks).
-    [2026-12-25 19:44] Win-rate search: replaying NOW...
-    [2026-12-25 19:48] Win-rate search: NOW done (62 of 100 stocks).
-    [2026-12-25 19:48] Win-rate search: replaying PG...
     [2026-12-25 19:52] Win-rate search: PG done (63 of 100 stocks).
     [2026-12-25 19:52] Win-rate search: replaying GE...
     [2026-12-25 19:57] Win-rate search: GE done (64 of 100 stocks).
+    [2026-12-25 19:57] Report sent to GitHub.
+    [2026-12-25 19:57] Win-rate search: replaying ACN...
+    [2026-12-25 20:01] Win-rate search: ACN done (65 of 100 stocks).
+    [2026-12-25 20:01] Win-rate search: replaying HD...
+    [2026-12-25 20:05] Win-rate search: HD done (66 of 100 stocks).
+    [2026-12-25 20:05] Win-rate search: replaying AMGN...
+    [2026-12-25 20:10] Win-rate search: AMGN done (67 of 100 stocks).
+    [2026-12-25 20:10] Win-rate search: replaying C...
+    [2026-12-25 20:14] Win-rate search: C done (68 of 100 stocks).
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
