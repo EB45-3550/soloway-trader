@@ -1,4 +1,4 @@
-MARKET-HEALTH YARDSTICK (2026-12-25 17:03)
+MARKET-HEALTH YARDSTICK (2026-12-26 17:05)
 14244 trades on 57 days; cut-offs set on days before 2026-11-13, judged on 6975 newer trades.
 Score cut-offs from the older days: low below 65, high from 67.
 
