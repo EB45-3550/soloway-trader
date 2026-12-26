@@ -1,4 +1,4 @@
-NOISE BAND AT DIFFERENT COSTS (2026-12-25 18:08)  - measuring only
+NOISE BAND AT DIFFERENT COSTS (2026-12-26 18:10)  - measuring only
 Study's exits, 5-minute bars, checks every half hour; cost is % of the price each way. Realistic for SPY/QQQ: about 0.005-0.01%; 0.03% is pessimistic.
 Prediction written before the first run: QQQ slightly positive at 0% and 0.01% (about +0.03% a trade at 0.01%), SPY about flat; neither beats buy-and-hold per year.
 
