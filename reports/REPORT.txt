@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Saturday December 26, 2026 13:33 New York time
+SOLOWAY TRADER REPORT - Saturday December 26, 2026 14:03 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,9 +11,6 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-26 11:32] Report sent to GitHub.
-    [2026-12-26 11:32] All available days studied. Waiting for new market data...
-    [2026-12-26 12:02] Studied BALL (0 days), BAX (0 days), BDX (0 days), BRK-B (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
     [2026-12-26 12:02] Report sent to GitHub.
     [2026-12-26 12:02] All available days studied. Waiting for new market data...
     [2026-12-26 12:32] Studied BBY (0 days), BIIB (0 days), BLK (0 days), BX (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
@@ -23,6 +20,9 @@ LIVE PAPER TRADING (real prices, pretend money)
     [2026-12-26 13:03] Report sent to GitHub.
     [2026-12-26 13:03] All available days studied. Waiting for new market data...
     [2026-12-26 13:33] Studied BSX (0 days), BMY (0 days), BR (0 days), BRO (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
+    [2026-12-26 13:33] Report sent to GitHub.
+    [2026-12-26 13:33] All available days studied. Waiting for new market data...
+    [2026-12-26 14:03] Studied BF-B (0 days), BG (0 days), BXP (0 days), CHRW (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
