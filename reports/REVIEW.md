@@ -243,3 +243,28 @@
 **Predictions vs actual so far:** two-close breakout - held (3 nights). Daily-range target filter - did not hold. Outside-value day - partly held. Noise band at different costs - held. Win-rate search v2 - held. Overnight false break (gold) - no written prediction (added before the rule), 2 trades.
 
 **Tests:** all imports OK; `simulate --demo --days 5` ran without errors.
+
+## 2026-12-26 (Saturday - market closed)
+
+**Running count of ideas and strategies tried: 14** (nothing new tonight).
+
+**Weekend rule (step 3):** no live trades since the last review (last trades 2026-12-24; lessons.json main 7 and practice 98 on that day, nothing later), so no strategy logic changed and nothing was added. The evening tests have not run again since last night: all 12 files are still dated 2026-12-25 (17:03-18:08) and were reported in full in the 12-25 section; numbers below are unchanged. The Mac is running (report 09:31 today), the study says "All available days studied", no "WARNING - times nothing ran". Long price history: Massive, 263 stocks, prices from 2016-12-27, 0.81 GB, testing only.
+
+**Scorecard (unchanged - no trading since 12-24)**
+- Main: 5-day 47% won, -0.06R a trade; last day 12-24 7 trades 43% +0.04R. Account $99,994 (-0.02%). Days before 12-23 (*) paid no exit cost and look about 0.04R better.
+- Practice: 5-day 43% won, -0.11R; 12-24 98 trades 48% -0.01R.
+- Break-even win rate (trades since 12-23, full costs): main 53% (actual 47%, 6 points short; 23 points short of 70%); practice 50% (actual 43%).
+- Practice wider-stop trial: stop 0.5% or less 247 trades 41% -0.15R; over 0.5% 39 trades 51% +0.04R (too few). 10-year stop comparison: 0.5% -0.248R, 0.75% -0.225R, 1% -0.217R. Win-rate search: practice stop at 1R -0.076R, trader stop -0.078R, wide stop -0.051R.
+- Improved / got worse: nothing (no trading).
+
+**Gold:** no trading. 5 live trades so far, -1.14R. **ANT:** still 1 practice trade (+0.41R).
+
+**Evening tests:** same as 12-25 (no new run). Win-rate search file still shows 39 of 100 stocks; book_long 255 of 263. Nothing passes all the checks. **Recommendation:** none.
+
+**Trading-rule change: none. Bug fixes: none.** Market calendar checked: 2027 holidays and the 2027-11-26 early close are in place.
+
+**Read tonight (weekend - stock day-trading):** Zarattini & Aziz, "Volume Weighted Average Price (VWAP): The Holy Grail for Day Trading Systems" (2023, SSRN; summary at https://quantifiedstrategies.substack.com/p/systematic-intraday-trend-following and related St. Gallen work at https://alexandria.unisg.ch/). Rule: on QQQ (and its 3x fund) hold long while price is above the day's VWAP and short while below, checked on 1-minute bars, many trades a day. The paper reports gains, but it trades a single index fund very often, so - like the noise band we already tested at different costs - its edge depends on near-zero costs, and it has no 0.5% stop. Our own tests show index momentum ideas lose their edge by 0.02% cost each way. No written reason to expect it to beat costs on our setup, so not added.
+
+**Predictions vs actual:** unchanged from 12-25 (two-close breakout held; daily-range filter did not hold; outside-value day partly held; noise-band costs held; win-rate search v2 held).
+
+**Tests:** all imports OK; `simulate --demo --days 5` ran without errors.
