@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Sunday December 27, 2026 12:51 New York time
+SOLOWAY TRADER REPORT - Sunday December 27, 2026 13:21 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,9 +11,6 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-27 10:50] Report sent to GitHub.
-    [2026-12-27 10:50] All available days studied. Waiting for new market data...
-    [2026-12-27 11:20] Studied HII (0 days), IBM (0 days), IEX (0 days), IDXX (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
     [2026-12-27 11:20] Report sent to GitHub.
     [2026-12-27 11:20] All available days studied. Waiting for new market data...
     [2026-12-27 11:50] Studied ITW (0 days), ILMN (0 days), INCY (0 days), IR (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
@@ -23,6 +20,9 @@ LIVE PAPER TRADING (real prices, pretend money)
     [2026-12-27 12:21] Report sent to GitHub.
     [2026-12-27 12:21] All available days studied. Waiting for new market data...
     [2026-12-27 12:51] Studied IP (0 days), INTU (0 days), ISRG (0 days), IVZ (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
+    [2026-12-27 12:51] Report sent to GitHub.
+    [2026-12-27 12:51] All available days studied. Waiting for new market data...
+    [2026-12-27 13:21] Studied INVH (0 days), IQV (0 days), IRM (0 days), JBHT (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
