@@ -1,4 +1,4 @@
-IDEA TESTS (2026-12-26 17:05)  - measuring only
+IDEA TESTS (2026-12-27 17:23)  - measuring only
 Costs 0.030% each way. Seven ideas tested in all, so a result counts only with a luck chance below 1%.
 
 1. NOISE-BAND BREAKOUT (Zarattini, Aziz & Barbon 2024)
