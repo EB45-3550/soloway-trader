@@ -686,6 +686,7 @@ YARDSTICKS = [   # (module, report name, what it is) - in the order they run eac
     ("confirm", "confirm.txt", "two-close breakout test (Gareth Soloway video idea)"),
     ("range_filter", "range_filter.txt", "daily-range target filter (video idea)"),
     ("value_area", "value_area.txt", "outside-value day test (video idea, long price history)"),
+    ("stocks_vs_qqq", "stocks_vs_qqq.txt", "each stock bought and held vs QQQ (10 years)"),
     ("hold", "qqq_hold.txt", "QQQ buy-and-hold: yearly returns and worst drops"),
     ("noise_costs", "noise_costs.txt", "noise band at 0-0.03% costs vs buy-and-hold"),
     ("winrate", "winrate.txt", "win-rate search: stops and targets for Erik's 70% goal"),
