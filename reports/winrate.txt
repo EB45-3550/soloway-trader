@@ -1,4 +1,4 @@
-WIN-RATE SEARCH (2026-12-26 18:11)  - measuring only, for Erik's 70% goal
+WIN-RATE SEARCH (2026-12-27 18:30)  - measuring only, for Erik's 70% goal
 100 of 100 stocks done (every 5th trading day of the long history). Each setup x stop x target combination is one test; costs on entry and exit; out by 15:50.
 Prediction written before the first run (unchanged for v2): ~70% wins only with targets of 0.25-0.33R (or 0.5R with wider stops); all of those lose after costs (about -0.1R to -0.2R); none with 65%+ wins passes the checks. Added for v2 before its first run: with no costs, the trader-stop lines are close to 0R (no edge before costs either).
 
