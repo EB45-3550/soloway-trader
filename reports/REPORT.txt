@@ -1,5 +1,10 @@
-SOLOWAY TRADER REPORT - Sunday December 27, 2026 13:21 New York time
+SOLOWAY TRADER REPORT - Sunday December 27, 2026 13:51 New York time
 ======================================================================
+COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
+  Starts at the next market open: QQQ buys $100,000; the main account keeps trading as usual.
+  (not in the contest) Practice account 2026-12-24: 98 trades, 48% won, avg -0.01R
+QQQ BUY-AND-HOLD (pretend $100,000): buys QQQ at the next market open, then holds it.
+
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
 LIVE PAPER TRADING (real prices, pretend money)
@@ -11,18 +16,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-27 11:20] Report sent to GitHub.
-    [2026-12-27 11:20] All available days studied. Waiting for new market data...
-    [2026-12-27 11:50] Studied ITW (0 days), ILMN (0 days), INCY (0 days), IR (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
-    [2026-12-27 11:50] Report sent to GitHub.
-    [2026-12-27 11:50] All available days studied. Waiting for new market data...
-    [2026-12-27 12:20] Studied PODD (0 days), IBKR (0 days), ICE (0 days), IFF (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
-    [2026-12-27 12:21] Report sent to GitHub.
-    [2026-12-27 12:21] All available days studied. Waiting for new market data...
     [2026-12-27 12:51] Studied IP (0 days), INTU (0 days), ISRG (0 days), IVZ (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
     [2026-12-27 12:51] Report sent to GitHub.
     [2026-12-27 12:51] All available days studied. Waiting for new market data...
     [2026-12-27 13:21] Studied INVH (0 days), IQV (0 days), IRM (0 days), JBHT (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
+    [2026-12-27 13:21] Report sent to GitHub.
+    [2026-12-27 13:21] All available days studied. Waiting for new market data...
+    [2026-12-27 13:51] Updated to the newest version: always_on.py, hold.py, stocks_vs_qqq.py
+    [2026-12-27 13:51] Restarting to use the new version...
+    [2026-12-27 13:51] Live dashboard: http://localhost:8050  (open it in your browser)
+    [2026-12-27 13:51] ALWAYS-ON started. Leave this window open; it keeps your Mac awake. Ctrl+C to stop.
+    [2026-12-27 13:51] Safety: stop <= 0.5% | daily loss limit 1.0% | flat by 15:50 | pretend money
+    [2026-12-27 13:51] Studied JBL (0 days), JKHY (0 days), J (0 days), JNJ (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
