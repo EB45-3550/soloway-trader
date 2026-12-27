@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Saturday December 26, 2026 21:12 New York time
+SOLOWAY TRADER REPORT - Saturday December 26, 2026 21:43 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,9 +11,6 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-26 19:12] Report sent to GitHub.
-    [2026-12-26 19:12] All available days studied. Waiting for new market data...
-    [2026-12-26 19:42] Studied COHR (0 days), CL (0 days), CMCSA (0 days), FIX (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
     [2026-12-26 19:42] Report sent to GitHub.
     [2026-12-26 19:42] All available days studied. Waiting for new market data...
     [2026-12-26 20:12] Studied COP (0 days), ED (0 days), STZ (0 days), CEG (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
@@ -23,6 +20,9 @@ LIVE PAPER TRADING (real prices, pretend money)
     [2026-12-26 20:42] Report sent to GitHub.
     [2026-12-26 20:42] All available days studied. Waiting for new market data...
     [2026-12-26 21:12] Studied CSGP (0 days), CRH (0 days), CRWD (0 days), CCI (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
+    [2026-12-26 21:13] Report sent to GitHub.
+    [2026-12-26 21:13] All available days studied. Waiting for new market data...
+    [2026-12-26 21:43] Studied CSX (0 days), CMI (0 days), CVS (0 days), DHR (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
