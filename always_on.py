@@ -328,6 +328,11 @@ def write_report(cfg, live: Autopilot | None):
             print(history.status(cfg))
         except Exception:
             pass
+        try:
+            import hold
+            print("\n" + hold.line())
+        except Exception:
+            pass
         print("\nLIVE PAPER TRADING (real prices, pretend money)")
         start = getattr(broker, "start_value", cfg["starting_cash"])
         # account value includes open trades (cash alone leaves out the money held in an open trade)
@@ -600,6 +605,12 @@ def live_day(cfg, demo: bool) -> Autopilot:
                 log(f"practice account error this cycle: {e}")
         ap.broker.save()
         prices = {t: round(float(df["Close"].iat[-1]), 2) for t, df in frames.items()}
+        try:                                          # QQQ buy-and-hold pretend account (Erik 2026-12-27)
+            import hold
+            if "QQQ" in all_frames:
+                hold.on_price(float(all_frames["QQQ"]["Close"].iat[-1]), now)
+        except Exception as e:
+            log(f"QQQ hold account: {e}")
         detail = f"Live paper trading {len(frames)} markets" + (f" - stopped for today: {ap.halted}" if ap.halted else "")
         dashboard.write_status("live", detail, prices)
         try:
@@ -662,6 +673,7 @@ YARDSTICKS = [   # (module, report name, what it is) - in the order they run eac
     ("confirm", "confirm.txt", "two-close breakout test (Gareth Soloway video idea)"),
     ("range_filter", "range_filter.txt", "daily-range target filter (video idea)"),
     ("value_area", "value_area.txt", "outside-value day test (video idea, long price history)"),
+    ("hold", "qqq_hold.txt", "QQQ buy-and-hold: yearly returns and worst drops"),
     ("noise_costs", "noise_costs.txt", "noise band at 0-0.03% costs vs buy-and-hold"),
     ("winrate", "winrate.txt", "win-rate search: stops and targets for Erik's 70% goal"),
     ("book_long", "book_long.txt", "every strategy over the long price history (summary so far)"),
