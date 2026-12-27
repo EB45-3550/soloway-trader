@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Sunday December 27, 2026 05:17 New York time
+SOLOWAY TRADER REPORT - Sunday December 27, 2026 05:47 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,9 +11,6 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-27 03:16] Report sent to GitHub.
-    [2026-12-27 03:16] All available days studied. Waiting for new market data...
-    [2026-12-27 03:46] Studied EXE (0 days), EXPE (0 days), EXPD (0 days), EXR (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
     [2026-12-27 03:46] Report sent to GitHub.
     [2026-12-27 03:46] All available days studied. Waiting for new market data...
     [2026-12-27 04:16] Studied FFIV (0 days), FDS (0 days), FICO (0 days), FAST (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
@@ -23,6 +20,9 @@ LIVE PAPER TRADING (real prices, pretend money)
     [2026-12-27 04:47] Report sent to GitHub.
     [2026-12-27 04:47] All available days studied. Waiting for new market data...
     [2026-12-27 05:17] Studied FIS (0 days), FITB (0 days), FSLR (0 days), FE (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
+    [2026-12-27 05:17] Report sent to GitHub.
+    [2026-12-27 05:17] All available days studied. Waiting for new market data...
+    [2026-12-27 05:47] Studied FISV (0 days), FLEX (0 days), F (0 days), FTNT (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
