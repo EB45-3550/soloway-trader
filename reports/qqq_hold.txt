@@ -1,0 +1,33 @@
+QQQ BUY-AND-HOLD HISTORY (2026-12-27 18:29)  - measuring only
+From the stored 5-minute prices (split-adjusted; dividends, about 0.5-0.7% a year, are not included).
+QQQ BUY-AND-HOLD (pretend $100,000): buys QQQ at the next market open, then holds it.
+
+2016-12-27 to 2026-12-22: $120.85 -> $669.23, about +18.7% a year
+Return by calendar year (first to last close in the data):
+  2016:   -1.9%  (part year)
+  2017:  +31.4%
+  2018:   -1.0%
+  2019:  +37.8%
+  2020:  +47.5%
+  2021:  +26.8%
+  2022:  -33.0%
+  2023:  +53.7%
+  2024:  +24.8%
+  2025:  +20.2%
+  2026:   +8.9%  (part year)
+
+Worst drop from a high (closing prices): -35.6%, from 2021-11-19 to 2022-12-28; back to the old high on 2023-12-15.
+Worst drop within each year (closing prices):
+  2016: -1.9%
+  2017: -5.3%
+  2018: -23.6%
+  2019: -10.9%
+  2020: -28.4%
+  2021: -10.9%
+  2022: -35.3%
+  2023: -10.9%
+  2024: -13.5%
+  2025: -22.9%
+  2026: -19.7%
+
+Holding means riding out drops like these with no stop; a stop would sell near the bottom.
