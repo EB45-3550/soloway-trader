@@ -29,16 +29,33 @@ def state() -> dict:
         return {}
 
 
-def on_price(px: float, when: datetime) -> None:
-    """Called every live cycle with QQQ's latest price: buys once, then tracks the value."""
+BUY_COST = 0.0002          # 0.02% slippage on the buy, like the trader's own trades
+
+
+def on_price(px: float, when: datetime, main_value: float | None = None) -> None:
+    """Called every live cycle with QQQ's latest price and the main account's value: buys once,
+    then tracks both sides of the competition (value each day, peaks and worst drops)."""
     if not px or px <= 0:
         return
     s = state()
     if not s.get("shares"):
         s = {"ticker": TICKER, "bought_at": round(px, 2), "bought_on": f"{when:%Y-%m-%d %H:%M}",
-             "shares": round(START_CASH / px, 4), "start": START_CASH}
+             "shares": round(START_CASH / (px * (1 + BUY_COST)), 4), "start": START_CASH,
+             "main_start": round(main_value, 2) if main_value else None, "daily": {}, "peak": {}, "worst": {}}
     s["last"] = round(px, 2)
     s["last_time"] = f"{when:%Y-%m-%d %H:%M}"
+    vals = {"qqq": s["shares"] * px}
+    if main_value and s.get("main_start"):
+        vals["main"] = main_value
+    for k, v in vals.items():
+        start = s["start"] if k == "qqq" else s["main_start"]
+        pct = (v / start - 1) * 100
+        s.setdefault("peak", {})[k] = max(s.get("peak", {}).get(k, pct), pct)
+        dd = pct - s["peak"][k]
+        s.setdefault("worst", {})[k] = min(s.get("worst", {}).get(k, 0.0), round(dd, 3))
+        s.setdefault("daily", {}).setdefault(f"{when:%Y-%m-%d}", {})[k] = round(pct, 4)
+    if main_value:
+        s["main_last"] = round(main_value, 2)
     FILE.write_text(json.dumps(s))
 
 
@@ -49,6 +66,38 @@ def line() -> str:
     value = s["shares"] * s["last"]
     return (f"QQQ BUY-AND-HOLD (pretend money, no trading): bought {s['shares']:.2f} shares at ${s['bought_at']:.2f} "
             f"on {s['bought_on']}; now ${s['last']:.2f} -> ${value:,.2f} ({(value / s['start'] - 1) * 100:+.2f}%)")
+
+
+def scoreboard(practice: str | None = None) -> str:
+    """Competition (Erik, 2026-12-27): QQQ buy-and-hold vs the main day-trading account."""
+    s = state()
+    out = ["COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)"]
+    if not s.get("shares") or not s.get("main_start"):
+        out.append("  Starts at the next market open: QQQ buys $100,000; the main account keeps trading as usual.")
+        if practice:
+            out.append(f"  (not in the contest) {practice}")
+        return "\n".join(out)
+    q = (s["shares"] * s["last"] / s["start"] - 1) * 100
+    m = (s.get("main_last", s["main_start"]) / s["main_start"] - 1) * 100
+    days = sorted(s.get("daily", {}))
+    wq = wm = 0
+    prev = {"qqq": 0.0, "main": 0.0}
+    for d in days:
+        v = s["daily"][d]
+        if "qqq" in v and "main" in v:
+            gq, gm = v["qqq"] - prev["qqq"], v["main"] - prev["main"]
+            wq += gq > gm
+            wm += gm > gq
+            prev = {"qqq": v["qqq"], "main": v["main"]}
+    lead = "QQQ" if q > m else "Main account" if m > q else "Nobody"
+    out.append(f"  Since {s['bought_on']} ({len(days)} trading day{'s' if len(days) != 1 else ''}):")
+    out.append(f"    QQQ hold     : {q:+.2f}%  (${s['shares'] * s['last']:,.2f})   worst drop so far {s.get('worst', {}).get('qqq', 0):.2f}%")
+    out.append(f"    Main account : {m:+.2f}%  (${s.get('main_last', s['main_start']):,.2f})   worst drop so far {s.get('worst', {}).get('main', 0):.2f}%")
+    out.append(f"    Leader: {lead}" + (f" by {abs(q - m):.2f} points" if lead != "Nobody" else "")
+               + f".  Days won: QQQ {wq}, main {wm}.")
+    if practice:
+        out.append(f"    (not in the contest) {practice}")
+    return "\n".join(out)
 
 
 def run(cfg=None, out="hold.txt", load=None) -> str:

@@ -318,6 +318,22 @@ def write_report(cfg, live: Autopilot | None):
     with contextlib.redirect_stdout(out):
         print(f"SOLOWAY TRADER REPORT - {datetime.now(ET):%A %B %d, %Y %H:%M} New York time")
         print("=" * 70)
+        try:                                          # Erik 2026-12-27: QQQ vs main account competition
+            import hold
+            pr = None
+            pt = st.HERE / "practice_today.json"
+            if pt.exists():
+                c = json.loads(pt.read_text())
+                rows = c.get("closed", [])
+                if rows:
+                    pr = (f"Practice account {c.get('date')}: {len(rows)} trades, "
+                          f"{sum(1 for r in rows if r.get('R', 0) > 0) / len(rows) * 100:.0f}% won, "
+                          f"avg {sum(r.get('R', 0) for r in rows) / len(rows):+.2f}R")
+            print(hold.scoreboard(pr))
+            print(hold.line())
+            print()
+        except Exception as e:
+            print(f"(competition scoreboard unavailable: {e})")
         broker = live.broker if live else st.make_broker(cfg)
         if watchdog.sleeps:
             print("\nWARNING - times nothing ran:")
@@ -326,11 +342,6 @@ def write_report(cfg, live: Autopilot | None):
         try:
             import history
             print(history.status(cfg))
-        except Exception:
-            pass
-        try:
-            import hold
-            print("\n" + hold.line())
         except Exception:
             pass
         print("\nLIVE PAPER TRADING (real prices, pretend money)")
@@ -608,7 +619,9 @@ def live_day(cfg, demo: bool) -> Autopilot:
         try:                                          # QQQ buy-and-hold pretend account (Erik 2026-12-27)
             import hold
             if "QQQ" in all_frames:
-                hold.on_price(float(all_frames["QQQ"]["Close"].iat[-1]), now)
+                eq = ap.broker.equity({t: float(f["Close"].iat[-1]) for t, f in all_frames.items()
+                                       if t in ap.broker.positions})
+                hold.on_price(float(all_frames["QQQ"]["Close"].iat[-1]), now, eq)
         except Exception as e:
             log(f"QQQ hold account: {e}")
         detail = f"Live paper trading {len(frames)} markets" + (f" - stopped for today: {ap.halted}" if ap.halted else "")
