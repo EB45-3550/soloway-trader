@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Saturday December 26, 2026 23:44 New York time
+SOLOWAY TRADER REPORT - Sunday December 27, 2026 00:14 New York time
 ======================================================================
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -11,9 +11,6 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-26 21:43] Report sent to GitHub.
-    [2026-12-26 21:43] All available days studied. Waiting for new market data...
-    [2026-12-26 22:13] Studied DRI (0 days), DDOG (0 days), DVA (0 days), DECK (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
     [2026-12-26 22:13] Report sent to GitHub.
     [2026-12-26 22:13] All available days studied. Waiting for new market data...
     [2026-12-26 22:43] Studied DE (0 days), DELL (0 days), DAL (0 days), DVN (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
@@ -23,6 +20,9 @@ LIVE PAPER TRADING (real prices, pretend money)
     [2026-12-26 23:14] Report sent to GitHub.
     [2026-12-26 23:14] All available days studied. Waiting for new market data...
     [2026-12-26 23:44] Studied DLTR (0 days), D (0 days), DPZ (0 days), DASH (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
+    [2026-12-26 23:44] Report sent to GitHub.
+    [2026-12-26 23:44] All available days studied. Waiting for new market data...
+    [2026-12-27 00:14] Studied DOV (0 days), DOW (0 days), DHI (0 days), DTE (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
