@@ -1,4 +1,4 @@
-DAILY-RANGE TARGET FILTER (2026-12-26 18:07)  - measuring only, from a video Erik shared
+DAILY-RANGE TARGET FILTER (2026-12-27 18:25)  - measuring only, from a video Erik shared
 Skip a buy whose target is above yesterday's close + the 14-day average daily range (shorts: below yesterday's close - that range). Uses the trades already made, with their real costs.
 Prediction written before the first run: under 15% of trades skipped; skipped trades slightly worse but not clearly (under 0.1R, luck chance above 1%, not in both halves).
 
