@@ -1,4 +1,4 @@
-RANDOM-ENTRY YARDSTICK (2026-12-26 17:12)
+RANDOM-ENTRY YARDSTICK (2026-12-27 17:30)
 Same stock, day, side and stop; target 2x stop; out at 15:50. Only the entry moment differs.
 strategy                           trades strategy R  random R    edge  luck p  verdict
 VWAP reclaim                          476     -0.012    -0.060  +0.048   0.055  no better than random
