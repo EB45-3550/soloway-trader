@@ -1,29 +1,29 @@
-MARKET-HEALTH YARDSTICK (2026-12-27 17:23)
-14244 trades on 57 days; cut-offs set on days before 2026-11-13, judged on 6975 newer trades.
-Score cut-offs from the older days: low below 65, high from 67.
+MARKET-HEALTH YARDSTICK (2026-12-28 17:17)
+14702 trades on 58 days; cut-offs set on days before 2026-11-16, judged on 7189 newer trades.
+Score cut-offs from the older days: low below 65, high from 69.
 
 OLDER (cut-offs set here):
-  all trades: 7269 trades, won 45%, avg -0.063R
-  long  | current rule: risk normal 2967 trades, won 47%, avg -0.032R | risk high 758 trades, won 45%, avg -0.025R
-        | six-sign score: high 1174 trades, won 40%, avg -0.170R | middle 1439 trades, won 52%, avg +0.088R | low 1112 trades, won 46%, avg -0.036R
-  short | current rule: risk normal 3071 trades, won 41%, avg -0.112R | risk high 473 trades, won 51%, avg -0.003R
-        | six-sign score: high 1192 trades, won 43%, avg -0.088R | middle 1188 trades, won 45%, avg -0.066R | low 1164 trades, won 41%, avg -0.138R
-  all   | current rule: risk normal 6038 trades, won 44%, avg -0.072R | risk high 1231 trades, won 47%, avg -0.017R
-        | six-sign score: high 2366 trades, won 41%, avg -0.129R | middle 2627 trades, won 49%, avg +0.018R | low 2276 trades, won 43%, avg -0.088R
-  sizing by current rule:            kept 7269 trades, avg -0.067R per full-size unit, total -448.1R
-  sizing by six-sign score:          kept 4993 trades, avg -0.076R per full-size unit, total -281.0R
-  six-sign score, mirrored for shorts: kept 2613 trades, avg -0.072R per full-size unit, total -136.7R
-  link between score and the day's average result (-1 to +1): -0.28 over 28 days
+  all trades: 7513 trades, won 44%, avg -0.068R
+  long  | current rule: risk normal 2967 trades, won 47%, avg -0.032R | risk high 932 trades, won 44%, avg -0.056R
+        | six-sign score: high 1258 trades, won 39%, avg -0.197R | middle 1529 trades, won 52%, avg +0.093R | low 1112 trades, won 46%, avg -0.036R
+  short | current rule: risk normal 3071 trades, won 41%, avg -0.112R | risk high 543 trades, won 49%, avg -0.042R
+        | six-sign score: high 1063 trades, won 43%, avg -0.080R | middle 1387 trades, won 44%, avg -0.086R | low 1164 trades, won 41%, avg -0.138R
+  all   | current rule: risk normal 6038 trades, won 44%, avg -0.072R | risk high 1475 trades, won 46%, avg -0.051R
+        | six-sign score: high 2321 trades, won 41%, avg -0.144R | middle 2916 trades, won 48%, avg +0.008R | low 2276 trades, won 43%, avg -0.088R
+  sizing by current rule:            kept 7513 trades, avg -0.070R per full-size unit, total -475.2R
+  sizing by six-sign score:          kept 5237 trades, avg -0.085R per full-size unit, total -322.6R
+  six-sign score, mirrored for shorts: kept 2787 trades, avg -0.088R per full-size unit, total -177.4R
+  link between score and the day's average result (-1 to +1): -0.35 over 29 days
 
 NEWER (the real test):
-  all trades: 6975 trades, won 44%, avg -0.105R
-  long  | current rule: risk normal none | risk high 3527 trades, won 42%, avg -0.125R
-        | six-sign score: high 1113 trades, won 43%, avg -0.118R | middle none | low 2414 trades, won 42%, avg -0.129R
-  short | current rule: risk normal none | risk high 3448 trades, won 45%, avg -0.084R
-        | six-sign score: high 782 trades, won 42%, avg -0.169R | middle none | low 2666 trades, won 46%, avg -0.060R
-  all   | current rule: risk normal none | risk high 6975 trades, won 44%, avg -0.105R
-        | six-sign score: high 1895 trades, won 43%, avg -0.139R | middle none | low 5080 trades, won 44%, avg -0.093R
-  sizing by current rule:            kept 6975 trades, avg -0.105R per full-size unit, total -366.9R
-  sizing by six-sign score:          kept 1895 trades, avg -0.139R per full-size unit, total -263.6R
-  six-sign score, mirrored for shorts: kept 1854 trades, avg -0.104R per full-size unit, total -192.4R
-  link between score and the day's average result (-1 to +1): -0.11 over 29 days
+  all trades: 7189 trades, won 44%, avg -0.102R
+  long  | current rule: risk normal 237 trades, won 40%, avg -0.061R | risk high 3353 trades, won 43%, avg -0.122R
+        | six-sign score: high 1176 trades, won 43%, avg -0.096R | middle none | low 2414 trades, won 42%, avg -0.129R
+  short | current rule: risk normal 221 trades, won 38%, avg -0.189R | risk high 3378 trades, won 45%, avg -0.080R
+        | six-sign score: high 933 trades, won 42%, avg -0.163R | middle none | low 2666 trades, won 46%, avg -0.060R
+  all   | current rule: risk normal 458 trades, won 39%, avg -0.123R | risk high 6731 trades, won 44%, avg -0.101R
+        | six-sign score: high 2109 trades, won 42%, avg -0.126R | middle none | low 5080 trades, won 44%, avg -0.093R
+  sizing by current rule:            kept 7189 trades, avg -0.104R per full-size unit, total -396.0R
+  sizing by six-sign score:          kept 2109 trades, avg -0.126R per full-size unit, total -265.6R
+  six-sign score, mirrored for shorts: kept 1917 trades, avg -0.089R per full-size unit, total -166.9R
+  link between score and the day's average result (-1 to +1): -0.07 over 29 days
