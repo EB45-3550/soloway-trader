@@ -1,6 +1,45 @@
 {
-  "cash": 99994.49352907849,
-  "positions": {},
+  "cash": 99257.31097799206,
+  "positions": {
+    "SPY": {
+      "ticker": "SPY",
+      "setup": "trend pullback (Holy Grail)",
+      "side": "short",
+      "entry_date": "2026-12-28 10:20",
+      "entry": 737.1825510864257,
+      "stop": 740.8684638418578,
+      "initial_stop": 740.8684638418578,
+      "target": 729.8107255755617,
+      "shares": 1,
+      "bars_held": 1,
+      "partial_done": false,
+      "realized": 0.0,
+      "a_setup": false,
+      "last_bar": "2026-12-28 10:20",
+      "mfe_R": 0.13634571515667723,
+      "mae_R": 0.07527874495173227,
+      "ctx": {
+        "ticker": "SPY",
+        "setup": "trend pullback (Holy Grail)",
+        "side": "short",
+        "a_setup": false,
+        "time": "10:15",
+        "bias": "range",
+        "rsi": 46.6,
+        "market": "normal",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 0.38,
+        "swing": "normal",
+        "last30": "against the trade",
+        "volume": "light",
+        "gap": "no gap",
+        "day_move": "day flat",
+        "weekday": "Monday",
+        "acct": "main"
+      }
+    }
+  },
   "full_shares": {
     "GC=F": 0.08,
     "TTWO": 2,
@@ -35,7 +74,8 @@
     "RDDT": 5,
     "SMCI": 44,
     "HPE": 24,
-    "MRVL": 7
+    "MRVL": 7,
+    "SPY": 1
   },
   "discipline": {
     "strikes": {
@@ -102,7 +142,8 @@
       "2026-12-21": 0.007266146577636573,
       "2026-12-22": 0.12474476926201497,
       "2026-12-23": 0.0644374827438353,
-      "2026-12-24": 0.040544594222552854
+      "2026-12-24": 0.040544594222552854,
+      "2026-12-28": 0.003686115730322837
     }
   },
   "closed": [
