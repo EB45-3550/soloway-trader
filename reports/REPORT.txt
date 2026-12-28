@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Sunday December 27, 2026 22:02 New York time
+SOLOWAY TRADER REPORT - Sunday December 27, 2026 22:32 New York time
 ======================================================================
 COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
   Starts at the next market open: QQQ buys $100,000; the main account keeps trading as usual.
@@ -16,9 +16,6 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-27 21:01] Report sent to GitHub.
-    [2026-12-27 21:01] All available days studied. Waiting for new market data...
-    [2026-12-27 21:32] Studied MCO (0 days), MS (0 days), MOS (0 days), MSI (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
     [2026-12-27 21:32] Report sent to GitHub.
     [2026-12-27 21:32] All available days studied. Waiting for new market data...
     [2026-12-27 22:02] Updated to the newest version: always_on.py, trend200.py
@@ -28,6 +25,9 @@ LIVE PAPER TRADING (real prices, pretend money)
     [2026-12-27 22:02] Safety: stop <= 0.5% | daily loss limit 1.0% | flat by 15:50 | pretend money
     [2026-12-27 22:02] Studied MSCI (0 days), NDAQ (0 days), NTAP (0 days), NEM (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
     [2026-12-27 22:02] Evening test: QQQ 200-day trend rule vs holding QQQ (short video idea)...
+    [2026-12-27 22:02] Report sent to GitHub.
+    [2026-12-27 22:02] All available days studied. Waiting for new market data...
+    [2026-12-27 22:32] Studied NWSA (0 days), NWS (0 days), NEE (0 days), NKE (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
