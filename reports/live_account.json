@@ -1,45 +1,6 @@
 {
-  "cash": 98964.55185301798,
-  "positions": {
-    "AAPL": {
-      "ticker": "AAPL",
-      "setup": "MACD trend cross",
-      "side": "short",
-      "entry_date": "2026-12-28 11:20",
-      "entry": 343.4463116455078,
-      "stop": 345.16354320373534,
-      "initial_stop": 345.16354320373534,
-      "target": 340.01184852905277,
-      "shares": 3,
-      "bars_held": 11,
-      "partial_done": false,
-      "realized": 0.0,
-      "a_setup": false,
-      "last_bar": "2026-12-28 12:10",
-      "mfe_R": 0.009503068848451212,
-      "mae_R": 0.5320620283718449,
-      "ctx": {
-        "ticker": "AAPL",
-        "setup": "MACD trend cross",
-        "side": "short",
-        "a_setup": false,
-        "time": "11:15",
-        "bias": "range",
-        "rsi": 42.3,
-        "market": "normal",
-        "news": "high-impact",
-        "stop_pct": 0.5,
-        "dist_atr": 2.66,
-        "swing": "calm",
-        "last30": "flat",
-        "volume": "light",
-        "gap": "no gap",
-        "day_move": "day flat",
-        "weekday": "Monday",
-        "acct": "main"
-      }
-    }
-  },
+  "cash": 99991.73308686809,
+  "positions": {},
   "full_shares": {
     "GC=F": 0.08,
     "TTWO": 2,
@@ -85,7 +46,7 @@
       "2026-12-22": 15,
       "2026-12-23": 13,
       "2026-12-24": 4,
-      "2026-12-28": 2
+      "2026-12-28": 3
     },
     "streak": {
       "overnight range breakout (gold)": [
@@ -139,6 +100,10 @@
       "VWAP reclaim": [
         "2026-12",
         0
+      ],
+      "MACD trend cross": [
+        "2026-12",
+        1
       ]
     },
     "risk_today": {
@@ -2896,6 +2861,50 @@
         "gave_back",
         "news_headwind",
         "b_setup"
+      ]
+    },
+    {
+      "ticker": "AAPL",
+      "setup": "MACD trend cross",
+      "side": "short",
+      "entry_date": "2026-12-28 11:20",
+      "entry": 343.45,
+      "exit_date": "2026-12-28 12:15",
+      "exit": 344.5,
+      "shares": 3,
+      "pnl": -3.16,
+      "R": -0.61,
+      "exit_reason": "time stop",
+      "a_setup": false,
+      "bars_held": 12,
+      "mfe_R": 0.01,
+      "mae_R": 0.58,
+      "ctx": {
+        "ticker": "AAPL",
+        "setup": "MACD trend cross",
+        "side": "short",
+        "a_setup": false,
+        "time": "11:15",
+        "bias": "range",
+        "rsi": 42.3,
+        "market": "normal",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 2.66,
+        "swing": "calm",
+        "last30": "flat",
+        "volume": "light",
+        "gap": "no gap",
+        "day_move": "day flat",
+        "weekday": "Monday",
+        "acct": "main"
+      },
+      "exit_cost": true,
+      "why_lost": [
+        "no_follow_through",
+        "news_headwind",
+        "b_setup",
+        "far_from_level"
       ]
     }
   ],
