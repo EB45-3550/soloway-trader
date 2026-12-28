@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Monday December 28, 2026 01:04 New York time
+SOLOWAY TRADER REPORT - Monday December 28, 2026 01:34 New York time
 ======================================================================
 COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
   Starts at the next market open: QQQ buys $100,000; the main account keeps trading as usual.
@@ -16,9 +16,6 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-27 23:03] Report sent to GitHub.
-    [2026-12-27 23:03] All available days studied. Waiting for new market data...
-    [2026-12-27 23:33] Studied NOC (0 days), NCLH (0 days), NRG (0 days), NUE (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
     [2026-12-27 23:33] Report sent to GitHub.
     [2026-12-27 23:33] All available days studied. Waiting for new market data...
     [2026-12-28 00:03] Studied NVR (0 days), NXPI (0 days), ORLY (0 days), OXY (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
@@ -28,6 +25,9 @@ LIVE PAPER TRADING (real prices, pretend money)
     [2026-12-28 00:34] Report sent to GitHub.
     [2026-12-28 00:34] All available days studied. Waiting for new market data...
     [2026-12-28 01:04] Studied OKE (0 days), OTIS (0 days), PCAR (0 days), PKG (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
+    [2026-12-28 01:04] Report sent to GitHub.
+    [2026-12-28 01:04] All available days studied. Waiting for new market data...
+    [2026-12-28 01:34] Studied PANW (0 days), PH (0 days), PAYX (0 days), PYPL (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
