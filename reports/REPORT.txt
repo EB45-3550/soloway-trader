@@ -1,12 +1,12 @@
-SOLOWAY TRADER REPORT - Monday December 28, 2026 12:55 New York time
+SOLOWAY TRADER REPORT - Monday December 28, 2026 13:15 New York time
 ======================================================================
 COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
   Since 2026-12-28 09:31 (1 trading day):
-    QQQ hold     : -0.81%  ($99,185.46)   worst drop so far -1.18%
+    QQQ hold     : -0.73%  ($99,267.71)   worst drop so far -1.18%
     Main account : -0.00%  ($99,991.73)   worst drop so far -0.02%
-    Leader: Main account by 0.81 points.  Days won: QQQ 0, main 1.
-    (not in the contest) Practice account 2026-12-28: 205 trades, 36% won, avg -0.19R
-QQQ BUY-AND-HOLD (pretend money, no trading): bought 146.86 shares at $680.77 on 2026-12-28 09:31; now $675.36 -> $99,185.46 (-0.81%)
+    Leader: Main account by 0.73 points.  Days won: QQQ 0, main 1.
+    (not in the contest) Practice account 2026-12-28: 217 trades, 36% won, avg -0.17R
+QQQ BUY-AND-HOLD (pretend money, no trading): bought 146.86 shares at $680.77 on 2026-12-28 09:31; now $675.92 -> $99,267.71 (-0.73%)
 
 Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
@@ -19,20 +19,20 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
     2026-12-28: 6 trades, 3 won, P&L -2.76
-  Practice account on live prices today (takes every setup, quarter size, to learn faster): 205 trades, 73 won, -38.6R, 100 open
+  Practice account on live prices today (takes every setup, quarter size, to learn faster): 217 trades, 79 won, -37.9R, 100 open
   Latest activity:
-    [2026-12-28 12:50] PRACTICE APO: time stop - sold 13 @ 116.81  P&L +0.56
-    [2026-12-28 12:50] PRACTICE LRCX: partial at 1R - sold 4 @ 180.56  P&L +3.48
-    [2026-12-28 12:50] PRACTICE STX: why it lost: lower-quality B-setup (no extra confluence)
-    [2026-12-28 12:50] PRACTICE STX: stop - sold 2 @ 599.61  P&L -6.27
-    [2026-12-28 12:50] PRACTICE SMCI: partial at 1R - sold 29 @ 26.49  P&L +3.71
-    [2026-12-28 12:55] PRACTICE STX: BUY 2 @ 600.03 (RSI-2 dip buy)  stop 597.03 (-0.50%)  target 606.03 (+1.00%)  max loss $6.00 = 0.02% of account
-    [2026-12-28 12:55] PRACTICE KKR: SELL SHORT 16 @ 93.39 (break-and-back, A-setup)  stop 93.86 (-0.50%)  target 92.46 (+1.00%)  max loss $7.47 = 0.03% of account
-    [2026-12-28 12:55] PRACTICE ELV: SELL SHORT 3 @ 390.13 (WaveTrend (LazyBear))  stop 392.08 (-0.50%)  target 386.23 (+1.00%)  max loss $5.85 = 0.02% of account
-    [2026-12-28 12:55] PRACTICE GILD: SELL SHORT 9 @ 165.64 (inside-bar breakout)  stop 166.47 (-0.50%)  target 163.98 (+1.00%)  max loss $7.45 = 0.03% of account
-    [2026-12-28 12:55] PRACTICE TRGP: test trade at quarter size for retired strategy 'inside-bar breakout'
-    [2026-12-28 12:55] PRACTICE TRGP: BUY 4 @ 317.03 (inside-bar breakout)  stop 315.44 (-0.50%)  target 320.20 (+1.00%)  max loss $6.34 = 0.03% of account
-    [2026-12-28 12:55] PRACTICE EMR: BUY 9 @ 164.73 (RSI-2 dip buy)  stop 163.91 (-0.50%)  target 166.38 (+1.00%)  max loss $7.41 = 0.03% of account
+    [2026-12-28 13:10] PRACTICE AAPL: BUY 4 @ 344.28 (RSI-2 dip buy)  stop 342.56 (-0.50%)  target 347.72 (+1.00%)  max loss $6.89 = 0.03% of account
+    [2026-12-28 13:10] PRACTICE MRNA: BUY 6 @ 228.86 (Bollinger + RSI (ChartArt))  stop 227.71 (-0.50%)  target 231.14 (+1.00%)  max loss $6.87 = 0.03% of account
+    [2026-12-28 13:10] PRACTICE ULTA: SELL SHORT 2 @ 600.88 (MACD trend cross)  stop 604.54 (-0.61%)  target 593.57 (+1.22%)  max loss $7.31 = 0.03% of account
+    [2026-12-28 13:10] PRACTICE DXCM: why it lost: went nowhere and was closed by the time stop: setup had no momentum; bought after the move was already stretched 
+    [2026-12-28 13:10] PRACTICE DXCM: time stop - sold 19 @ 81.69  P&L -4.52
+    [2026-12-28 13:10] PRACTICE ADBE: why it lost: went nowhere and was closed by the time stop: setup had no momentum; lower-quality B-setup (no extra confluence);
+    [2026-12-28 13:10] PRACTICE ADBE: time stop - sold 7 @ 207.54  P&L -0.41
+    [2026-12-28 13:10] PRACTICE SMCI: trail/breakeven stop - sold 29 @ 26.62  P&L -0.15
+    [2026-12-28 13:15] PRACTICE DELL: SELL SHORT 4 @ 353.38 (RSI-2 dip buy)  stop 355.15 (-0.50%)  target 349.85 (+1.00%)  max loss $7.07 = 0.03% of account
+    [2026-12-28 13:15] PRACTICE CRWD: test trade at quarter size for retired strategy 'MACD trend cross'
+    [2026-12-28 13:15] PRACTICE CRWD: BUY 6 @ 257.42 (MACD trend cross)  stop 256.13 (-0.50%)  target 260.01 (+1.01%)  max loss $7.77 = 0.03% of account
+    [2026-12-28 13:15] PRACTICE AKAM: BUY 13 @ 116.95 (SuperTrend flip)  stop 116.36 (-0.50%)  target 118.12 (+1.00%)  max loss $7.60 = 0.03% of account
   Setups seen but passed over on 2026-12-28 (count of 5-minute checks):
     SPY:   4x setup found, but an unfilled gap sat in the way (ceiling)
     QQQ:   8x setup found, but an unfilled gap sat in the way (ceiling)
@@ -206,10 +206,10 @@ DAILY SCORECARD (win rate, and average result per trade in R; the 5-day trend sh
    *2026-12-22:  114 trades  won  45%  avg -0.06R   | 5-day: won 45%, avg -0.06R
     2026-12-23:  188 trades  won  40%  avg -0.19R   | 5-day: won 42%, avg -0.14R
     2026-12-24:   98 trades  won  48%  avg -0.01R   | 5-day: won 43%, avg -0.11R
-    2026-12-28:  205 trades  won  36%  avg -0.19R   | 5-day: won 41%, avg -0.14R
+    2026-12-28:  217 trades  won  36%  avg -0.17R   | 5-day: won 41%, avg -0.13R
   Practice wider-stop trial (since 2026-12-23: stops up to 0.75%, target 1.5%):
-    stop 0.5% or less:  403 trades  won  37%  avg -0.21R
-    stop over 0.5%   :   88 trades  won  52%  avg +0.09R
+    stop 0.5% or less:  414 trades  won  37%  avg -0.20R
+    stop over 0.5%   :   89 trades  won  53%  avg +0.10R
   Older trades without the exit cost (3000): avg -0.037R as recorded, -0.077R with the exit cost added (left as recorded in the files).
 
 STUDYING PAST CHARTS: 514 stocks studied so far
