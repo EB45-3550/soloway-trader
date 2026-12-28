@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Sunday December 27, 2026 21:01 New York time
+SOLOWAY TRADER REPORT - Sunday December 27, 2026 21:32 New York time
 ======================================================================
 COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
   Starts at the next market open: QQQ buys $100,000; the main account keeps trading as usual.
@@ -16,9 +16,6 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-27 19:00] Report sent to GitHub.
-    [2026-12-27 19:00] All available days studied. Waiting for new market data...
-    [2026-12-27 19:30] Studied MAS (0 days), MA (0 days), MKC (0 days), MCD (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
     [2026-12-27 19:31] Report sent to GitHub.
     [2026-12-27 19:31] All available days studied. Waiting for new market data...
     [2026-12-27 20:01] Studied MCK (0 days), MDT (0 days), MRK (0 days), MET (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
@@ -28,6 +25,9 @@ LIVE PAPER TRADING (real prices, pretend money)
     [2026-12-27 20:31] Report sent to GitHub.
     [2026-12-27 20:31] All available days studied. Waiting for new market data...
     [2026-12-27 21:01] Studied MRNA (0 days), MDLZ (0 days), MPWR (0 days), MNST (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
+    [2026-12-27 21:01] Report sent to GitHub.
+    [2026-12-27 21:01] All available days studied. Waiting for new market data...
+    [2026-12-27 21:32] Studied MCO (0 days), MS (0 days), MOS (0 days), MSI (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
