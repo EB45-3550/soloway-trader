@@ -1,5 +1,5 @@
 {
-  "cash": 95373.10681137072,
+  "cash": 97116.48440642332,
   "positions": {
     "ON": {
       "ticker": "ON",
@@ -11,12 +11,12 @@
       "initial_stop": 68.53733887007903,
       "target": 67.51439351380922,
       "shares": 9,
-      "bars_held": 8,
+      "bars_held": 12,
       "partial_done": true,
       "realized": 2.9466963932708126,
       "a_setup": true,
-      "last_bar": "2026-12-28 11:15",
-      "mfe_R": 1.5436569875926571,
+      "last_bar": "2026-12-28 11:35",
+      "mfe_R": 1.572967957454379,
       "mae_R": 0.1279856607578038,
       "ctx": {
         "ticker": "ON",
@@ -39,44 +39,6 @@
         "acct": "main"
       }
     },
-    "LITE": {
-      "ticker": "LITE",
-      "setup": "break-and-back",
-      "side": "short",
-      "entry_date": "2026-12-28 10:55",
-      "entry": 624.4976951049805,
-      "stop": 624.4976951049805,
-      "initial_stop": 627.6201835805053,
-      "target": 618.2527181539308,
-      "shares": 1,
-      "bars_held": 5,
-      "partial_done": true,
-      "realized": 2.9982134341989877,
-      "a_setup": true,
-      "last_bar": "2026-12-28 11:15",
-      "mfe_R": 1.539699089767221,
-      "mae_R": 0.0,
-      "ctx": {
-        "ticker": "LITE",
-        "setup": "break-and-back",
-        "side": "short",
-        "a_setup": true,
-        "time": "10:50",
-        "bias": "down",
-        "rsi": 40.4,
-        "market": "normal",
-        "news": "high-impact",
-        "stop_pct": 0.5,
-        "dist_atr": 0.07,
-        "swing": "wild",
-        "last30": "flat",
-        "volume": "normal",
-        "gap": "gap with the trade",
-        "day_move": "day moved against us",
-        "weekday": "Monday",
-        "acct": "main"
-      }
-    },
     "HPE": {
       "ticker": "HPE",
       "setup": "break-and-back",
@@ -87,12 +49,12 @@
       "initial_stop": 49.88324681496047,
       "target": 49.13872074309541,
       "shares": 25,
-      "bars_held": 4,
+      "bars_held": 8,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": false,
-      "last_bar": "2026-12-28 11:15",
-      "mfe_R": 0.3830780911672596,
+      "last_bar": "2026-12-28 11:35",
+      "mfe_R": 0.6248481603095412,
       "mae_R": 0.30191404827305035,
       "ctx": {
         "ticker": "HPE",
@@ -125,13 +87,13 @@
       "initial_stop": 345.16354320373534,
       "target": 340.01184852905277,
       "shares": 3,
-      "bars_held": 0,
+      "bars_held": 4,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": false,
-      "last_bar": "2026-12-28 11:15",
-      "mfe_R": 0.0,
-      "mae_R": 0.0,
+      "last_bar": "2026-12-28 11:35",
+      "mfe_R": 0.009503068848451212,
+      "mae_R": 0.3690095978738395,
       "ctx": {
         "ticker": "AAPL",
         "setup": "MACD trend cross",
@@ -151,45 +113,6 @@
         "day_move": "day flat",
         "weekday": "Monday",
         "acct": "main"
-      }
-    },
-    "NVDA": {
-      "ticker": "NVDA",
-      "setup": "trend pullback (Holy Grail)",
-      "side": "short",
-      "entry_date": "2026-12-28 11:20",
-      "entry": 139.82203610229493,
-      "stop": 140.5211462828064,
-      "initial_stop": 140.5211462828064,
-      "target": 138.423815741272,
-      "shares": 8,
-      "bars_held": 0,
-      "partial_done": false,
-      "realized": 0.0,
-      "a_setup": false,
-      "last_bar": "2026-12-28 11:15",
-      "mfe_R": 0.0,
-      "mae_R": 0.0,
-      "ctx": {
-        "ticker": "NVDA",
-        "setup": "trend pullback (Holy Grail)",
-        "side": "short",
-        "a_setup": false,
-        "time": "11:15",
-        "bias": "down",
-        "rsi": 45.1,
-        "market": "normal",
-        "news": "high-impact",
-        "stop_pct": 0.5,
-        "dist_atr": 0.44,
-        "swing": "normal",
-        "last30": "flat",
-        "volume": "light",
-        "gap": "gap with the trade",
-        "day_move": "day moved against us",
-        "weekday": "Monday",
-        "acct": "main",
-        "pattern": "bear flag"
       }
     }
   },
@@ -237,7 +160,8 @@
       "2026-12-21": 1,
       "2026-12-22": 15,
       "2026-12-23": 13,
-      "2026-12-24": 4
+      "2026-12-24": 4,
+      "2026-12-28": 1
     },
     "streak": {
       "overnight range breakout (gold)": [
@@ -246,7 +170,7 @@
       ],
       "break-and-back": [
         "2026-12",
-        2
+        0
       ],
       "double-top": [
         "2026-12",
@@ -258,7 +182,7 @@
       ],
       "trend pullback (Holy Grail)": [
         "2026-12",
-        0
+        1
       ],
       "Bollinger + RSI (ChartArt)": [
         "2026-12",
@@ -2885,6 +2809,88 @@
       },
       "exit_cost": true,
       "why_lost": []
+    },
+    {
+      "ticker": "LITE",
+      "setup": "break-and-back",
+      "side": "short",
+      "entry_date": "2026-12-28 10:55",
+      "entry": 624.5,
+      "exit_date": "2026-12-28 11:25",
+      "exit": 618.38,
+      "shares": 2,
+      "pnl": 9.12,
+      "R": 1.46,
+      "exit_reason": "target",
+      "a_setup": true,
+      "bars_held": 7,
+      "mfe_R": 2.08,
+      "mae_R": 0.0,
+      "ctx": {
+        "ticker": "LITE",
+        "setup": "break-and-back",
+        "side": "short",
+        "a_setup": true,
+        "time": "10:50",
+        "bias": "down",
+        "rsi": 40.4,
+        "market": "normal",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 0.07,
+        "swing": "wild",
+        "last30": "flat",
+        "volume": "normal",
+        "gap": "gap with the trade",
+        "day_move": "day moved against us",
+        "weekday": "Monday",
+        "acct": "main"
+      },
+      "exit_cost": true,
+      "why_lost": []
+    },
+    {
+      "ticker": "NVDA",
+      "setup": "trend pullback (Holy Grail)",
+      "side": "short",
+      "entry_date": "2026-12-28 11:20",
+      "entry": 139.82,
+      "exit_date": "2026-12-28 11:30",
+      "exit": 140.55,
+      "shares": 8,
+      "pnl": -5.82,
+      "R": -1.04,
+      "exit_reason": "stop",
+      "a_setup": false,
+      "bars_held": 3,
+      "mfe_R": 0.33,
+      "mae_R": 1.06,
+      "ctx": {
+        "ticker": "NVDA",
+        "setup": "trend pullback (Holy Grail)",
+        "side": "short",
+        "a_setup": false,
+        "time": "11:15",
+        "bias": "down",
+        "rsi": 45.1,
+        "market": "normal",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 0.44,
+        "swing": "normal",
+        "last30": "flat",
+        "volume": "light",
+        "gap": "gap with the trade",
+        "day_move": "day moved against us",
+        "weekday": "Monday",
+        "acct": "main",
+        "pattern": "bear flag"
+      },
+      "exit_cost": true,
+      "why_lost": [
+        "news_headwind",
+        "b_setup"
+      ]
     }
   ],
   "deposits": [
