@@ -31,6 +31,28 @@ def _daily(df):
     return rth["Close"].groupby(rth.index.date).last()
 
 
+BREAK_GAP_DAYS = 60             # no prices for this many calendar days = a break in the data
+BREAK_JUMP = 3.0                 # one close to the next up 3x or down to a third = a break (ticker reused)
+
+
+def _clean(d):
+    """Keep only the prices after the last break in the data (bug fix 2026-12-28: tickers reused by another
+    company, e.g. SN, AXON and BNY, showed impossible years like +14,090%). Returns (series, break date or None)."""
+    if len(d) < 2:
+        return d, None
+    idx = list(d.index)
+    vals = d.values
+    cut = None
+    for i in range(1, len(idx)):
+        gap = (idx[i] - idx[i - 1]).days
+        r = vals[i] / vals[i - 1] if vals[i - 1] else float("inf")
+        if gap > BREAK_GAP_DAYS or r >= BREAK_JUMP or r <= 1 / BREAK_JUMP:
+            cut = i
+    if cut is None:
+        return d, None
+    return d.iloc[cut:], idx[cut]
+
+
 def _stats(d):
     yrs = max((d.index[-1] - d.index[0]).days / 365.25, 0.1)   # calendar years (missing days don't shrink it)
     tot = d.iloc[-1] / d.iloc[0] - 1
@@ -84,7 +106,9 @@ def run(cfg=None, out="stocks_vs_qqq.txt", load=None) -> str:
     lines = [f"STOCKS vs QQQ, BUY AND HOLD ({datetime.now():%Y-%m-%d %H:%M})  - measuring only",
              "HINDSIGHT WARNING: these are today's most-traded S&P 500 stocks, so companies that shrank, failed or "
              "left the index are missing - past winners are over-represented and 'beat QQQ' looks better than it "
-             "really was. Split-adjusted prices, dividends not included. (short) = less than ~10 years of prices.", ""]
+             "really was. Split-adjusted prices, dividends not included. (short) = less than ~10 years of prices. "
+             "(data break) = the prices had a long gap or an impossible one-day jump (usually a ticker reused by "
+             "another company), so only the prices after it are counted.", ""]
     qdf = load("QQQ")
     if qdf is None or not len(qdf):
         lines.append("No long history for QQQ stored yet.")
@@ -94,7 +118,7 @@ def run(cfg=None, out="stocks_vs_qqq.txt", load=None) -> str:
     q = _stats(qd)
     lines.append(f"QQQ: {q['first']} to {q['last']}: {q['tot']:+.0f}% total, {q['cagr']:+.1f}% a year, worst drop {q['dd']:.0f}%")
     lines.append("  by year: " + ", ".join(f"{y} {v * 100:+.0f}%" for y, v in q["years"].items()))
-    rows = []
+    rows, dropped = [], []
     for t in history.stored():
         if t == "QQQ":
             continue
@@ -104,10 +128,13 @@ def run(cfg=None, out="stocks_vs_qqq.txt", load=None) -> str:
             df = load(t)
             if df is None or len(df) < 1000:
                 continue
-            d = _daily(df)
+            d, brk = _clean(_daily(df))
+            if len(d) < 60:
+                dropped.append(t)
+                continue
             s = _stats(d)
             qs = _stats(qd[(qd.index >= s["first"]) & (qd.index <= s["last"])])
-            rows.append({"t": t, **s, "q_cagr": qs["cagr"], "short": s["n"] < FULL_DAYS, "d": d})
+            rows.append({"t": t, **s, "q_cagr": qs["cagr"], "short": s["n"] < FULL_DAYS, "d": d, "brk": brk})
         except Exception:
             continue
     full = [r for r in rows if not r["short"]]
@@ -138,11 +165,14 @@ def run(cfg=None, out="stocks_vs_qqq.txt", load=None) -> str:
                          f"1R target, costs): {best[0]} - they lost money, while holding QQQ made about {q['cagr']:.0f}% a year.")
     except Exception:
         pass
+    if dropped:
+        lines.append("Left out (too few prices after a data break): " + ", ".join(dropped))
     lines += ["", f"{'stock':7} {'per year':>9} {'QQQ same days':>14} {'total':>8} {'worst drop':>11}  years (return each calendar year)"]
     for r in sorted(rows, key=lambda r: -r["cagr"]):
         lines.append(f"{r['t']:7} {r['cagr']:>+8.1f}% {r['q_cagr']:>+13.1f}% {r['tot']:>+7.0f}% {r['dd']:>10.0f}%  "
                      + ", ".join(f"{y % 100:02d}:{v * 100:+.0f}" for y, v in r["years"].items())
-                     + ("  (short)" if r["short"] else ""))
+                     + ("  (short)" if r["short"] else "")
+                     + (f"  (data break: counted from {r['brk']})" if r.get("brk") else ""))
     text = "\n".join(lines)
     (HERE / out).write_text(text)
     png = HERE / "stocks_vs_qqq.png"
