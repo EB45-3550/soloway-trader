@@ -1,44 +1,6 @@
 {
-  "cash": 97730.12886674247,
+  "cash": 98964.55185301798,
   "positions": {
-    "HPE": {
-      "ticker": "HPE",
-      "setup": "break-and-back",
-      "side": "short",
-      "entry_date": "2026-12-28 11:00",
-      "entry": 49.63507145767212,
-      "stop": 49.88324681496047,
-      "initial_stop": 49.88324681496047,
-      "target": 49.13872074309541,
-      "shares": 25,
-      "bars_held": 11,
-      "partial_done": false,
-      "realized": 0.0,
-      "a_setup": false,
-      "last_bar": "2026-12-28 11:50",
-      "mfe_R": 0.6248481603095412,
-      "mae_R": 0.8660288386298266,
-      "ctx": {
-        "ticker": "HPE",
-        "setup": "break-and-back",
-        "side": "short",
-        "a_setup": false,
-        "time": "10:55",
-        "bias": "range",
-        "rsi": 33.5,
-        "market": "normal",
-        "news": "high-impact",
-        "stop_pct": 0.5,
-        "dist_atr": 0.14,
-        "swing": "wild",
-        "last30": "flat",
-        "volume": "light",
-        "gap": "gap with the trade",
-        "day_move": "day flat",
-        "weekday": "Monday",
-        "acct": "main"
-      }
-    },
     "AAPL": {
       "ticker": "AAPL",
       "setup": "MACD trend cross",
@@ -49,11 +11,11 @@
       "initial_stop": 345.16354320373534,
       "target": 340.01184852905277,
       "shares": 3,
-      "bars_held": 7,
+      "bars_held": 11,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": false,
-      "last_bar": "2026-12-28 11:50",
+      "last_bar": "2026-12-28 12:10",
       "mfe_R": 0.009503068848451212,
       "mae_R": 0.5320620283718449,
       "ctx": {
@@ -123,7 +85,7 @@
       "2026-12-22": 15,
       "2026-12-23": 13,
       "2026-12-24": 4,
-      "2026-12-28": 1
+      "2026-12-28": 2
     },
     "streak": {
       "overnight range breakout (gold)": [
@@ -132,7 +94,7 @@
       ],
       "break-and-back": [
         "2026-12",
-        0
+        1
       ],
       "double-top": [
         "2026-12",
@@ -2892,6 +2854,49 @@
       },
       "exit_cost": true,
       "why_lost": []
+    },
+    {
+      "ticker": "HPE",
+      "setup": "break-and-back",
+      "side": "short",
+      "entry_date": "2026-12-28 11:00",
+      "entry": 49.64,
+      "exit_date": "2026-12-28 12:05",
+      "exit": 49.89,
+      "shares": 25,
+      "pnl": -6.45,
+      "R": -1.04,
+      "exit_reason": "stop",
+      "a_setup": false,
+      "bars_held": 14,
+      "mfe_R": 0.62,
+      "mae_R": 1.11,
+      "ctx": {
+        "ticker": "HPE",
+        "setup": "break-and-back",
+        "side": "short",
+        "a_setup": false,
+        "time": "10:55",
+        "bias": "range",
+        "rsi": 33.5,
+        "market": "normal",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 0.14,
+        "swing": "wild",
+        "last30": "flat",
+        "volume": "light",
+        "gap": "gap with the trade",
+        "day_move": "day flat",
+        "weekday": "Monday",
+        "acct": "main"
+      },
+      "exit_cost": true,
+      "why_lost": [
+        "gave_back",
+        "news_headwind",
+        "b_setup"
+      ]
     }
   ],
   "deposits": [
