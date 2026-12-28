@@ -1,5 +1,5 @@
 {
-  "cash": 97735.29104192564,
+  "cash": 97219.07534470822,
   "positions": {
     "FLEX": {
       "ticker": "FLEX",
@@ -7,16 +7,16 @@
       "side": "long",
       "entry_date": "2026-12-28 14:30",
       "entry": 84.57690955810547,
-      "stop": 84.15402501031494,
+      "stop": 84.57690955810547,
       "initial_stop": 84.15402501031494,
       "target": 85.42267865368652,
-      "shares": 14,
-      "bars_held": 9,
-      "partial_done": false,
-      "realized": 0.0,
+      "shares": 7,
+      "bars_held": 13,
+      "partial_done": true,
+      "realized": 2.8411921227855004,
       "a_setup": true,
-      "last_bar": "2026-12-28 15:10",
-      "mfe_R": 0.8822440831333481,
+      "last_bar": "2026-12-28 15:30",
+      "mfe_R": 1.3788493976675906,
       "mae_R": 0.08727829562693859,
       "ctx": {
         "ticker": "FLEX",
@@ -39,40 +39,78 @@
         "acct": "main"
       }
     },
-    "DELL": {
-      "ticker": "DELL",
-      "setup": "RSI-2 dip buy",
-      "side": "short",
-      "entry_date": "2026-12-28 14:35",
-      "entry": 355.44888501586917,
-      "stop": 357.22612944094845,
-      "initial_stop": 357.22612944094845,
-      "target": 351.8943961657106,
-      "shares": 3,
-      "bars_held": 8,
+    "APP": {
+      "ticker": "APP",
+      "setup": "inside-bar breakout",
+      "side": "long",
+      "entry_date": "2026-12-28 15:25",
+      "entry": 499.9999738952637,
+      "stop": 497.49997402578737,
+      "initial_stop": 497.49997402578737,
+      "target": 504.9999736342163,
+      "shares": 2,
+      "bars_held": 2,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": false,
-      "last_bar": "2026-12-28 15:10",
-      "mfe_R": 0.2525735962565419,
-      "mae_R": 0.6249136279749676,
+      "last_bar": "2026-12-28 15:30",
+      "mfe_R": 0.04400458481698469,
+      "mae_R": 0.491993978323469,
       "ctx": {
-        "ticker": "DELL",
-        "setup": "RSI-2 dip buy",
-        "side": "short",
+        "ticker": "APP",
+        "setup": "inside-bar breakout",
+        "side": "long",
         "a_setup": false,
-        "time": "14:30",
-        "bias": "range",
-        "rsi": 60.9,
+        "time": "15:20",
+        "bias": "up",
+        "rsi": 57.9,
         "market": "normal",
         "news": "high-impact",
         "stop_pct": 0.5,
-        "dist_atr": 2.17,
+        "dist_atr": 0.2,
         "swing": "normal",
-        "last30": "flat",
+        "last30": "with the trade",
         "volume": "normal",
-        "gap": "gap with the trade",
-        "day_move": "day already moved our way",
+        "gap": "gap against the trade",
+        "day_move": "day flat",
+        "weekday": "Monday",
+        "acct": "main"
+      }
+    },
+    "ORCL": {
+      "ticker": "ORCL",
+      "setup": "MACD trend cross",
+      "side": "long",
+      "entry_date": "2026-12-28 15:25",
+      "entry": 117.65352325286865,
+      "stop": 117.0652556366043,
+      "initial_stop": 117.0652556366043,
+      "target": 118.83005848539734,
+      "shares": 10,
+      "bars_held": 2,
+      "partial_done": false,
+      "realized": 0.0,
+      "a_setup": false,
+      "last_bar": "2026-12-28 15:30",
+      "mfe_R": 0.0,
+      "mae_R": 0.7709523558452454,
+      "ctx": {
+        "ticker": "ORCL",
+        "setup": "MACD trend cross",
+        "side": "long",
+        "a_setup": false,
+        "time": "15:20",
+        "bias": "range",
+        "rsi": 68.6,
+        "market": "normal",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 5.28,
+        "swing": "normal",
+        "last30": "with the trade",
+        "volume": "normal",
+        "gap": "gap against the trade",
+        "day_move": "day flat",
         "weekday": "Monday",
         "acct": "main"
       }
@@ -82,7 +120,7 @@
     "GC=F": 0.08,
     "TTWO": 2,
     "MSFT": 1,
-    "ORCL": 5,
+    "ORCL": 10,
     "AMAT": 2,
     "AMD": 1,
     "AMZN": 4,
@@ -117,7 +155,8 @@
     "LITE": 2,
     "AAPL": 3,
     "FLEX": 14,
-    "DELL": 3
+    "DELL": 3,
+    "APP": 2
   },
   "discipline": {
     "strikes": {
@@ -125,7 +164,7 @@
       "2026-12-22": 15,
       "2026-12-23": 13,
       "2026-12-24": 4,
-      "2026-12-28": 4
+      "2026-12-28": 5
     },
     "streak": {
       "overnight range breakout (gold)": [
@@ -154,7 +193,7 @@
       ],
       "RSI-2 dip buy": [
         "2026-12",
-        0
+        1
       ],
       "inside-bar breakout": [
         "2026-12",
@@ -190,7 +229,7 @@
       "2026-12-22": 0.12474476926201497,
       "2026-12-23": 0.0644374827438353,
       "2026-12-24": 0.040544594222552854,
-      "2026-12-28": 0.05005808112441194
+      "2026-12-28": 0.060941681819398415
     }
   },
   "closed": [
@@ -3027,6 +3066,50 @@
         "chased",
         "news_headwind",
         "b_setup"
+      ]
+    },
+    {
+      "ticker": "DELL",
+      "setup": "RSI-2 dip buy",
+      "side": "short",
+      "entry_date": "2026-12-28 14:35",
+      "entry": 355.45,
+      "exit_date": "2026-12-28 15:30",
+      "exit": 355.75,
+      "shares": 3,
+      "pnl": -0.91,
+      "R": -0.17,
+      "exit_reason": "time stop",
+      "a_setup": false,
+      "bars_held": 12,
+      "mfe_R": 0.25,
+      "mae_R": 0.62,
+      "ctx": {
+        "ticker": "DELL",
+        "setup": "RSI-2 dip buy",
+        "side": "short",
+        "a_setup": false,
+        "time": "14:30",
+        "bias": "range",
+        "rsi": 60.9,
+        "market": "normal",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 2.17,
+        "swing": "normal",
+        "last30": "flat",
+        "volume": "normal",
+        "gap": "gap with the trade",
+        "day_move": "day already moved our way",
+        "weekday": "Monday",
+        "acct": "main"
+      },
+      "exit_cost": true,
+      "why_lost": [
+        "no_follow_through",
+        "news_headwind",
+        "b_setup",
+        "far_from_level"
       ]
     }
   ],
