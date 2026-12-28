@@ -1,5 +1,5 @@
 {
-  "cash": 96583.65320995465,
+  "cash": 97735.29104192564,
   "positions": {
     "FLEX": {
       "ticker": "FLEX",
@@ -11,12 +11,12 @@
       "initial_stop": 84.15402501031494,
       "target": 85.42267865368652,
       "shares": 14,
-      "bars_held": 1,
+      "bars_held": 5,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": true,
-      "last_bar": "2026-12-28 14:30",
-      "mfe_R": 0.5275517746343579,
+      "last_bar": "2026-12-28 14:50",
+      "mfe_R": 0.8822440831333481,
       "mae_R": 0.08727829562693859,
       "ctx": {
         "ticker": "FLEX",
@@ -49,13 +49,13 @@
       "initial_stop": 357.22612944094845,
       "target": 351.8943961657106,
       "shares": 3,
-      "bars_held": 0,
+      "bars_held": 4,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": false,
-      "last_bar": "2026-12-28 14:30",
-      "mfe_R": 0.0,
-      "mae_R": 0.0,
+      "last_bar": "2026-12-28 14:50",
+      "mfe_R": 0.10627421168348289,
+      "mae_R": 0.6249136279749676,
       "ctx": {
         "ticker": "DELL",
         "setup": "RSI-2 dip buy",
@@ -73,44 +73,6 @@
         "volume": "normal",
         "gap": "gap with the trade",
         "day_move": "day already moved our way",
-        "weekday": "Monday",
-        "acct": "main"
-      }
-    },
-    "OKTA": {
-      "ticker": "OKTA",
-      "setup": "inside-bar breakout",
-      "side": "long",
-      "entry_date": "2026-12-28 14:35",
-      "entry": 231.53129761047364,
-      "stop": 230.37364112242128,
-      "initial_stop": 230.37364112242128,
-      "target": 233.84661058657838,
-      "shares": 5,
-      "bars_held": 0,
-      "partial_done": false,
-      "realized": 0.0,
-      "a_setup": false,
-      "last_bar": "2026-12-28 14:30",
-      "mfe_R": 0.0,
-      "mae_R": 0.0,
-      "ctx": {
-        "ticker": "OKTA",
-        "setup": "inside-bar breakout",
-        "side": "long",
-        "a_setup": false,
-        "time": "14:30",
-        "bias": "up",
-        "rsi": 70.0,
-        "market": "normal",
-        "news": "high-impact",
-        "stop_pct": 0.5,
-        "dist_atr": 0.27,
-        "swing": "normal",
-        "last30": "flat",
-        "volume": "normal",
-        "gap": "no gap",
-        "day_move": "day flat",
         "weekday": "Monday",
         "acct": "main"
       }
@@ -163,7 +125,7 @@
       "2026-12-22": 15,
       "2026-12-23": 13,
       "2026-12-24": 4,
-      "2026-12-28": 3
+      "2026-12-28": 4
     },
     "streak": {
       "overnight range breakout (gold)": [
@@ -196,7 +158,7 @@
       ],
       "inside-bar breakout": [
         "2026-12",
-        1
+        2
       ],
       "channel breakout (Turtle)": [
         "2026-12",
@@ -3022,6 +2984,49 @@
         "news_headwind",
         "b_setup",
         "far_from_level"
+      ]
+    },
+    {
+      "ticker": "OKTA",
+      "setup": "inside-bar breakout",
+      "side": "long",
+      "entry_date": "2026-12-28 14:35",
+      "entry": 231.53,
+      "exit_date": "2026-12-28 14:50",
+      "exit": 230.33,
+      "shares": 5,
+      "pnl": -6.02,
+      "R": -1.04,
+      "exit_reason": "stop",
+      "a_setup": false,
+      "bars_held": 4,
+      "mfe_R": 0.01,
+      "mae_R": 1.09,
+      "ctx": {
+        "ticker": "OKTA",
+        "setup": "inside-bar breakout",
+        "side": "long",
+        "a_setup": false,
+        "time": "14:30",
+        "bias": "up",
+        "rsi": 70.0,
+        "market": "normal",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 0.27,
+        "swing": "normal",
+        "last30": "flat",
+        "volume": "normal",
+        "gap": "no gap",
+        "day_move": "day flat",
+        "weekday": "Monday",
+        "acct": "main"
+      },
+      "exit_cost": true,
+      "why_lost": [
+        "chased",
+        "news_headwind",
+        "b_setup"
       ]
     }
   ],
