@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Monday December 28, 2026 16:00 New York time
+SOLOWAY TRADER REPORT - Monday December 28, 2026 16:16 New York time
 ======================================================================
 COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
   Since 2026-12-28 09:31 (1 trading day):
@@ -8,7 +8,7 @@ COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs 
     (not in the contest) Practice account 2026-12-28: 447 trades, 39% won, avg -0.12R
 QQQ BUY-AND-HOLD (pretend money, no trading): bought 146.86 shares at $680.77 on 2026-12-28 09:31; now $677.64 -> $99,520.31 (-0.48%)
 
-Long price history (massive): 263 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
+Long price history (massive): 264 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
 LIVE PAPER TRADING (real prices, pretend money)
   Account value: $99,985.02  (-0.03% since start)
@@ -19,20 +19,19 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
     2026-12-28: 11 trades, 4 won, P&L -9.48
-  Practice account on live prices today (takes every setup, quarter size, to learn faster): 447 trades, 174 won, -54.5R, 0 open
   Latest activity:
-    [2026-12-28 15:50] PRACTICE APH: end of day - no overnight risk - closed 19 @ 78.78  P&L -0.98
-    [2026-12-28 15:45] PRACTICE CPRT: why it lost: entered late in the day with little time to work; lower-quality B-setup (no extra confluence)
-    [2026-12-28 15:50] PRACTICE CPRT: end of day - no overnight risk - closed 45 @ 33.87  P&L -6.69
-    [2026-12-28 15:45] PRACTICE ISRG: why it lost: entered late in the day with little time to work; lower-quality B-setup (no extra confluence); entry was far from
-    [2026-12-28 15:50] PRACTICE ISRG: end of day - no overnight risk - closed 3 @ 437.09  P&L -3.00
-    [2026-12-28 15:45] PRACTICE CMCSA: why it lost: entered late in the day with little time to work; lower-quality B-setup (no extra confluence); entry was far fro
-    [2026-12-28 15:50] PRACTICE CMCSA: end of day - no overnight risk - closed 56 @ 27.50  P&L -0.06
-    [2026-12-28 15:50] PRACTICE CI: end of day - no overnight risk - closed 5 @ 264.98  P&L +2.37
-    [2026-12-28 15:50] Report sent to GitHub.
     [2026-12-28 16:00] === Day 2026-12-28 done: 11 trades, P&L -9.48, account $99,985.02 ===
     [2026-12-28 16:00] PRACTICE === Day 2026-12-28 done: 447 trades, P&L -373.69, account $24,626.39 ===
     [2026-12-28 16:00] Market closed: live trading done for today.
+    [2026-12-28 16:01] Report sent to GitHub.
+    [2026-12-28 16:01] Price history: saved 11 more stock-years. Long price history (massive): 264 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
+    [2026-12-28 16:01] Studied STT (0 days), STLD (0 days), STE (0 days), SYK (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14702
+    [2026-12-28 16:01] 10-year strategy test: replaying ZTS...
+    [2026-12-28 16:09] 10-year strategy test: ZTS done (256 stocks so far).
+    [2026-12-28 16:09] Studied SMCI (0 days), SYF (0 days), SNPS (0 days), SYY (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14702
+    [2026-12-28 16:09] 10-year strategy test: replaying DG...
+    [2026-12-28 16:16] 10-year strategy test: DG done (257 stocks so far).
+    [2026-12-28 16:16] Studied TMUS (0 days), TROW (0 days), TTWO (0 days), TPR (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14702
   Setups seen but passed over on 2026-12-28 (count of 5-minute checks):
     SPY:   6x setup found, but an unfilled gap sat in the way (ceiling)
     SPY:   1x setup found, but skipped: strategy 'WaveTrend (LazyBear)' is in the graveyard
