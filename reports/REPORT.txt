@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Monday December 28, 2026 06:37 New York time
+SOLOWAY TRADER REPORT - Monday December 28, 2026 07:07 New York time
 ======================================================================
 COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
   Starts at the next market open: QQQ buys $100,000; the main account keeps trading as usual.
@@ -16,9 +16,6 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-23: 25 trades, 12 won, P&L -9.07
     2026-12-24: 7 trades, 3 won, P&L +3.45
   Latest activity:
-    [2026-12-28 04:36] Report sent to GitHub.
-    [2026-12-28 04:36] All available days studied. Waiting for new market data...
-    [2026-12-28 05:06] Studied RDDT (0 days), O (0 days), REG (0 days), REGN (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
     [2026-12-28 05:06] Report sent to GitHub.
     [2026-12-28 05:06] All available days studied. Waiting for new market data...
     [2026-12-28 05:36] Studied RF (0 days), RSG (0 days), RMD (0 days), RVTY (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
@@ -28,6 +25,9 @@ LIVE PAPER TRADING (real prices, pretend money)
     [2026-12-28 06:06] Report sent to GitHub.
     [2026-12-28 06:06] All available days studied. Waiting for new market data...
     [2026-12-28 06:37] Studied ROP (0 days), ROST (0 days), RCL (0 days), RTX (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
+    [2026-12-28 06:37] Report sent to GitHub.
+    [2026-12-28 06:37] All available days studied. Waiting for new market data...
+    [2026-12-28 07:07] Studied SPGI (0 days), SNDK (0 days), SBAC (0 days), SLB (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14244
   Setups seen but passed over on 2026-12-24 (count of 5-minute checks):
     SPY:   5x setup found, but it went against the daily trend
     SPY:   2x setup found, but an unfilled gap sat in the way (ceiling)
