@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Tuesday December 29, 2026 02:44 New York time
+SOLOWAY TRADER REPORT - Tuesday December 29, 2026 03:14 New York time
 ======================================================================
 COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
   Since 2026-12-28 09:31 (1 trading day):
@@ -20,8 +20,6 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-24: 7 trades, 3 won, P&L +3.45
     2026-12-28: 11 trades, 4 won, P&L -9.48
   Latest activity:
-    [2026-12-28 10:20] PRACTICE WELL: BUY 5 @ 267.38 (inside-bar breakout)  stop 266.05 (-0.50%)  target 270.06 (+1.00%)  max loss $6.68 = 0.03% of account
-    [2026-12-28 11:20] PRACTICE WELL: why it lost: went nowhere and was closed by the time stop: setup had no momentum; bought after the move was already stretched 
     [2026-12-28 11:20] PRACTICE WELL: time stop - sold 5 @ 267.12  P&L -1.56
     [2026-12-28 15:55] PRACTICE === Day 2026-12-28 done: 1 trades, P&L -1.56, account $24,998.44 ===
     [2026-12-29 00:43] Studied WFC (1 days), WELL (1 days): 1 practice trades, 0 won, P&L -1.56. Total trades learned from: 14935
@@ -32,6 +30,8 @@ LIVE PAPER TRADING (real prices, pretend money)
     [2026-12-29 01:43] All available days studied. Waiting for new market data...
     [2026-12-29 02:14] Report sent to GitHub.
     [2026-12-29 02:14] All available days studied. Waiting for new market data...
+    [2026-12-29 02:44] Report sent to GitHub.
+    [2026-12-29 02:44] All available days studied. Waiting for new market data...
   Setups seen but passed over on 2026-12-28 (count of 5-minute checks):
     SPY:   6x setup found, but an unfilled gap sat in the way (ceiling)
     SPY:   1x setup found, but skipped: strategy 'WaveTrend (LazyBear)' is in the graveyard
