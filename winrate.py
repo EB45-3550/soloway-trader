@@ -205,7 +205,7 @@ def run(cfg=None, out="winrate.txt") -> str:
                     x = agg[key][combo][m]
                     x[0] += n; x[1] += w; x[2] += s_
     lines = [f"WIN-RATE SEARCH ({datetime.now():%Y-%m-%d %H:%M})  - measuring only, for Erik's 70% goal",
-             f"{stocks} of {STOCKS} stocks done (every {EVERY}th trading day of the long history). Each setup x stop x target "
+             f"{stocks} stocks done (planned {STOCKS}; every {EVERY}th trading day of the long history). Each setup x stop x target "
              "combination is one test; costs on entry and exit; out by 15:50.",
              PREDICTION, ""]
     if stops_all:

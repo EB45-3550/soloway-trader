@@ -190,8 +190,9 @@ def history_batch(cfg, demo: bool, batch_size: int = 4) -> int:
         # e.g. Massive's terms: no learning from it - use the spare time to replay every strategy
         # over the long history instead (results only, never fed to the learner)
         import winrate                        # Erik's 70% win-rate question first (2026-12-25)
-        wtodo = [t for t in winrate.todo(cfg, have) if t not in winrate.done()]
-        if wtodo:
+        wdone = winrate.done()
+        wtodo = [t for t in winrate.todo(cfg, have) if t not in wdone]
+        if wtodo and len(wdone) < winrate.STOCKS:   # the busiest-stock list shifts daily; stop at STOCKS
             t = wtodo[0]
             dashboard.write_status("studying", f"Win-rate search over the long history: {t}")
             log(f"Win-rate search: replaying {t}...")

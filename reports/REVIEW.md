@@ -322,3 +322,57 @@
 **Predictions vs actual:** two-close breakout - held (4 nights); daily-range filter - did not hold; outside-value day - partly held; noise band at different costs - held; win-rate search v2 - held (complete, 100 stocks); QQQ 200-day trend rule - held (smaller drop, lower return). Overnight false break (gold) - no written prediction, 2 trades.
 
 **Tests:** all imports OK (including trend200); `simulate --demo --days 5` ran without errors.
+
+## 2026-12-29 (Tuesday - day 2 of the QQQ competition)
+
+**Running count of ideas and strategies tried: 14** (nothing new tonight).
+
+**COMPETITION (since 2026-12-28 09:31, 2 trading days):** QQQ hold -1.02% ($98,977; worst drop -1.18%) vs main account +0.01% ($100,008; worst drop -0.03%). **Main account leads by 1.04 points.** Days won: main 2, QQQ 0. Practice (not in the contest): 459 trades, 43% won, -0.05R. Two days say nothing: QQQ fell two days in a row and the main account trades small amounts of money. Over 10 years QQQ held made about +18.9% a year while the day-trading setups lost (-0.081R a trade, win-rate search).
+
+**Scorecard (days before 12-23 marked * paid no exit cost and look about 0.04R better - not a real drop)**
+- Main: 12-28 11 trades 36% -0.16R; **12-29 17 trades 47% won, +0.13R**. 5-day: 46% won, -0.03R (was 45%, -0.07R). Account $100,008 (+0.01%).
+- Practice: 12-28 447 trades 39% -0.12R; **12-29 459 trades 43% won, -0.05R**. 5-day: 42%, -0.09R (was 41%, -0.12R).
+- **Break-even win rate vs 70%** (trades since 12-23, full costs): main 60 trades, average win +0.77R, average loss -0.71R -> break-even 48%; actual 45% (3 points short; 25 short of 70%). Practice 1,192 trades, +0.73R / -0.67R -> break-even 48%; actual 41% (7 short; 29 short of 70%).
+- **Practice wider-stop trial** (since 12-23): stop 0.5% or less 1,029 trades 40% won -0.12R; **stop over 0.5% 163 trades 52% won +0.10R**. Today: 400 trades -0.05R vs 59 trades +0.01R. The wider group has been better on all 4 trial days, but by less today. Same caution as before: these are different setups (naturally wider stops), and the 10-year replay still has 0.75%/1.5% losing (-0.226R vs -0.249R at 0.5%/1%, 0 good years of 10). Any change to the main account is Erik's decision. No recommendation yet.
+- **Better:** both accounts' win rate AND average R today, and both 5-day averages. **Worse:** nothing much; ANT had a bad day. Win rate and average R rose together, so this is not a "higher win rate, worse money" day - but one day is within normal noise.
+
+**Live trades (lessons.json: main 82, practice 1,306, study 3,000)**
+- Main today: break-and-back 11 trades 64% won +0.41R (on trial, quarter size); other setups 6 trades, 1 won. Shorts 9 +0.13R, longs 8 +0.12R. Exits: 3 targets +1.46R, 3 stops -1.04R, 5 time stops -0.10R, 5 end-of-day +0.19R. Why losers lost: news headwind 7, B-setup 6, no follow-through 4. Too few to act on.
+- Practice today by setup: RSI-2 75 trades +0.01R, VIX Fix 67 -0.26R (graveyard; practice tries every setup), inside-bar 56 -0.07R, break-and-back 55 +0.13R, SuperTrend 31 -0.18R, WaveTrend 20 -0.38R. Shorts 217 50% +0.07R vs longs 242 37% -0.15R (yesterday it was the other way: shorts -0.19, longs -0.06 - not consistent). Exits: time stop 166 trades -0.21R (biggest group again), stops 105 -1.04R, trails 81 +0.73R, end-of-day 79 +0.28R, targets 27 +1.50R. By hour: 10:xx best (+0.10R), 09:xx worst (-0.14R). Why losers lost: B-setup 230, far from level 121, no follow-through 121, opening chop 61.
+- No cause with 30+ trades holds up across days and both halves; nothing changed.
+
+**Gold (GC=F):** main: no trade. Practice: 3 trades, all small wins by time stop (MACD short +0.01R, +0.12R; break-and-back short +0.25R). All live gold: 9 trades, 44% won, -0.11R. Overnight range breakout (gold) on trial 11 trades -0.24R; overnight false break (gold) on trial 2 trades +0.65R.
+**ANT (practice only):** 3 trades today, all stopped (-1.03R each: Bollinger+RSI short, VIX Fix long twice). All ANT: 11 trades, 45% won, -0.06R (was +0.30R after 8). Still far too few.
+
+**Strategy statuses:** nothing incubating or proven. On trial: break-and-back (2,510 trades -0.08R, back on trial), RSI-2 dip buy (2,568, -0.07R, back on trial), and the two gold strategies. Retired today: Bollinger+RSI (1,730, -0.06R), SuperTrend, Squeeze Momentum (both went on trial and back to retired). Other retired: double-top, range-fade, ORB, VWAP reclaim, Holy Grail, inside-bar, MACD, double top/bottom break, triangle, head and shoulders. Graveyard unchanged: gap fade, VIX Fix, WaveTrend, Bollinger squeeze, flag breakout, channel breakout, double-bottom. New skip pairs: RSI-2 on RCL, VIX Fix on AMZN. 10-year replay (262 of 267 stocks): every strategy loses, 0 good years of 10 for all.
+
+**Evening tests (all 16 files dated 2026-12-29 - all finished today)**
+- Market health (59 days, 15,411 trades; cut-offs before 11-16; newer 7,898): six-sign sizing -0.116R per unit vs current rule -0.101R; mirrored -0.101R. No better. No recommendation.
+- Ideas, 59 days: noise band SPY +0.101%/trade (luck 0.18), QQQ +0.126% (luck 0.16) - but holding SPY/QQQ these 59 days lost; 2 years of 1-hour bars SPY -0.058%, QQQ +0.002%. QQQ ORB buy-only 0.5% cap +0.089% (luck 0.23) vs buy at 10:00 -0.309%. Trend Join 270 trades 4% won -0.506% (older -0.465, newer -0.547). Nothing proven.
+- Ideas, long (10 years): noise band SPY -0.039% (1 good year), QQQ -0.010% (2 good years); QQQ ORB -0.035%/-0.047% vs buy at 10:00 -0.045%; busy-stock breakout -0.172% vs others -0.159% (older -0.190, newer -0.156); Trend Join -0.069%, every year negative. No edge.
+- Random entries (rule since 12-25, not comparable with earlier nights): none better than random after correction (best VWAP reclaim +0.045R, luck 0.060; ORB +0.107R, luck 0.075); channel breakout worse than random. Let winners run: 15,410 trades -0.091R vs -0.094R as traded, gap +0.003R (luck 0.36); older +0.005 (0.59), newer +0.001 (0.24). No real difference.
+- Agreement: older same-family +0.21R, other-family +0.17R (luck 0.000); newer +0.05R (0.14) and +0.01R (0.60). Does not hold in the newer half (and its luck figures are too optimistic).
+- Bottoming tail (503 symbols, 20 years daily): -0.211% vs ordinary -0.028%, worse in both halves. Not an edge.
+- Two-close breakout (68 stocks, 59 days): A 6,042 trades 36% -0.225R; B 3,472 trades 39% -0.223R; per-day gap +0.005R, luck 0.38. **Prediction held** (5th night).
+- Daily-range filter (15,400 trades): 21% skipped; skipped -0.061R vs kept -0.091R (luck 0.96); older -0.022 vs -0.089, newer -0.126 vs -0.094 (luck 0.11); practice skipped 94 -0.27R vs kept 1,201 -0.08R (luck 0.020). **Prediction did not hold**; halves disagree; not recommended.
+- Outside-value day (261 stocks, 1.7 million replay trades): 64% outside days; outside -0.247R vs inside -0.250R (luck 0.28); both halves the same. The file now says **prediction did not hold** (outside share 64%, not about a third; I had called this "partly held" because the no-edge part held). Not recommended.
+- Stocks vs QQQ (10 years, 265 stocks; HINDSIGHT WARNING - today's most-traded stocks, so past winners are over-represented; dividends not included): QQQ +18.8% a year (worst drop -36%); equal split across 227 stocks with ~10 years +17.8% a year (QQQ same days +17.9%), worst drop -35%; 81 of 265 beat QQQ (56 of 227 full-length). Yesterday's fix works: SN, COHR, SMCI, META, COR now show "(data break: counted from ...)" instead of impossible years. Its day-trading line (-0.081R) was read from the previous win-rate file (stocks_vs_qqq runs two minutes before winrate); tonight's is -0.081R too.
+- QQQ hold history: +18.9% a year 2016-12-27 to 2026-12-28; worst drop -35.6% (2021-11 to 2022-12, recovered 2023-12). Worst drop within a year up to -35% (2022), -28% (2020), -23% (2025), -20% (2026).
+- QQQ 200-day trend rule (trend200.txt, a comparison): last 10 years rule +14.9% a year (worst drop -23%) vs hold +19.6% (-35%); since 2000 rule +7.1% (-38%) vs hold +8.2% (-83%). Falls less, earns less - as predicted.
+- Noise band at different costs (10 years): QQQ at 0.01% +0.030%/trade (9/10 good years, luck 0.005, both halves positive) = about +8.1% a year vs buy-and-hold +18.9%; at 0.02% +0.010% (luck 0.19). SPY flat at 0.01%. **Prediction held.** Fails the buy-and-hold baseline; not recommended.
+- Win-rate search v2 (101 stocks - see bug fix): at 0.02% cost, trader stop: 0.25R target 72% won -0.094R, 0.5R 59% -0.086R, 1R 47% -0.081R, 2R 40% -0.076R; wide stop 0.25R 69% -0.059R, 2R 43% -0.049R. No costs: trader-stop lines -0.015R to +0.004R. 122 combinations reach 65%+ wins, none makes money, none passes. **Prediction held.**
+- 10-year replay (book_long, raw stops): all 22 strategies lose, 0/10 good years (least bad MACD -0.142R, gap fade -0.133R; worst RSI-2 -0.656R).
+- No "WARNING - times nothing ran". Long price history: Massive, 267 stocks, 2016-2026, 0.82 GB, testing only (never learning).
+- Market calendar checked: 2027 holidays (01-01, 01-18, 02-15, 03-26, 05-31, 06-18, 07-05, 09-06, 11-25, 12-24) and the 2027-11-26 early close are correct; no 2026-12-31 early close (NYSE has none).
+
+**Recommendation:** none. Nothing passes luck below 1%, both halves, its baseline (including buy-and-hold) and full costs. Whether the main account should stop day trading and hold QQQ is Erik's decision only.
+
+**Trading-rule change tonight: none.**
+
+**Bug fix (test only, trading untouched):** the win-rate file said "101 of 100 stocks done". Cause: `winrate.todo()` takes the top 100 of the busiest-stock list, which shifts from day to day, so a new name that entered the top 100 was studied after the first 100 were done, and this would keep growing. Fix: `always_on.history_batch` now stops the win-rate study once 100 stocks are done and moves on to the 10-year replay as before; the report line now reads "N stocks done (planned 100; ...)". Hand check: with 101 result files, `len(done()) < 100` is False, so the win-rate block is skipped and book_long runs; with 99 files and a stock left to do, it studies that one. The extra stock already studied stays in the totals (its file is on the Mac; not deleted). Fresh reviewer's verdict: OK - no crash, no trading, risk, stop or cost change, fall-through to the 10-year replay still works, nothing reaches learner.py, nothing parses the reworded line.
+
+**Read tonight (Tuesday = stock day-trading):** Gao, Han, Li & Zhou, "Market intraday momentum", Journal of Financial Economics 129(2), 2018 (https://doi.org/10.1016/j.jfineco.2018.05.009). Finding: on SPY, the first half hour's return (from the previous close) predicts the last half hour's return, stronger on volatile and high-volume days and news days. What I took away: it is one trade a day in the last 30 minutes on an index fund, the edge per trade is a few hundredths of a percent, so - like the noise band - it likely disappears at our 0.02% cost each way, and our own late-day entries (15:00+) have been our weakest. No written reason to expect it to beat costs on our setup. Not added.
+
+**Predictions vs actual:** two-close breakout - held (5 nights); daily-range filter - did not hold; outside-value day - did not hold on the share of outside days (64%, not a third), held on no edge; noise band at different costs - held; win-rate search v2 - held; QQQ 200-day trend rule - held. Overnight false break (gold) - no written prediction, 2 trades.
+
+**Tests:** all imports OK (including trend200); `simulate --demo --days 5` ran without errors.
