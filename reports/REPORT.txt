@@ -1,19 +1,19 @@
-SOLOWAY TRADER REPORT - Tuesday December 29, 2026 12:25 New York time
+SOLOWAY TRADER REPORT - Tuesday December 29, 2026 12:40 New York time
 ======================================================================
 COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
   Since 2026-12-28 09:31 (2 trading days):
-    QQQ hold     : -0.60%  ($99,396.95)   worst drop so far -1.18%
-    Main account : -0.01%  ($99,986.44)   worst drop so far -0.03%
-    Leader: Main account by 0.60 points.  Days won: QQQ 0, main 2.
-    (not in the contest) Practice account 2026-12-29: 167 trades, 37% won, avg -0.17R
-QQQ BUY-AND-HOLD (pretend money, no trading): bought 146.86 shares at $680.77 on 2026-12-28 09:31; now $676.80 -> $99,396.95 (-0.60%)
+    QQQ hold     : -0.72%  ($99,279.46)   worst drop so far -1.18%
+    Main account : -0.01%  ($99,986.63)   worst drop so far -0.03%
+    Leader: Main account by 0.71 points.  Days won: QQQ 0, main 2.
+    (not in the contest) Practice account 2026-12-29: 174 trades, 38% won, avg -0.17R
+QQQ BUY-AND-HOLD (pretend money, no trading): bought 146.86 shares at $680.77 on 2026-12-28 09:31; now $676.00 -> $99,279.46 (-0.72%)
 
 Long price history (massive): 264 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
 
 LIVE PAPER TRADING (real prices, pretend money)
-  Account value: $99,986.35  (-0.03% since start), including open trades worth $2,337.93
-    ON open trade: now 68.25, profit/loss so far +1.91
-    CDNS open trade: now 275.63, profit/loss so far +1.54
+  Account value: $99,986.61  (-0.03% since start), including open trades worth $2,338.19
+    ON open trade: now 68.26, profit/loss so far +1.73
+    CDNS open trade: now 275.52, profit/loss so far +1.98
   Live trades: 78, won 35, total P&L -29.90
   Last 5 trading days:
     2026-12-22: 29 trades, 14 won, P&L -11.26
@@ -21,23 +21,23 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-24: 7 trades, 3 won, P&L +3.45
     2026-12-28: 11 trades, 4 won, P&L -9.48
     2026-12-29: 5 trades, 2 won, P&L -2.11
-  Practice account on live prices today (takes every setup, quarter size, to learn faster): 167 trades, 62 won, -28.7R, 97 open
+  Practice account on live prices today (takes every setup, quarter size, to learn faster): 174 trades, 66 won, -30.3R, 100 open
   Open now:
     ON: short 18 @ 68.36, stop 68.70, target 67.67 (break-and-back, since 09:50)
     CDNS: short 4 @ 276.01, stop 277.39, target 273.25 (head and shoulders break, since 11:15)
   Latest activity:
-    [2026-12-29 12:20] PRACTICE GE: time stop - sold 4 @ 354.05  P&L -3.05
-    [2026-12-29 12:20] PRACTICE EQT: why it lost: lower-quality B-setup (no extra confluence); entry was far from the level, so the stop had to sit far away
-    [2026-12-29 12:20] PRACTICE EQT: stop - sold 33 @ 47.08  P&L -8.04
-    [2026-12-29 12:20] PRACTICE AMAT: why it lost: lower-quality B-setup (no extra confluence)
-    [2026-12-29 12:20] PRACTICE AMAT: stop - sold 5 @ 299.20  P&L -7.74
-    [2026-12-29 12:25] PRACTICE TGT: test trade at quarter size for retired strategy 'VWAP reclaim'
-    [2026-12-29 12:25] PRACTICE TGT: BUY 9 @ 161.28 (VWAP reclaim)  stop 160.47 (-0.50%)  target 162.89 (+1.00%)  max loss $7.26 = 0.03% of account
-    [2026-12-29 12:25] PRACTICE VLO: BUY 4 @ 375.20 (flag breakout)  stop 373.32 (-0.50%)  target 378.95 (+1.00%)  max loss $7.50 = 0.03% of account
-    [2026-12-29 12:25] PRACTICE EQT: SELL SHORT 33 @ 47.09 (RSI-2 dip buy)  stop 47.32 (-0.50%)  target 46.61 (+1.00%)  max loss $7.77 = 0.03% of account
-    [2026-12-29 12:25] PRACTICE BIIB: strategy 'break-and-back' is on trial: quarter size
-    [2026-12-29 12:25] PRACTICE BIIB: BUY 5 @ 303.88 (break-and-back, A-setup)  stop 302.36 (-0.50%)  target 306.91 (+1.00%)  max loss $7.60 = 0.03% of account
-    [2026-12-29 12:25] PRACTICE GEV: BUY 1 @ 811.69 (Williams VIX Fix bottom)  stop 807.63 (-0.50%)  target 819.81 (+1.00%)  max loss $4.06 = 0.02% of account
+    [2026-12-29 12:35] PRACTICE HPE: trail/breakeven stop - sold 16 @ 49.58  P&L -0.16
+    [2026-12-29 12:35] PRACTICE MPC: why it lost: was up at least half the risk, then reversed to the stop: should have locked gains sooner; lower-quality B-setup (
+    [2026-12-29 12:35] PRACTICE MPC: stop - sold 4 @ 375.36  P&L -7.77
+    [2026-12-29 12:30] PRACTICE GC=F: time stop - sold 0.43 @ 3568.00  P&L +0.07
+    [2026-12-29 12:35] PRACTICE PSX: why it lost: lower-quality B-setup (no extra confluence)
+    [2026-12-29 12:35] PRACTICE PSX: stop - sold 6 @ 261.12  P&L -8.11
+    [2026-12-29 12:40] PRACTICE FLEX: BUY 17 @ 87.35 (channel breakout (Turtle))  stop 86.91 (-0.50%)  target 88.22 (+1.00%)  max loss $7.42 = 0.03% of account
+    [2026-12-29 12:40] PRACTICE NOC: test trade at quarter size for retired strategy 'Squeeze Momentum (LazyBear)'
+    [2026-12-29 12:40] PRACTICE NOC: BUY 2 @ 583.32 (Squeeze Momentum (LazyBear))  stop 580.40 (-0.50%)  target 589.15 (+1.00%)  max loss $5.83 = 0.02% of account
+    [2026-12-29 12:40] PRACTICE GE: BUY 4 @ 353.89 (Bollinger + RSI (ChartArt))  stop 352.12 (-0.50%)  target 357.43 (+1.00%)  max loss $7.08 = 0.03% of account
+    [2026-12-29 12:40] PRACTICE ADP: strategy 'break-and-back' is on trial: quarter size
+    [2026-12-29 12:40] PRACTICE ADP: BUY 4 @ 319.59 (break-and-back, A-setup)  stop 318.00 (-0.50%)  target 322.79 (+1.00%)  max loss $6.39 = 0.03% of account
   Setups seen but passed over on 2026-12-29 (count of 5-minute checks):
     GC=F:   3x setup found, but it went against the daily trend
     AAPL:   4x setup found, but it went against the daily trend
@@ -212,10 +212,10 @@ DAILY SCORECARD (win rate, and average result per trade in R; the 5-day trend sh
     2026-12-23:  188 trades  won  40%  avg -0.19R   | 5-day: won 42%, avg -0.14R
     2026-12-24:   98 trades  won  48%  avg -0.01R   | 5-day: won 43%, avg -0.11R
     2026-12-28:  447 trades  won  39%  avg -0.12R   | 5-day: won 41%, avg -0.12R
-    2026-12-29:  167 trades  won  37%  avg -0.17R   | 5-day: won 40%, avg -0.12R
+    2026-12-29:  174 trades  won  38%  avg -0.17R   | 5-day: won 40%, avg -0.13R
   Practice wider-stop trial (since 2026-12-23: stops up to 0.75%, target 1.5%):
-    stop 0.5% or less:  751 trades  won  37%  avg -0.18R
-    stop over 0.5%   :  149 trades  won  52%  avg +0.10R
+    stop 0.5% or less:  757 trades  won  37%  avg -0.18R
+    stop over 0.5%   :  150 trades  won  53%  avg +0.10R
   Older trades without the exit cost (3000): avg -0.037R as recorded, -0.077R with the exit cost added (left as recorded in the files).
 
 STUDYING PAST CHARTS: 514 stocks studied so far
