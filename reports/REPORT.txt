@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Tuesday December 29, 2026 00:43 New York time
+SOLOWAY TRADER REPORT - Tuesday December 29, 2026 01:13 New York time
 ======================================================================
 COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
   Since 2026-12-28 09:31 (1 trading day):
@@ -20,18 +20,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-24: 7 trades, 3 won, P&L +3.45
     2026-12-28: 11 trades, 4 won, P&L -9.48
   Latest activity:
-    [2026-12-28 15:15] PRACTICE VICI: BUY 64 @ 24.27 (trend pullback (Holy Grail))  stop 24.15 (-0.50%)  target 24.51 (+1.00%)  max loss $7.77 = 0.03% of account
-    [2026-12-28 15:50] PRACTICE VICI: why it lost: entered late in the day with little time to work; lower-quality B-setup (no extra confluence)
-    [2026-12-28 15:50] PRACTICE VICI: end of day - no overnight risk - closed 64 @ 24.26  P&L -0.94
-    [2026-12-28 15:55] PRACTICE === Day 2026-12-28 done: 2 trades, P&L -1.88, account $24,998.12 ===
-    [2026-12-29 00:42] Studied VICI (1 days), V (1 days), VST (1 days), VMRK (1 days): 2 practice trades, 0 won, P&L -1.88. Total trades learned from: 14933
-    [2026-12-29 00:42] Studied VMC (1 days), VYLR (1 days), WRB (1 days), GWW (1 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14933
-    [2026-12-28 09:45] PRACTICE WAT: test trade at quarter size for retired strategy 'break-and-back'
-    [2026-12-28 09:45] PRACTICE WAT: BUY 3 @ 486.64 (break-and-back, A-setup)  stop 484.20 (-0.50%)  target 491.50 (+1.00%)  max loss $7.30 = 0.03% of account
     [2026-12-28 10:45] PRACTICE WAT: why it lost: went nowhere and was closed by the time stop: setup had no momentum; entered in the first 30 minutes, when moves a
     [2026-12-28 10:45] PRACTICE WAT: time stop - sold 3 @ 486.05  P&L -2.04
     [2026-12-28 15:55] PRACTICE === Day 2026-12-28 done: 1 trades, P&L -2.04, account $24,997.96 ===
     [2026-12-29 00:43] Studied WAB (1 days), WM (1 days), WAT (1 days), WEC (1 days): 1 practice trades, 0 won, P&L -2.04. Total trades learned from: 14934
+    [2026-12-29 00:43] Report sent to GitHub.
+    [2026-12-28 10:20] PRACTICE WELL: test trade at quarter size for retired strategy 'inside-bar breakout'
+    [2026-12-28 10:20] PRACTICE WELL: BUY 5 @ 267.38 (inside-bar breakout)  stop 266.05 (-0.50%)  target 270.06 (+1.00%)  max loss $6.68 = 0.03% of account
+    [2026-12-28 11:20] PRACTICE WELL: why it lost: went nowhere and was closed by the time stop: setup had no momentum; bought after the move was already stretched 
+    [2026-12-28 11:20] PRACTICE WELL: time stop - sold 5 @ 267.12  P&L -1.56
+    [2026-12-28 15:55] PRACTICE === Day 2026-12-28 done: 1 trades, P&L -1.56, account $24,998.44 ===
+    [2026-12-29 00:43] Studied WFC (1 days), WELL (1 days): 1 practice trades, 0 won, P&L -1.56. Total trades learned from: 14935
+    [2026-12-29 00:43] All available days studied. Waiting for new market data...
   Setups seen but passed over on 2026-12-28 (count of 5-minute checks):
     SPY:   6x setup found, but an unfilled gap sat in the way (ceiling)
     SPY:   1x setup found, but skipped: strategy 'WaveTrend (LazyBear)' is in the graveyard
@@ -286,26 +286,26 @@ DAILY SCORECARD (win rate, and average result per trade in R; the 5-day trend sh
 
 STUDYING PAST CHARTS: 514 stocks studied so far
 
-LEARNING REPORT - 14934 trades studied
+LEARNING REPORT - 14935 trades studied
 
-Why the 8354 losing trades lost (a trade can have several reasons):
-  7155x  lower-quality B-setup (no extra confluence)
+Why the 8355 losing trades lost (a trade can have several reasons):
+  7156x  lower-quality B-setup (no extra confluence)
   4548x  the overall market was in a downtrend / high-risk mode
   3217x  entry was far from the level, so the stop had to sit far away
-  1840x  went nowhere and was closed by the time stop: setup had no momentum
+  1841x  went nowhere and was closed by the time stop: setup had no momentum
   1567x  entered late in the day with little time to work
   1487x  entered in the first 30 minutes, when moves are erratic
   1286x  was up at least half the risk, then reversed to the stop: should have locked gains sooner
   1122x  stopped out within 2 bars: entry too early or stop inside normal noise
-  568x  bought after the move was already stretched (RSI above 65)
+  569x  bought after the move was already stretched (RSI above 65)
   136x  ordinary loss - setup just did not work
    29x  news was negative or high-impact when it entered
 
 Scorecard by situation (worst first):
                                                               trades  win_rate  avg_R
 bucket                                                                               
-chart pattern: bear flag, descending triangle, double bottom       1      0.00  -1.04
 chart pattern: bear flag, descending triangle, double top          1      0.00  -1.04
+chart pattern: bear flag, descending triangle, double bottom       1      0.00  -1.04
 news: positive                                                     2      0.00  -1.02
 chart pattern: descending triangle, double top                     2      0.00  -0.86
 chart pattern: bull flag, double bottom                            6      0.00  -0.85
@@ -340,7 +340,7 @@ Strategy book (ideas from other traders, tested on practice charts):
       from Richard Dennis and the Turtle Traders (Donchian channels): new highs on heavy volume tend to keep going
   gap fade                       graveyard    113 trades  won 33%  avg -0.26R  | works on 31% of 16 stocks | new days: 14 trades -0.57R
       from classic gap-fill trading (e.g. Linda Raschke, Mark Fisher): a gap that cannot extend in the first half hour often fills back
-  inside-bar breakout            retired     1850 trades  won 43%  avg -0.09R  | works on 41% of 312 stocks | new days: 221 trades -0.20R
+  inside-bar breakout            retired     1851 trades  won 43%  avg -0.09R  | works on 41% of 312 stocks | new days: 222 trades -0.20R
       from price-action trading (Al Brooks, Nial Fuller): a pause bar inside the bar before it, then a break in the trend direction
   MACD trend cross               retired      884 trades  won 44%  avg -0.08R  | works on 44% of 118 stocks | new days: 104 trades -0.15R
       from Gerald Appel, MACD: momentum turning back in the direction of the trend
