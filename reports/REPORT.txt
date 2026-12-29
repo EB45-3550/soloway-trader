@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Monday December 28, 2026 18:54 New York time
+SOLOWAY TRADER REPORT - Monday December 28, 2026 19:24 New York time
 ======================================================================
 COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
   Since 2026-12-28 09:31 (1 trading day):
@@ -20,9 +20,6 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-24: 7 trades, 3 won, P&L +3.45
     2026-12-28: 11 trades, 4 won, P&L -9.48
   Latest activity:
-    [2026-12-28 18:23] Evening test: QQQ buy-and-hold: yearly returns and worst drops...
-    [2026-12-28 18:23] Evening test: noise band at 0-0.03% costs vs buy-and-hold...
-    [2026-12-28 18:23] Evening test: win-rate search: stops and targets for Erik's 70% goal...
     [2026-12-28 18:23] Evening test: every strategy over the long price history (summary so far)...
     [2026-12-28 18:24] Report sent to GitHub.
     [2026-12-28 18:24] All available days studied. Waiting for new market data...
@@ -32,6 +29,9 @@ LIVE PAPER TRADING (real prices, pretend money)
     [2026-12-28 18:54] ALWAYS-ON started. Leave this window open; it keeps your Mac awake. Ctrl+C to stop.
     [2026-12-28 18:54] Safety: stop <= 0.5% | daily loss limit 1.0% | flat by 15:50 | pretend money
     [2026-12-28 18:54] Studied TMO (0 days), TJX (0 days), TKO (0 days), TSCO (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14702
+    [2026-12-28 18:54] Report sent to GitHub.
+    [2026-12-28 18:54] All available days studied. Waiting for new market data...
+    [2026-12-28 19:24] Studied TT (0 days), TDG (0 days), TRV (0 days), TRMB (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14702
   Setups seen but passed over on 2026-12-28 (count of 5-minute checks):
     SPY:   6x setup found, but an unfilled gap sat in the way (ceiling)
     SPY:   1x setup found, but skipped: strategy 'WaveTrend (LazyBear)' is in the graveyard
