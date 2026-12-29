@@ -1,5 +1,5 @@
 {
-  "cash": 95392.43609760377,
+  "cash": 95908.70111188978,
   "positions": {
     "ON": {
       "ticker": "ON",
@@ -11,12 +11,12 @@
       "initial_stop": 68.69811038976287,
       "target": 67.6727654585724,
       "shares": 18,
-      "bars_held": 13,
+      "bars_held": 17,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": true,
-      "last_bar": "2026-12-29 10:50",
-      "mfe_R": 0.7499825593734898,
+      "last_bar": "2026-12-29 11:10",
+      "mfe_R": 0.8962613993300129,
       "mae_R": 0.5373962378144559,
       "ctx": {
         "ticker": "ON",
@@ -45,16 +45,16 @@
       "side": "long",
       "entry_date": "2026-12-29 10:25",
       "entry": 451.51029743041994,
-      "stop": 451.51029743041994,
+      "stop": 451.8624174935477,
       "initial_stop": 449.2527459432678,
       "target": 456.02540040472417,
       "shares": 1,
-      "bars_held": 6,
+      "bars_held": 10,
       "partial_done": true,
       "realized": 2.1667979173686263,
       "a_setup": false,
-      "last_bar": "2026-12-29 10:50",
-      "mfe_R": 1.1648537067630433,
+      "last_bar": "2026-12-29 11:10",
+      "mfe_R": 2.0197589821310586,
       "mae_R": 0.4873836874031066,
       "ctx": {
         "ticker": "FFIV",
@@ -83,16 +83,16 @@
       "side": "short",
       "entry_date": "2026-12-29 10:25",
       "entry": 182.43350722045898,
-      "stop": 183.34567475656127,
+      "stop": 182.39587266104562,
       "initial_stop": 183.34567475656127,
       "target": 180.6091721482544,
-      "shares": 6,
-      "bars_held": 6,
-      "partial_done": false,
-      "realized": 0.0,
+      "shares": 3,
+      "bars_held": 10,
+      "partial_done": true,
+      "realized": 2.6275898044962958,
       "a_setup": true,
-      "last_bar": "2026-12-29 10:50",
-      "mfe_R": 0.6724733332727014,
+      "last_bar": "2026-12-29 11:10",
+      "mfe_R": 1.4728773272388145,
       "mae_R": 0.3360109416026342,
       "ctx": {
         "ticker": "LRCX",
@@ -125,13 +125,13 @@
       "initial_stop": 732.8546061881104,
       "target": 743.9026655778808,
       "shares": 1,
-      "bars_held": 0,
+      "bars_held": 4,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": false,
-      "last_bar": "2026-12-29 10:50",
-      "mfe_R": 0.0,
-      "mae_R": 0.0,
+      "last_bar": "2026-12-29 11:10",
+      "mfe_R": 0.02517516285197716,
+      "mae_R": 0.08613274062142698,
       "ctx": {
         "ticker": "SPY",
         "setup": "RSI-2 dip buy",
@@ -153,40 +153,40 @@
         "acct": "main"
       }
     },
-    "BE": {
-      "ticker": "BE",
-      "setup": "RSI-2 dip buy",
-      "side": "long",
-      "entry_date": "2026-12-29 10:55",
-      "entry": 215.19802977905275,
-      "stop": 214.12203963015747,
-      "initial_stop": 214.12203963015747,
-      "target": 217.35001007684326,
-      "shares": 5,
+    "CDNS": {
+      "ticker": "CDNS",
+      "setup": "head and shoulders break",
+      "side": "short",
+      "entry_date": "2026-12-29 11:15",
+      "entry": 276.0147933227539,
+      "stop": 277.39486728936765,
+      "initial_stop": 277.39486728936765,
+      "target": 273.25464538952644,
+      "shares": 4,
       "bars_held": 0,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": false,
-      "last_bar": "2026-12-29 10:50",
+      "last_bar": "2026-12-29 11:10",
       "mfe_R": 0.0,
       "mae_R": 0.0,
       "ctx": {
-        "ticker": "BE",
-        "setup": "RSI-2 dip buy",
-        "side": "long",
+        "ticker": "CDNS",
+        "setup": "head and shoulders break",
+        "side": "short",
         "a_setup": false,
-        "time": "10:50",
-        "bias": "up",
-        "rsi": 46.7,
+        "time": "11:10",
+        "bias": "down",
+        "rsi": 35.5,
         "market": "normal",
         "news": "high-impact",
         "stop_pct": 0.5,
-        "dist_atr": 1.63,
-        "swing": "wild",
-        "last30": "flat",
+        "dist_atr": 0.55,
+        "swing": "normal",
+        "last30": "with the trade",
         "volume": "normal",
-        "gap": "gap against the trade",
-        "day_move": "day already moved our way",
+        "gap": "no gap",
+        "day_move": "day flat",
         "weekday": "Tuesday",
         "acct": "main"
       }
@@ -233,7 +233,8 @@
     "FLEX": 14,
     "DELL": 3,
     "APP": 2,
-    "FFIV": 2
+    "FFIV": 2,
+    "CDNS": 4
   },
   "discipline": {
     "strikes": {
@@ -242,7 +243,7 @@
       "2026-12-23": 13,
       "2026-12-24": 4,
       "2026-12-28": 7,
-      "2026-12-29": 1
+      "2026-12-29": 2
     },
     "streak": {
       "overnight range breakout (gold)": [
@@ -271,7 +272,7 @@
       ],
       "RSI-2 dip buy": [
         "2026-12",
-        1
+        2
       ],
       "inside-bar breakout": [
         "2026-12",
@@ -308,7 +309,7 @@
       "2026-12-23": 0.0644374827438353,
       "2026-12-24": 0.040544594222552854,
       "2026-12-28": 0.060941681819398415,
-      "2026-12-29": 0.030689207584699972
+      "2026-12-29": 0.03621004536531491
     }
   },
   "closed": [
@@ -3359,6 +3360,49 @@
         "news_headwind",
         "opening_chop",
         "b_setup"
+      ]
+    },
+    {
+      "ticker": "BE",
+      "setup": "RSI-2 dip buy",
+      "side": "long",
+      "entry_date": "2026-12-29 10:55",
+      "entry": 215.2,
+      "exit_date": "2026-12-29 11:10",
+      "exit": 214.08,
+      "shares": 5,
+      "pnl": -5.59,
+      "R": -1.04,
+      "exit_reason": "stop",
+      "a_setup": false,
+      "bars_held": 4,
+      "mfe_R": 0.36,
+      "mae_R": 1.39,
+      "ctx": {
+        "ticker": "BE",
+        "setup": "RSI-2 dip buy",
+        "side": "long",
+        "a_setup": false,
+        "time": "10:50",
+        "bias": "up",
+        "rsi": 46.7,
+        "market": "normal",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 1.63,
+        "swing": "wild",
+        "last30": "flat",
+        "volume": "normal",
+        "gap": "gap against the trade",
+        "day_move": "day already moved our way",
+        "weekday": "Tuesday",
+        "acct": "main"
+      },
+      "exit_cost": true,
+      "why_lost": [
+        "news_headwind",
+        "b_setup",
+        "far_from_level"
       ]
     }
   ],
