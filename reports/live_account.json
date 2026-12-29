@@ -1,5 +1,5 @@
 {
-  "cash": 98887.8237802674,
+  "cash": 95256.3620077912,
   "positions": {
     "CDNS": {
       "ticker": "CDNS",
@@ -11,12 +11,12 @@
       "initial_stop": 277.39486728936765,
       "target": 273.25464538952644,
       "shares": 4,
-      "bars_held": 38,
+      "bars_held": 41,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": false,
-      "last_bar": "2026-12-29 14:20",
-      "mfe_R": 0.6592272287101462,
+      "last_bar": "2026-12-29 14:35",
+      "mfe_R": 0.8512565364491813,
       "mae_R": 0.41679143948209807,
       "ctx": {
         "ticker": "CDNS",
@@ -38,6 +38,82 @@
         "weekday": "Tuesday",
         "acct": "main"
       }
+    },
+    "AKAM": {
+      "ticker": "AKAM",
+      "setup": "break-and-back",
+      "side": "long",
+      "entry_date": "2026-12-29 14:30",
+      "entry": 121.0242,
+      "stop": 120.419079,
+      "initial_stop": 120.419079,
+      "target": 122.23444199999999,
+      "shares": 20,
+      "bars_held": 2,
+      "partial_done": false,
+      "realized": 0.0,
+      "a_setup": true,
+      "last_bar": "2026-12-29 14:35",
+      "mfe_R": 0.5384021941415057,
+      "mae_R": 0.07303769505008058,
+      "ctx": {
+        "ticker": "AKAM",
+        "setup": "break-and-back",
+        "side": "long",
+        "a_setup": true,
+        "time": "14:25",
+        "bias": "up",
+        "rsi": 49.7,
+        "market": "normal",
+        "news": "mixed/neutral",
+        "stop_pct": 0.5,
+        "dist_atr": 0.72,
+        "swing": "normal",
+        "last30": "against the trade",
+        "volume": "normal",
+        "gap": "gap with the trade",
+        "day_move": "day already moved our way",
+        "weekday": "Tuesday",
+        "acct": "main"
+      }
+    },
+    "MCHP": {
+      "ticker": "MCHP",
+      "setup": "break-and-back",
+      "side": "short",
+      "entry_date": "2026-12-29 14:30",
+      "entry": 67.27654291534424,
+      "stop": 67.61292562992095,
+      "initial_stop": 67.61292562992095,
+      "target": 66.60377748619081,
+      "shares": 18,
+      "bars_held": 2,
+      "partial_done": false,
+      "realized": 0.0,
+      "a_setup": true,
+      "last_bar": "2026-12-29 14:35",
+      "mfe_R": 0.06405103768004261,
+      "mae_R": 0.29269365038466977,
+      "ctx": {
+        "ticker": "MCHP",
+        "setup": "break-and-back",
+        "side": "short",
+        "a_setup": true,
+        "time": "14:25",
+        "bias": "range",
+        "rsi": 40.7,
+        "market": "normal",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 0.58,
+        "swing": "normal",
+        "last30": "with the trade",
+        "volume": "normal",
+        "gap": "gap with the trade",
+        "day_move": "day flat",
+        "weekday": "Tuesday",
+        "acct": "main"
+      }
     }
   },
   "full_shares": {
@@ -52,7 +128,7 @@
     "GOOGL": 1,
     "HOOD": 4,
     "ON": 18,
-    "AKAM": 5,
+    "AKAM": 20,
     "PANW": 2,
     "SNDK": 3,
     "CIEN": 2,
@@ -64,7 +140,7 @@
     "WDC": 1,
     "OKTA": 5,
     "DDOG": 1,
-    "MCHP": 9,
+    "MCHP": 18,
     "ANET": 2,
     "LRCX": 6,
     "FTNT": 6,
@@ -157,7 +233,7 @@
       "2026-12-23": 0.0644374827438353,
       "2026-12-24": 0.040544594222552854,
       "2026-12-28": 0.060941681819398415,
-      "2026-12-29": 0.03621004536531491
+      "2026-12-29": 0.054368236404946445
     }
   },
   "closed": [
