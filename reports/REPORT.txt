@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Tuesday December 29, 2026 16:22 New York time
+SOLOWAY TRADER REPORT - Tuesday December 29, 2026 16:46 New York time
 ======================================================================
 COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
   Since 2026-12-28 09:31 (2 trading days):
@@ -20,18 +20,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-28: 11 trades, 4 won, P&L -9.48
     2026-12-29: 17 trades, 8 won, P&L +23.32
   Latest activity:
-    [2026-12-29 16:00] PRACTICE === Day 2026-12-29 done: 459 trades, P&L -129.00, account $24,871.03 ===
-    [2026-12-29 16:00] Market closed: live trading done for today.
-    [2026-12-29 16:00] Report sent to GitHub.
-    [2026-12-29 16:02] Price history: saved 33 more stock-years. Long price history (massive): 267 stocks, years 2016-2026, prices from 2016-12-27, 0.82 GB on disk.
-    [2026-12-29 16:02] Win-rate search: replaying GM...
-    [2026-12-29 16:06] Win-rate search: GM done (101 of 100 stocks).
-    [2026-12-29 16:07] Price history: saved 9 more stock-years. Long price history (massive): 267 stocks, years 2016-2026, prices from 2016-12-27, 0.82 GB on disk.
-    [2026-12-29 16:07] 10-year strategy test: replaying VEEV...
-    [2026-12-29 16:14] 10-year strategy test: VEEV done (258 stocks so far).
     [2026-12-29 16:15] Price history: saved 13 more stock-years. Long price history (massive): 267 stocks, years 2016-2026, prices from 2016-12-27, 0.82 GB on disk.
     [2026-12-29 16:15] 10-year strategy test: replaying GWW...
     [2026-12-29 16:22] 10-year strategy test: GWW done (259 stocks so far).
+    [2026-12-29 16:23] Report sent to GitHub.
+    [2026-12-29 16:24] Price history: saved 16 more stock-years. Long price history (massive): 267 stocks, years 2016-2026, prices from 2016-12-27, 0.82 GB on disk.
+    [2026-12-29 16:24] 10-year strategy test: replaying UAL...
+    [2026-12-29 16:31] 10-year strategy test: UAL done (260 stocks so far).
+    [2026-12-29 16:31] Price history: saved 11 more stock-years. Long price history (massive): 267 stocks, years 2016-2026, prices from 2016-12-27, 0.82 GB on disk.
+    [2026-12-29 16:31] 10-year strategy test: replaying BKR...
+    [2026-12-29 16:37] 10-year strategy test: BKR done (261 stocks so far).
+    [2026-12-29 16:37] 10-year strategy test: replaying ETR...
+    [2026-12-29 16:46] 10-year strategy test: ETR done (262 stocks so far).
   Setups seen but passed over on 2026-12-29 (count of 5-minute checks):
     GC=F:   4x setup found, but it went against the daily trend
     AAPL:   4x setup found, but it went against the daily trend
