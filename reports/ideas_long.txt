@@ -1,38 +1,38 @@
-LONG-HISTORY IDEA TESTS (2026-12-28 17:36)  - measuring only
+LONG-HISTORY IDEA TESTS (2026-12-29 17:36)  - measuring only
 Costs 0.030% each way. A result counts only with a luck chance below 1% and a positive result in most years.
 
 1. NOISE-BAND BREAKOUT (Zarattini, Aziz & Barbon 2024), 5-minute bars, checks every half hour
-  SPY: 2511 days (2016-12-27 to 2026-12-22)
-    study's exits: 2710 trades on 2497 days, won 30%, avg -0.039% a trade, total -106.79% (about -11% a year), Sharpe -1.40, luck chance 1.000 -> not proven
+  SPY: 2514 days (2016-12-27 to 2026-12-28)
+    study's exits: 2711 trades on 2500 days, won 30%, avg -0.039% a trade, total -106.80% (about -11% a year), Sharpe -1.40, luck chance 1.000 -> not proven
       by year: 2017: -16.1%, 2018: +2.9%, 2019: -15.4%, 2020: -15.2%, 2021: -5.4%, 2022: -9.7%, 2023: -11.0%, 2024: -10.0%, 2025: -13.6%, 2026: -13.4%
-    with 0.5% stop and 1% daily limit: 2732 trades on 2497 days, won 28%, avg -0.067% a trade, total -183.36% (about -19% a year), Sharpe -2.63, luck chance 1.000 -> not proven
+    with 0.5% stop and 1% daily limit: 2733 trades on 2500 days, won 28%, avg -0.067% a trade, total -183.37% (about -18% a year), Sharpe -2.62, luck chance 1.000 -> not proven
       by year: 2017: -16.6%, 2018: -17.9%, 2019: -19.5%, 2020: -26.4%, 2021: -11.8%, 2022: -19.0%, 2023: -17.3%, 2024: -15.5%, 2025: -23.3%, 2026: -16.0%
-  QQQ: 2511 days (2016-12-27 to 2026-12-22)
-    study's exits: 2673 trades on 2497 days, won 34%, avg -0.010% a trade, total -25.91% (about -3% a year), Sharpe -0.26, luck chance 0.793 -> not proven
+  QQQ: 2514 days (2016-12-27 to 2026-12-28)
+    study's exits: 2674 trades on 2500 days, won 34%, avg -0.010% a trade, total -25.91% (about -3% a year), Sharpe -0.26, luck chance 0.793 -> not proven
       by year: 2017: -11.6%, 2018: +21.8%, 2019: -10.4%, 2020: -5.5%, 2021: -10.1%, 2022: +8.5%, 2023: -2.7%, 2024: -1.2%, 2025: -10.5%, 2026: -4.0%
-    with 0.5% stop and 1% daily limit: 2699 trades on 2497 days, won 32%, avg -0.023% a trade, total -62.53% (about -6% a year), Sharpe -0.68, luck chance 0.984 -> not proven
+    with 0.5% stop and 1% daily limit: 2700 trades on 2500 days, won 32%, avg -0.023% a trade, total -62.53% (about -6% a year), Sharpe -0.68, luck chance 0.984 -> not proven
       by year: 2017: -14.6%, 2018: +19.2%, 2019: -14.1%, 2020: -14.1%, 2021: -14.2%, 2022: +3.3%, 2023: -8.5%, 2024: -6.1%, 2025: -10.1%, 2026: -3.3%
 
 3. QQQ OPENING-RANGE BREAKOUT (first 30 minutes), costs included
-  QQQ: 2511 days (2016-12-27 to 2026-12-22)
-  buy-only, stop at the range low (video): 1670 trades on 1670 days, won 47%, avg -0.035% a trade, total -58.96% (about -9% a year), Sharpe -0.77, luck chance 0.976 -> not proven
-      by year: 2017: -7.5%, 2018: -9.8%, 2019: -0.3%, 2020: -23.0%, 2021: -3.7%, 2022: +5.0%, 2023: -0.2%, 2024: -10.0%, 2025: -3.9%, 2026: -5.7%
-  buy-only, stop no wider than 0.5%: 1670 trades on 1670 days, won 41%, avg -0.047% a trade, total -78.93% (about -12% a year), Sharpe -1.35, luck chance 1.000 -> not proven
-      by year: 2017: -7.6%, 2018: -6.3%, 2019: -4.3%, 2020: -19.4%, 2021: -6.4%, 2022: -5.2%, 2023: -4.2%, 2024: -8.2%, 2025: -14.6%, 2026: -2.7%
-  two-sided (buys and short sales), stop at the other side: 2458 trades on 2458 days, won 43%, avg -0.052% a trade, total -127.47% (about -13% a year), Sharpe -1.04, luck chance 0.999 -> not proven
-      by year: 2016: +0.4%, 2017: -17.1%, 2018: -15.8%, 2019: -10.4%, 2020: -42.4%, 2021: -18.6%, 2022: +10.4%, 2023: -9.9%, 2024: -6.1%, 2025: -7.5%, 2026: -10.4%
-  two-sided, stop no wider than 0.5%: 2458 trades on 2458 days, won 37%, avg -0.059% a trade, total -144.41% (about -15% a year), Sharpe -1.50, luck chance 1.000 -> not proven
-      by year: 2016: +0.4%, 2017: -16.9%, 2018: -14.1%, 2019: -17.4%, 2020: -23.7%, 2021: -17.2%, 2022: +0.2%, 2023: -13.1%, 2024: -8.3%, 2025: -25.5%, 2026: -8.9%
-  just buy at 10:00 every day, sell at the close: 2508 trades on 2508 days, won 51%, avg -0.045% a trade, total -113.69% (about -11% a year), Sharpe -0.71, luck chance 0.987 -> not proven
-      by year: 2016: -1.5%, 2017: -2.1%, 2018: -34.6%, 2019: -3.7%, 2020: +3.5%, 2021: -10.5%, 2022: -28.5%, 2023: +7.3%, 2024: -13.0%, 2025: -9.9%, 2026: -20.7%
+  QQQ: 2514 days (2016-12-27 to 2026-12-28)
+  buy-only, stop at the range low (video): 1673 trades on 1673 days, won 47%, avg -0.035% a trade, total -58.82% (about -9% a year), Sharpe -0.77, luck chance 0.976 -> not proven
+      by year: 2017: -7.5%, 2018: -9.8%, 2019: -0.3%, 2020: -23.0%, 2021: -3.7%, 2022: +5.0%, 2023: -0.2%, 2024: -10.0%, 2025: -3.9%, 2026: -5.5%
+  buy-only, stop no wider than 0.5%: 1673 trades on 1673 days, won 41%, avg -0.047% a trade, total -78.74% (about -12% a year), Sharpe -1.35, luck chance 1.000 -> not proven
+      by year: 2017: -7.6%, 2018: -6.3%, 2019: -4.3%, 2020: -19.4%, 2021: -6.4%, 2022: -5.2%, 2023: -4.2%, 2024: -8.2%, 2025: -14.6%, 2026: -2.5%
+  two-sided (buys and short sales), stop at the other side: 2461 trades on 2461 days, won 43%, avg -0.052% a trade, total -127.33% (about -13% a year), Sharpe -1.04, luck chance 0.999 -> not proven
+      by year: 2016: +0.4%, 2017: -17.1%, 2018: -15.8%, 2019: -10.4%, 2020: -42.4%, 2021: -18.6%, 2022: +10.4%, 2023: -9.9%, 2024: -6.1%, 2025: -7.5%, 2026: -10.3%
+  two-sided, stop no wider than 0.5%: 2461 trades on 2461 days, won 37%, avg -0.059% a trade, total -144.22% (about -15% a year), Sharpe -1.49, luck chance 1.000 -> not proven
+      by year: 2016: +0.4%, 2017: -16.9%, 2018: -14.1%, 2019: -17.4%, 2020: -23.7%, 2021: -17.2%, 2022: +0.2%, 2023: -13.1%, 2024: -8.3%, 2025: -25.5%, 2026: -8.7%
+  just buy at 10:00 every day, sell at the close: 2511 trades on 2511 days, won 51%, avg -0.045% a trade, total -113.01% (about -11% a year), Sharpe -0.70, luck chance 0.987 -> not proven
+      by year: 2016: -1.5%, 2017: -2.1%, 2018: -34.6%, 2019: -3.7%, 2020: +3.5%, 2021: -10.5%, 2022: -28.5%, 2023: +7.3%, 2024: -13.0%, 2025: -9.9%, 2026: -20.0%
 
 4. OPENING BREAKOUT ONLY ON UNUSUALLY BUSY STOCKS (first 30 minutes' volume 2x its usual)
-  busy stocks: 36144 trades on 2451 days, won 25%, avg -0.173% a trade, luck chance 1.000 -> not proven
-  all the other days: 512357 trades on 2499 days, won 30%, avg -0.159% a trade, luck chance 1.000 -> not proven
-    busy, older half: 17206 trades on 1225 days, won 25%, avg -0.190% a trade, luck chance 1.000 -> not proven
-    busy, newer half: 18938 trades on 1226 days, won 25%, avg -0.157% a trade, luck chance 1.000 -> not proven
+  busy stocks: 36591 trades on 2452 days, won 25%, avg -0.172% a trade, luck chance 1.000 -> not proven
+  all the other days: 518067 trades on 2501 days, won 30%, avg -0.159% a trade, luck chance 1.000 -> not proven
+    busy, older half: 17540 trades on 1226 days, won 25%, avg -0.190% a trade, luck chance 1.000 -> not proven
+    busy, newer half: 19051 trades on 1226 days, won 25%, avg -0.156% a trade, luck chance 1.000 -> not proven
 
 2. TREND JOIN on the stored stocks (premarket high included)
-  258 stocks; premarket prices found on 275689 stock-days
-  0.5% stop, 1% target, out by 15:50: 43934 trades on 2254 days, won 36%, avg -0.069% a trade, total -302.80% (about -34% a year), Sharpe -4.26, luck chance 1.000 -> not proven
-      by year: 2017: -5.8%, 2018: -26.8%, 2019: -30.4%, 2020: -48.2%, 2021: -30.6%, 2022: -25.1%, 2023: -22.5%, 2024: -34.9%, 2025: -36.2%, 2026: -42.5%
+  261 stocks; premarket prices found on 277669 stock-days
+  0.5% stop, 1% target, out by 15:50: 44425 trades on 2255 days, won 36%, avg -0.069% a trade, total -304.81% (about -34% a year), Sharpe -4.25, luck chance 1.000 -> not proven
+      by year: 2017: -5.9%, 2018: -27.5%, 2019: -30.5%, 2020: -48.7%, 2021: -30.6%, 2022: -24.7%, 2023: -22.6%, 2024: -34.9%, 2025: -36.7%, 2026: -42.7%
