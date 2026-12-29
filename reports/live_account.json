@@ -1,5 +1,5 @@
 {
-  "cash": 96114.28434876878,
+  "cash": 95392.43609760377,
   "positions": {
     "ON": {
       "ticker": "ON",
@@ -11,11 +11,11 @@
       "initial_stop": 68.69811038976287,
       "target": 67.6727654585724,
       "shares": 18,
-      "bars_held": 10,
+      "bars_held": 13,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": true,
-      "last_bar": "2026-12-29 10:35",
+      "last_bar": "2026-12-29 10:50",
       "mfe_R": 0.7499825593734898,
       "mae_R": 0.5373962378144559,
       "ctx": {
@@ -39,44 +39,6 @@
         "acct": "main"
       }
     },
-    "AMZN": {
-      "ticker": "AMZN",
-      "setup": "MACD trend cross",
-      "side": "long",
-      "entry_date": "2026-12-29 10:00",
-      "entry": 274.09481654663085,
-      "stop": 272.7243424638977,
-      "initial_stop": 272.7243424638977,
-      "target": 276.83576471209716,
-      "shares": 4,
-      "bars_held": 8,
-      "partial_done": false,
-      "realized": 0.0,
-      "a_setup": false,
-      "last_bar": "2026-12-29 10:35",
-      "mfe_R": 0.039838415448370336,
-      "mae_R": 0.9229141873611804,
-      "ctx": {
-        "ticker": "AMZN",
-        "setup": "MACD trend cross",
-        "side": "long",
-        "a_setup": false,
-        "time": "09:55",
-        "bias": "up",
-        "rsi": 51.9,
-        "market": "normal",
-        "news": "high-impact",
-        "stop_pct": 0.5,
-        "dist_atr": 0.32,
-        "swing": "normal",
-        "last30": "flat",
-        "volume": "normal",
-        "gap": "no gap",
-        "day_move": "day flat",
-        "weekday": "Tuesday",
-        "acct": "main"
-      }
-    },
     "FFIV": {
       "ticker": "FFIV",
       "setup": "trend pullback (Holy Grail)",
@@ -87,12 +49,12 @@
       "initial_stop": 449.2527459432678,
       "target": 456.02540040472417,
       "shares": 1,
-      "bars_held": 3,
+      "bars_held": 6,
       "partial_done": true,
       "realized": 2.1667979173686263,
       "a_setup": false,
-      "last_bar": "2026-12-29 10:35",
-      "mfe_R": 1.0098157793857345,
+      "last_bar": "2026-12-29 10:50",
+      "mfe_R": 1.1648537067630433,
       "mae_R": 0.4873836874031066,
       "ctx": {
         "ticker": "FFIV",
@@ -125,12 +87,12 @@
       "initial_stop": 183.34567475656127,
       "target": 180.6091721482544,
       "shares": 6,
-      "bars_held": 3,
+      "bars_held": 6,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": true,
-      "last_bar": "2026-12-29 10:35",
-      "mfe_R": 0.22310758151898763,
+      "last_bar": "2026-12-29 10:50",
+      "mfe_R": 0.6724733332727014,
       "mae_R": 0.3360109416026342,
       "ctx": {
         "ticker": "LRCX",
@@ -149,6 +111,82 @@
         "volume": "light",
         "gap": "gap with the trade",
         "day_move": "day flat",
+        "weekday": "Tuesday",
+        "acct": "main"
+      }
+    },
+    "SPY": {
+      "ticker": "SPY",
+      "setup": "RSI-2 dip buy",
+      "side": "long",
+      "entry_date": "2026-12-29 10:55",
+      "entry": 736.5372926513672,
+      "stop": 732.8546061881104,
+      "initial_stop": 732.8546061881104,
+      "target": 743.9026655778808,
+      "shares": 1,
+      "bars_held": 0,
+      "partial_done": false,
+      "realized": 0.0,
+      "a_setup": false,
+      "last_bar": "2026-12-29 10:50",
+      "mfe_R": 0.0,
+      "mae_R": 0.0,
+      "ctx": {
+        "ticker": "SPY",
+        "setup": "RSI-2 dip buy",
+        "side": "long",
+        "a_setup": false,
+        "time": "10:50",
+        "bias": "range",
+        "rsi": 32.5,
+        "market": "normal",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 0.97,
+        "swing": "calm",
+        "last30": "flat",
+        "volume": "light",
+        "gap": "no gap",
+        "day_move": "day flat",
+        "weekday": "Tuesday",
+        "acct": "main"
+      }
+    },
+    "BE": {
+      "ticker": "BE",
+      "setup": "RSI-2 dip buy",
+      "side": "long",
+      "entry_date": "2026-12-29 10:55",
+      "entry": 215.19802977905275,
+      "stop": 214.12203963015747,
+      "initial_stop": 214.12203963015747,
+      "target": 217.35001007684326,
+      "shares": 5,
+      "bars_held": 0,
+      "partial_done": false,
+      "realized": 0.0,
+      "a_setup": false,
+      "last_bar": "2026-12-29 10:50",
+      "mfe_R": 0.0,
+      "mae_R": 0.0,
+      "ctx": {
+        "ticker": "BE",
+        "setup": "RSI-2 dip buy",
+        "side": "long",
+        "a_setup": false,
+        "time": "10:50",
+        "bias": "up",
+        "rsi": 46.7,
+        "market": "normal",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 1.63,
+        "swing": "wild",
+        "last30": "flat",
+        "volume": "normal",
+        "gap": "gap against the trade",
+        "day_move": "day already moved our way",
         "weekday": "Tuesday",
         "acct": "main"
       }
@@ -173,7 +211,7 @@
     "KLAC": 2,
     "AVGO": 1,
     "TSLA": 3,
-    "BE": 6,
+    "BE": 5,
     "COIN": 12,
     "WDC": 1,
     "OKTA": 5,
@@ -203,7 +241,8 @@
       "2026-12-22": 15,
       "2026-12-23": 13,
       "2026-12-24": 4,
-      "2026-12-28": 7
+      "2026-12-28": 7,
+      "2026-12-29": 1
     },
     "streak": {
       "overnight range breakout (gold)": [
@@ -260,7 +299,7 @@
       ],
       "MACD trend cross": [
         "2026-12",
-        2
+        3
       ]
     },
     "risk_today": {
@@ -269,7 +308,7 @@
       "2026-12-23": 0.0644374827438353,
       "2026-12-24": 0.040544594222552854,
       "2026-12-28": 0.060941681819398415,
-      "2026-12-29": 0.021625395120463915
+      "2026-12-29": 0.030689207584699972
     }
   },
   "closed": [
@@ -3277,6 +3316,49 @@
         "late_day",
         "b_setup",
         "far_from_level"
+      ]
+    },
+    {
+      "ticker": "AMZN",
+      "setup": "MACD trend cross",
+      "side": "long",
+      "entry_date": "2026-12-29 10:00",
+      "entry": 274.09,
+      "exit_date": "2026-12-29 10:50",
+      "exit": 272.67,
+      "shares": 4,
+      "pnl": -5.7,
+      "R": -1.04,
+      "exit_reason": "stop",
+      "a_setup": false,
+      "bars_held": 11,
+      "mfe_R": 0.04,
+      "mae_R": 1.05,
+      "ctx": {
+        "ticker": "AMZN",
+        "setup": "MACD trend cross",
+        "side": "long",
+        "a_setup": false,
+        "time": "09:55",
+        "bias": "up",
+        "rsi": 51.9,
+        "market": "normal",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 0.32,
+        "swing": "normal",
+        "last30": "flat",
+        "volume": "normal",
+        "gap": "no gap",
+        "day_move": "day flat",
+        "weekday": "Tuesday",
+        "acct": "main"
+      },
+      "exit_cost": true,
+      "why_lost": [
+        "news_headwind",
+        "opening_chop",
+        "b_setup"
       ]
     }
   ],
