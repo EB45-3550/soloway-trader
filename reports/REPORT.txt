@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Monday December 28, 2026 23:57 New York time
+SOLOWAY TRADER REPORT - Tuesday December 29, 2026 00:27 New York time
 ======================================================================
 COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
   Since 2026-12-28 09:31 (1 trading day):
@@ -20,18 +20,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-24: 7 trades, 3 won, P&L +3.45
     2026-12-28: 11 trades, 4 won, P&L -9.48
   Latest activity:
-    [2026-12-28 21:56] Report sent to GitHub.
-    [2026-12-28 21:56] All available days studied. Waiting for new market data...
-    [2026-12-28 22:26] Studied VRT (0 days), VTRS (0 days), VICI (0 days), V (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14702
-    [2026-12-28 22:26] Report sent to GitHub.
-    [2026-12-28 22:26] All available days studied. Waiting for new market data...
-    [2026-12-28 22:56] Studied VST (0 days), VMRK (0 days), VMC (0 days), VYLR (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14702
-    [2026-12-28 22:57] Report sent to GitHub.
-    [2026-12-28 22:57] All available days studied. Waiting for new market data...
-    [2026-12-28 23:27] Studied WRB (0 days), GWW (0 days), WAB (0 days), WM (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14702
-    [2026-12-28 23:27] Report sent to GitHub.
-    [2026-12-28 23:27] All available days studied. Waiting for new market data...
-    [2026-12-28 23:57] Studied WAT (0 days), WEC (0 days), WFC (0 days), WELL (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 14702
+    [2026-12-28 23:57] Report sent to GitHub.
+    [2026-12-28 23:57] All available days studied. Waiting for new market data...
+    [2026-12-28 09:50] PRACTICE WY: test trade at quarter size for retired strategy 'inside-bar breakout'
+    [2026-12-28 09:50] PRACTICE WY: SELL SHORT 80 @ 19.32 (inside-bar breakout)  stop 19.42 (-0.50%)  target 19.13 (+1.00%)  max loss $7.73 = 0.03% of account
+    [2026-12-28 10:25] PRACTICE WY: why it lost: entered in the first 30 minutes, when moves are erratic; lower-quality B-setup (no extra confluence)
+    [2026-12-28 10:25] PRACTICE WY: stop - sold 80 @ 19.42  P&L -8.04
+    [2026-12-28 14:50] PRACTICE WDC: test trade at quarter size for retired strategy 'break-and-back'
+    [2026-12-28 14:50] PRACTICE WDC: BUY 4 @ 357.41 (break-and-back, A-setup)  stop 355.63 (-0.50%)  target 360.99 (+1.00%)  max loss $7.15 = 0.03% of account
+    [2026-12-28 15:45] PRACTICE WDC: why it lost: ordinary loss, the setup just didn't work
+    [2026-12-28 15:45] PRACTICE WDC: stop - sold 4 @ 355.63  P&L -7.43
+    [2026-12-28 15:55] PRACTICE === Day 2026-12-28 done: 2 trades, P&L -15.47, account $24,984.53 ===
+    [2026-12-29 00:27] Studied WST (1 days), WDC (1 days), WY (1 days), WSM (1 days): 2 practice trades, 0 won, P&L -15.47. Total trades learned from: 14704
   Setups seen but passed over on 2026-12-28 (count of 5-minute checks):
     SPY:   6x setup found, but an unfilled gap sat in the way (ceiling)
     SPY:   1x setup found, but skipped: strategy 'WaveTrend (LazyBear)' is in the graveyard
@@ -286,26 +286,26 @@ DAILY SCORECARD (win rate, and average result per trade in R; the 5-day trend sh
 
 STUDYING PAST CHARTS: 514 stocks studied so far
 
-LEARNING REPORT - 14702 trades studied
+LEARNING REPORT - 14704 trades studied
 
-Why the 8206 losing trades lost (a trade can have several reasons):
-  7022x  lower-quality B-setup (no extra confluence)
+Why the 8208 losing trades lost (a trade can have several reasons):
+  7023x  lower-quality B-setup (no extra confluence)
   4548x  the overall market was in a downtrend / high-risk mode
   3140x  entry was far from the level, so the stop had to sit far away
   1760x  went nowhere and was closed by the time stop: setup had no momentum
   1547x  entered late in the day with little time to work
-  1447x  entered in the first 30 minutes, when moves are erratic
+  1448x  entered in the first 30 minutes, when moves are erratic
   1274x  was up at least half the risk, then reversed to the stop: should have locked gains sooner
   1112x  stopped out within 2 bars: entry too early or stop inside normal noise
   545x  bought after the move was already stretched (RSI above 65)
-  133x  ordinary loss - setup just did not work
+  134x  ordinary loss - setup just did not work
    29x  news was negative or high-impact when it entered
 
 Scorecard by situation (worst first):
                                                               trades  win_rate  avg_R
 bucket                                                                               
-chart pattern: bear flag, descending triangle, double bottom       1      0.00  -1.04
 chart pattern: bear flag, descending triangle, double top          1      0.00  -1.04
+chart pattern: bear flag, descending triangle, double bottom       1      0.00  -1.04
 news: positive                                                     2      0.00  -1.02
 chart pattern: descending triangle, double top                     2      0.00  -0.86
 chart pattern: bull flag, double bottom                            6      0.00  -0.85
@@ -322,7 +322,7 @@ Rules it has learned:
   minimum stop distance now 0.5%
 
 Strategy book (ideas from other traders, tested on practice charts):
-  Soloway break-and-back         retired     2408 trades  won 45%  avg -0.09R  | new days: 232 trades -0.18R
+  Soloway break-and-back         retired     2409 trades  won 45%  avg -0.09R  | new days: 233 trades -0.18R
   Soloway double-bottom          graveyard     87 trades  won 40%  avg -0.18R  | new days: 7 trades -0.23R
   Soloway double-top             retired      245 trades  won 43%  avg -0.11R  | new days: 16 trades -0.68R
   Soloway range-fade             retired      120 trades  won 44%  avg -0.10R  | new days: 9 trades -0.06R
@@ -340,7 +340,7 @@ Strategy book (ideas from other traders, tested on practice charts):
       from Richard Dennis and the Turtle Traders (Donchian channels): new highs on heavy volume tend to keep going
   gap fade                       graveyard    113 trades  won 33%  avg -0.26R  | works on 31% of 16 stocks | new days: 14 trades -0.57R
       from classic gap-fill trading (e.g. Linda Raschke, Mark Fisher): a gap that cannot extend in the first half hour often fills back
-  inside-bar breakout            retired     1817 trades  won 43%  avg -0.09R  | works on 42% of 305 stocks | new days: 188 trades -0.20R
+  inside-bar breakout            retired     1818 trades  won 43%  avg -0.09R  | works on 42% of 305 stocks | new days: 189 trades -0.20R
       from price-action trading (Al Brooks, Nial Fuller): a pause bar inside the bar before it, then a break in the trend direction
   MACD trend cross               retired      870 trades  won 44%  avg -0.08R  | works on 44% of 117 stocks | new days: 90 trades -0.13R
       from Gerald Appel, MACD: momentum turning back in the direction of the trend
