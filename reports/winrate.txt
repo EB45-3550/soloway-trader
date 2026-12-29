@@ -1,139 +1,139 @@
-WIN-RATE SEARCH (2026-12-28 18:23)  - measuring only, for Erik's 70% goal
-100 of 100 stocks done (every 5th trading day of the long history). Each setup x stop x target combination is one test; costs on entry and exit; out by 15:50.
+WIN-RATE SEARCH (2026-12-29 18:25)  - measuring only, for Erik's 70% goal
+101 of 100 stocks done (every 5th trading day of the long history). Each setup x stop x target combination is one test; costs on entry and exit; out by 15:50.
 Prediction written before the first run (unchanged for v2): ~70% wins only with targets of 0.25-0.33R (or 0.5R with wider stops); all of those lose after costs (about -0.1R to -0.2R); none with 65%+ wins passes the checks. Added for v2 before its first run: with no costs, the trader-stop lines are close to 0R (no edge before costs either).
 
-Setups' own stops: median 0.242% of the price (500050 signals); 79% were under the trader's 0.5% minimum.
+Setups' own stops: median 0.242% of the price (505536 signals); 79% were under the trader's 0.5% minimum.
 
 616 setup x combination tests counted for luck (Benjamini-Hochberg at 1%).
-Combinations with 65%+ wins: 123; of those making money after costs: 0; passing luck and both halves: 0.
+Combinations with 65%+ wins: 122; of those making money after costs: 0; passing luck and both halves: 0.
 
 ALL SETUPS TOGETHER, 0.02% cost each way (as the trader):
-  practice stop, target 0.25R    449098 trades  won  72%  avg -0.093R  (older -0.093, newer -0.092)
-  practice stop, target 0.33R    449098 trades  won  68%  avg -0.089R  (older -0.090, newer -0.088)
-  practice stop, target 0.5R     449098 trades  won  60%  avg -0.085R  (older -0.086, newer -0.084)
-  practice stop, target 0.75R    449098 trades  won  52%  avg -0.081R  (older -0.082, newer -0.079)
-  practice stop, target 1R       449098 trades  won  47%  avg -0.079R  (older -0.081, newer -0.077)
-  practice stop, target 1.5R     449098 trades  won  42%  avg -0.077R  (older -0.082, newer -0.071)
-  practice stop, target 2R       449098 trades  won  39%  avg -0.073R  (older -0.081, newer -0.066)
-  raw stop, target 0.25R         397657 trades  won  56%  avg -0.412R  (older -0.433, newer -0.391)
-  raw stop, target 0.33R         397657 trades  won  56%  avg -0.400R  (older -0.421, newer -0.379)
-  raw stop, target 0.5R          397657 trades  won  52%  avg -0.380R  (older -0.401, newer -0.359)
-  raw stop, target 0.75R         397657 trades  won  46%  avg -0.360R  (older -0.381, newer -0.339)
-  raw stop, target 1R            397657 trades  won  41%  avg -0.347R  (older -0.369, newer -0.324)
-  raw stop, target 1.5R          397657 trades  won  34%  avg -0.328R  (older -0.351, newer -0.305)
-  raw stop, target 2R            397657 trades  won  30%  avg -0.316R  (older -0.339, newer -0.293)
-  trader stop, target 0.25R      397657 trades  won  72%  avg -0.093R  (older -0.094, newer -0.093)
-  trader stop, target 0.33R      397657 trades  won  67%  avg -0.090R  (older -0.091, newer -0.090)
-  trader stop, target 0.5R       397657 trades  won  59%  avg -0.086R  (older -0.087, newer -0.085)
-  trader stop, target 0.75R      397657 trades  won  51%  avg -0.082R  (older -0.084, newer -0.081)
-  trader stop, target 1R         397657 trades  won  47%  avg -0.081R  (older -0.083, newer -0.079)
-  trader stop, target 1.5R       397657 trades  won  42%  avg -0.079R  (older -0.084, newer -0.073)
-  trader stop, target 2R         397657 trades  won  40%  avg -0.076R  (older -0.083, newer -0.069)
-  wide stop, target 0.25R        397657 trades  won  69%  avg -0.059R  (older -0.059, newer -0.060)
-  wide stop, target 0.33R        397657 trades  won  64%  avg -0.058R  (older -0.058, newer -0.058)
-  wide stop, target 0.5R         397657 trades  won  56%  avg -0.056R  (older -0.055, newer -0.057)
-  wide stop, target 0.75R        397657 trades  won  50%  avg -0.054R  (older -0.054, newer -0.054)
-  wide stop, target 1R           397657 trades  won  47%  avg -0.054R  (older -0.055, newer -0.052)
-  wide stop, target 1.5R         397657 trades  won  44%  avg -0.051R  (older -0.054, newer -0.047)
-  wide stop, target 2R           397657 trades  won  43%  avg -0.049R  (older -0.052, newer -0.046)
+  practice stop, target 0.25R    454029 trades  won  72%  avg -0.093R  (older -0.093, newer -0.092)
+  practice stop, target 0.33R    454029 trades  won  68%  avg -0.089R  (older -0.090, newer -0.088)
+  practice stop, target 0.5R     454029 trades  won  60%  avg -0.085R  (older -0.086, newer -0.084)
+  practice stop, target 0.75R    454029 trades  won  52%  avg -0.081R  (older -0.083, newer -0.079)
+  practice stop, target 1R       454029 trades  won  47%  avg -0.079R  (older -0.081, newer -0.078)
+  practice stop, target 1.5R     454029 trades  won  42%  avg -0.077R  (older -0.082, newer -0.072)
+  practice stop, target 2R       454029 trades  won  39%  avg -0.074R  (older -0.081, newer -0.066)
+  raw stop, target 0.25R         401961 trades  won  56%  avg -0.411R  (older -0.432, newer -0.390)
+  raw stop, target 0.33R         401961 trades  won  56%  avg -0.400R  (older -0.421, newer -0.379)
+  raw stop, target 0.5R          401961 trades  won  52%  avg -0.380R  (older -0.401, newer -0.359)
+  raw stop, target 0.75R         401961 trades  won  46%  avg -0.360R  (older -0.380, newer -0.339)
+  raw stop, target 1R            401961 trades  won  41%  avg -0.347R  (older -0.369, newer -0.324)
+  raw stop, target 1.5R          401961 trades  won  34%  avg -0.328R  (older -0.350, newer -0.305)
+  raw stop, target 2R            401961 trades  won  30%  avg -0.316R  (older -0.339, newer -0.293)
+  trader stop, target 0.25R      401961 trades  won  72%  avg -0.094R  (older -0.094, newer -0.093)
+  trader stop, target 0.33R      401961 trades  won  67%  avg -0.090R  (older -0.091, newer -0.090)
+  trader stop, target 0.5R       401961 trades  won  59%  avg -0.086R  (older -0.087, newer -0.086)
+  trader stop, target 0.75R      401961 trades  won  51%  avg -0.082R  (older -0.084, newer -0.081)
+  trader stop, target 1R         401961 trades  won  47%  avg -0.081R  (older -0.083, newer -0.080)
+  trader stop, target 1.5R       401961 trades  won  42%  avg -0.079R  (older -0.084, newer -0.074)
+  trader stop, target 2R         401961 trades  won  40%  avg -0.076R  (older -0.083, newer -0.069)
+  wide stop, target 0.25R        401961 trades  won  69%  avg -0.059R  (older -0.059, newer -0.060)
+  wide stop, target 0.33R        401961 trades  won  64%  avg -0.058R  (older -0.058, newer -0.059)
+  wide stop, target 0.5R         401961 trades  won  56%  avg -0.056R  (older -0.055, newer -0.057)
+  wide stop, target 0.75R        401961 trades  won  50%  avg -0.054R  (older -0.054, newer -0.055)
+  wide stop, target 1R           401961 trades  won  47%  avg -0.054R  (older -0.055, newer -0.052)
+  wide stop, target 1.5R         401961 trades  won  44%  avg -0.051R  (older -0.054, newer -0.048)
+  wide stop, target 2R           401961 trades  won  43%  avg -0.049R  (older -0.052, newer -0.046)
 
 ALL SETUPS TOGETHER, 0.01% cost each way:
-  practice stop, target 0.25R    449098 trades  won  74%  avg -0.054R  (older -0.055, newer -0.053)
-  practice stop, target 0.33R    449098 trades  won  69%  avg -0.051R  (older -0.051, newer -0.050)
-  practice stop, target 0.5R     449098 trades  won  61%  avg -0.046R  (older -0.047, newer -0.045)
-  practice stop, target 0.75R    449098 trades  won  53%  avg -0.041R  (older -0.043, newer -0.040)
-  practice stop, target 1R       449098 trades  won  48%  avg -0.040R  (older -0.042, newer -0.039)
-  practice stop, target 1.5R     449098 trades  won  43%  avg -0.037R  (older -0.043, newer -0.032)
-  practice stop, target 2R       449098 trades  won  41%  avg -0.034R  (older -0.041, newer -0.027)
-  raw stop, target 0.25R         397657 trades  won  64%  avg -0.271R  (older -0.280, newer -0.261)
-  raw stop, target 0.33R         397657 trades  won  62%  avg -0.257R  (older -0.267, newer -0.248)
-  raw stop, target 0.5R          397657 trades  won  56%  avg -0.234R  (older -0.244, newer -0.225)
-  raw stop, target 0.75R         397657 trades  won  50%  avg -0.211R  (older -0.220, newer -0.202)
-  raw stop, target 1R            397657 trades  won  45%  avg -0.194R  (older -0.204, newer -0.184)
-  raw stop, target 1.5R          397657 trades  won  37%  avg -0.173R  (older -0.184, newer -0.162)
-  raw stop, target 2R            397657 trades  won  32%  avg -0.158R  (older -0.170, newer -0.147)
-  trader stop, target 0.25R      397657 trades  won  74%  avg -0.054R  (older -0.054, newer -0.053)
-  trader stop, target 0.33R      397657 trades  won  69%  avg -0.051R  (older -0.052, newer -0.051)
-  trader stop, target 0.5R       397657 trades  won  61%  avg -0.047R  (older -0.047, newer -0.046)
-  trader stop, target 0.75R      397657 trades  won  53%  avg -0.042R  (older -0.044, newer -0.041)
-  trader stop, target 1R         397657 trades  won  48%  avg -0.041R  (older -0.043, newer -0.040)
-  trader stop, target 1.5R       397657 trades  won  43%  avg -0.039R  (older -0.044, newer -0.034)
-  trader stop, target 2R         397657 trades  won  41%  avg -0.036R  (older -0.043, newer -0.029)
-  wide stop, target 0.25R        397657 trades  won  71%  avg -0.033R  (older -0.033, newer -0.033)
-  wide stop, target 0.33R        397657 trades  won  66%  avg -0.032R  (older -0.031, newer -0.032)
-  wide stop, target 0.5R         397657 trades  won  58%  avg -0.029R  (older -0.029, newer -0.030)
-  wide stop, target 0.75R        397657 trades  won  51%  avg -0.028R  (older -0.028, newer -0.028)
-  wide stop, target 1R           397657 trades  won  48%  avg -0.027R  (older -0.029, newer -0.025)
-  wide stop, target 1.5R         397657 trades  won  46%  avg -0.024R  (older -0.027, newer -0.021)
-  wide stop, target 2R           397657 trades  won  45%  avg -0.022R  (older -0.026, newer -0.019)
+  practice stop, target 0.25R    454029 trades  won  74%  avg -0.054R  (older -0.055, newer -0.053)
+  practice stop, target 0.33R    454029 trades  won  69%  avg -0.051R  (older -0.051, newer -0.050)
+  practice stop, target 0.5R     454029 trades  won  61%  avg -0.046R  (older -0.047, newer -0.045)
+  practice stop, target 0.75R    454029 trades  won  53%  avg -0.042R  (older -0.043, newer -0.041)
+  practice stop, target 1R       454029 trades  won  48%  avg -0.040R  (older -0.042, newer -0.039)
+  practice stop, target 1.5R     454029 trades  won  43%  avg -0.038R  (older -0.043, newer -0.033)
+  practice stop, target 2R       454029 trades  won  41%  avg -0.034R  (older -0.041, newer -0.027)
+  raw stop, target 0.25R         401961 trades  won  64%  avg -0.271R  (older -0.280, newer -0.261)
+  raw stop, target 0.33R         401961 trades  won  62%  avg -0.257R  (older -0.266, newer -0.248)
+  raw stop, target 0.5R          401961 trades  won  56%  avg -0.234R  (older -0.243, newer -0.225)
+  raw stop, target 0.75R         401961 trades  won  50%  avg -0.211R  (older -0.220, newer -0.202)
+  raw stop, target 1R            401961 trades  won  45%  avg -0.194R  (older -0.204, newer -0.184)
+  raw stop, target 1.5R          401961 trades  won  37%  avg -0.173R  (older -0.184, newer -0.162)
+  raw stop, target 2R            401961 trades  won  32%  avg -0.159R  (older -0.170, newer -0.148)
+  trader stop, target 0.25R      401961 trades  won  74%  avg -0.054R  (older -0.054, newer -0.053)
+  trader stop, target 0.33R      401961 trades  won  69%  avg -0.051R  (older -0.052, newer -0.051)
+  trader stop, target 0.5R       401961 trades  won  61%  avg -0.047R  (older -0.047, newer -0.046)
+  trader stop, target 0.75R      401961 trades  won  53%  avg -0.043R  (older -0.044, newer -0.041)
+  trader stop, target 1R         401961 trades  won  48%  avg -0.042R  (older -0.043, newer -0.040)
+  trader stop, target 1.5R       401961 trades  won  43%  avg -0.039R  (older -0.044, newer -0.034)
+  trader stop, target 2R         401961 trades  won  41%  avg -0.036R  (older -0.043, newer -0.029)
+  wide stop, target 0.25R        401961 trades  won  71%  avg -0.033R  (older -0.033, newer -0.033)
+  wide stop, target 0.33R        401961 trades  won  66%  avg -0.032R  (older -0.031, newer -0.032)
+  wide stop, target 0.5R         401961 trades  won  58%  avg -0.029R  (older -0.029, newer -0.030)
+  wide stop, target 0.75R        401961 trades  won  51%  avg -0.028R  (older -0.028, newer -0.028)
+  wide stop, target 1R           401961 trades  won  48%  avg -0.027R  (older -0.029, newer -0.026)
+  wide stop, target 1.5R         401961 trades  won  46%  avg -0.024R  (older -0.027, newer -0.021)
+  wide stop, target 2R           401961 trades  won  45%  avg -0.023R  (older -0.026, newer -0.020)
 
 ALL SETUPS TOGETHER, NO costs (shows how much is costs):
-  practice stop, target 0.25R    449098 trades  won  76%  avg -0.016R  (older -0.017, newer -0.015)
-  practice stop, target 0.33R    449098 trades  won  71%  avg -0.012R  (older -0.013, newer -0.012)
-  practice stop, target 0.5R     449098 trades  won  63%  avg -0.007R  (older -0.008, newer -0.007)
-  practice stop, target 0.75R    449098 trades  won  55%  avg -0.003R  (older -0.004, newer -0.002)
-  practice stop, target 1R       449098 trades  won  50%  avg -0.001R  (older -0.003, newer +0.000)
-  practice stop, target 1.5R     449098 trades  won  44%  avg +0.001R  (older -0.004, newer +0.006)
-  practice stop, target 2R       449098 trades  won  42%  avg +0.005R  (older -0.002, newer +0.012)
-  raw stop, target 0.25R         397657 trades  won  69%  avg -0.132R  (older -0.129, newer -0.134)
-  raw stop, target 0.33R         397657 trades  won  66%  avg -0.116R  (older -0.114, newer -0.119)
-  raw stop, target 0.5R          397657 trades  won  61%  avg -0.089R  (older -0.086, newer -0.092)
-  raw stop, target 0.75R         397657 trades  won  54%  avg -0.062R  (older -0.057, newer -0.066)
-  raw stop, target 1R            397657 trades  won  48%  avg -0.043R  (older -0.041, newer -0.045)
-  raw stop, target 1.5R          397657 trades  won  40%  avg -0.017R  (older -0.014, newer -0.019)
-  raw stop, target 2R            397657 trades  won  35%  avg +0.000R  (older +0.003, newer -0.002)
-  trader stop, target 0.25R      397657 trades  won  76%  avg -0.015R  (older -0.016, newer -0.014)
-  trader stop, target 0.33R      397657 trades  won  71%  avg -0.012R  (older -0.012, newer -0.012)
-  trader stop, target 0.5R       397657 trades  won  63%  avg -0.007R  (older -0.008, newer -0.007)
-  trader stop, target 0.75R      397657 trades  won  55%  avg -0.003R  (older -0.005, newer -0.002)
-  trader stop, target 1R         397657 trades  won  50%  avg -0.002R  (older -0.003, newer -0.000)
-  trader stop, target 1.5R       397657 trades  won  45%  avg +0.001R  (older -0.005, newer +0.006)
-  trader stop, target 2R         397657 trades  won  43%  avg +0.004R  (older -0.003, newer +0.011)
-  wide stop, target 0.25R        397657 trades  won  73%  avg -0.007R  (older -0.007, newer -0.007)
-  wide stop, target 0.33R        397657 trades  won  67%  avg -0.005R  (older -0.005, newer -0.005)
-  wide stop, target 0.5R         397657 trades  won  59%  avg -0.003R  (older -0.002, newer -0.004)
-  wide stop, target 0.75R        397657 trades  won  53%  avg -0.001R  (older -0.001, newer -0.001)
-  wide stop, target 1R           397657 trades  won  50%  avg -0.001R  (older -0.002, newer +0.001)
-  wide stop, target 1.5R         397657 trades  won  47%  avg +0.002R  (older -0.001, newer +0.006)
-  wide stop, target 2R           397657 trades  won  46%  avg +0.004R  (older +0.001, newer +0.007)
+  practice stop, target 0.25R    454029 trades  won  76%  avg -0.016R  (older -0.017, newer -0.015)
+  practice stop, target 0.33R    454029 trades  won  71%  avg -0.012R  (older -0.013, newer -0.012)
+  practice stop, target 0.5R     454029 trades  won  63%  avg -0.007R  (older -0.008, newer -0.007)
+  practice stop, target 0.75R    454029 trades  won  55%  avg -0.003R  (older -0.005, newer -0.002)
+  practice stop, target 1R       454029 trades  won  50%  avg -0.001R  (older -0.003, newer -0.000)
+  practice stop, target 1.5R     454029 trades  won  44%  avg +0.001R  (older -0.004, newer +0.006)
+  practice stop, target 2R       454029 trades  won  42%  avg +0.005R  (older -0.002, newer +0.011)
+  raw stop, target 0.25R         401961 trades  won  69%  avg -0.132R  (older -0.129, newer -0.134)
+  raw stop, target 0.33R         401961 trades  won  66%  avg -0.116R  (older -0.114, newer -0.119)
+  raw stop, target 0.5R          401961 trades  won  61%  avg -0.089R  (older -0.086, newer -0.092)
+  raw stop, target 0.75R         401961 trades  won  53%  avg -0.062R  (older -0.057, newer -0.066)
+  raw stop, target 1R            401961 trades  won  48%  avg -0.043R  (older -0.041, newer -0.045)
+  raw stop, target 1.5R          401961 trades  won  40%  avg -0.017R  (older -0.014, newer -0.019)
+  raw stop, target 2R            401961 trades  won  35%  avg -0.000R  (older +0.002, newer -0.003)
+  trader stop, target 0.25R      401961 trades  won  76%  avg -0.015R  (older -0.016, newer -0.014)
+  trader stop, target 0.33R      401961 trades  won  71%  avg -0.012R  (older -0.012, newer -0.012)
+  trader stop, target 0.5R       401961 trades  won  63%  avg -0.007R  (older -0.008, newer -0.007)
+  trader stop, target 0.75R      401961 trades  won  55%  avg -0.003R  (older -0.005, newer -0.002)
+  trader stop, target 1R         401961 trades  won  50%  avg -0.002R  (older -0.003, newer -0.001)
+  trader stop, target 1.5R       401961 trades  won  45%  avg +0.000R  (older -0.005, newer +0.005)
+  trader stop, target 2R         401961 trades  won  43%  avg +0.004R  (older -0.003, newer +0.010)
+  wide stop, target 0.25R        401961 trades  won  73%  avg -0.007R  (older -0.007, newer -0.007)
+  wide stop, target 0.33R        401961 trades  won  67%  avg -0.005R  (older -0.004, newer -0.005)
+  wide stop, target 0.5R         401961 trades  won  59%  avg -0.003R  (older -0.002, newer -0.004)
+  wide stop, target 0.75R        401961 trades  won  53%  avg -0.001R  (older -0.001, newer -0.002)
+  wide stop, target 1R           401961 trades  won  50%  avg -0.001R  (older -0.002, newer +0.001)
+  wide stop, target 1.5R         401961 trades  won  47%  avg +0.002R  (older -0.001, newer +0.006)
+  wide stop, target 2R           401961 trades  won  46%  avg +0.004R  (older +0.001, newer +0.007)
 
 
 HIGHEST WIN RATES (65%+), with their average result:
-  gap fade                     wide stop, target 0.25R         5480  won  76%  avg -0.058R  older -0.054 newer -0.062  luck 1.000
-  gap fade                     trader stop, target 0.25R       5480  won  76%  avg -0.091R  older -0.081 newer -0.100  luck 1.000
-  gap fade                     practice stop, target 0.25R     6879  won  75%  avg -0.096R  older -0.091 newer -0.100  luck 1.000
-  Williams VIX Fix bottom      practice stop, target 0.25R    29978  won  74%  avg -0.086R  older -0.089 newer -0.084  luck 1.000
-  inside-bar breakout          practice stop, target 0.25R    39071  won  74%  avg -0.087R  older -0.091 newer -0.083  luck 1.000
-  Williams VIX Fix bottom      trader stop, target 0.25R      21602  won  74%  avg -0.091R  older -0.090 newer -0.092  luck 1.000
-  inside-bar breakout          trader stop, target 0.25R      33036  won  74%  avg -0.088R  older -0.092 newer -0.085  luck 1.000
-  flag breakout                practice stop, target 0.25R    25224  won  74%  avg -0.086R  older -0.086 newer -0.085  luck 1.000
-  opening-range breakout       wide stop, target 0.25R         5578  won  73%  avg -0.073R  older -0.078 newer -0.067  luck 1.000
-  RSI-2 dip buy                trader stop, target 0.25R      38978  won  73%  avg -0.090R  older -0.085 newer -0.095  luck 1.000
-  RSI-2 dip buy                practice stop, target 0.25R    39200  won  73%  avg -0.091R  older -0.085 newer -0.096  luck 1.000
-  WaveTrend (LazyBear)         practice stop, target 0.25R    30994  won  73%  avg -0.092R  older -0.083 newer -0.101  luck 1.000
-  Bollinger + RSI (ChartArt)   practice stop, target 0.25R    29313  won  73%  avg -0.103R  older -0.103 newer -0.103  luck 1.000
-  flag breakout                trader stop, target 0.25R      22404  won  73%  avg -0.088R  older -0.089 newer -0.087  luck 1.000
-  break-and-back               practice stop, target 0.25R    33238  won  73%  avg -0.091R  older -0.093 newer -0.089  luck 1.000
-  break-and-back               trader stop, target 0.25R      31144  won  73%  avg -0.090R  older -0.092 newer -0.088  luck 1.000
-  Bollinger + RSI (ChartArt)   trader stop, target 0.25R      25440  won  73%  avg -0.105R  older -0.105 newer -0.106  luck 1.000
-  WaveTrend (LazyBear)         trader stop, target 0.25R      26670  won  73%  avg -0.094R  older -0.085 newer -0.104  luck 1.000
-  trend pullback (Holy Grail)  practice stop, target 0.25R    21552  won  72%  avg -0.096R  older -0.103 newer -0.091  luck 1.000
-  trend pullback (Holy Grail)  trader stop, target 0.25R      19996  won  72%  avg -0.095R  older -0.102 newer -0.089  luck 1.000
-  MACD trend cross             practice stop, target 0.25R    32124  won  72%  avg -0.089R  older -0.093 newer -0.085  luck 1.000
-  SuperTrend flip              practice stop, target 0.25R    34930  won  72%  avg -0.100R  older -0.105 newer -0.095  luck 1.000
-  RSI-2 dip buy                wide stop, target 0.25R        38978  won  72%  avg -0.052R  older -0.048 newer -0.056  luck 1.000
+  gap fade                     wide stop, target 0.25R         5538  won  76%  avg -0.058R  older -0.055 newer -0.061  luck 1.000
+  gap fade                     trader stop, target 0.25R       5538  won  76%  avg -0.090R  older -0.081 newer -0.099  luck 1.000
+  gap fade                     practice stop, target 0.25R     6958  won  75%  avg -0.096R  older -0.092 newer -0.099  luck 1.000
+  Williams VIX Fix bottom      practice stop, target 0.25R    30271  won  74%  avg -0.086R  older -0.089 newer -0.084  luck 1.000
+  inside-bar breakout          practice stop, target 0.25R    39503  won  74%  avg -0.087R  older -0.091 newer -0.083  luck 1.000
+  Williams VIX Fix bottom      trader stop, target 0.25R      21780  won  74%  avg -0.091R  older -0.090 newer -0.092  luck 1.000
+  inside-bar breakout          trader stop, target 0.25R      33396  won  74%  avg -0.088R  older -0.092 newer -0.085  luck 1.000
+  flag breakout                practice stop, target 0.25R    25541  won  74%  avg -0.086R  older -0.087 newer -0.085  luck 1.000
+  opening-range breakout       wide stop, target 0.25R         5636  won  73%  avg -0.073R  older -0.078 newer -0.067  luck 1.000
+  RSI-2 dip buy                trader stop, target 0.25R      39413  won  73%  avg -0.090R  older -0.085 newer -0.095  luck 1.000
+  RSI-2 dip buy                practice stop, target 0.25R    39636  won  73%  avg -0.091R  older -0.085 newer -0.096  luck 1.000
+  WaveTrend (LazyBear)         practice stop, target 0.25R    31336  won  73%  avg -0.093R  older -0.083 newer -0.101  luck 1.000
+  flag breakout                trader stop, target 0.25R      22674  won  73%  avg -0.088R  older -0.089 newer -0.087  luck 1.000
+  Bollinger + RSI (ChartArt)   practice stop, target 0.25R    29643  won  73%  avg -0.103R  older -0.102 newer -0.103  luck 1.000
+  break-and-back               practice stop, target 0.25R    33610  won  73%  avg -0.092R  older -0.094 newer -0.090  luck 1.000
+  Bollinger + RSI (ChartArt)   trader stop, target 0.25R      25730  won  73%  avg -0.105R  older -0.104 newer -0.106  luck 1.000
+  break-and-back               trader stop, target 0.25R      31492  won  73%  avg -0.090R  older -0.092 newer -0.089  luck 1.000
+  WaveTrend (LazyBear)         trader stop, target 0.25R      26962  won  73%  avg -0.095R  older -0.085 newer -0.105  luck 1.000
+  trend pullback (Holy Grail)  practice stop, target 0.25R    21800  won  72%  avg -0.097R  older -0.103 newer -0.091  luck 1.000
+  trend pullback (Holy Grail)  trader stop, target 0.25R      20225  won  72%  avg -0.096R  older -0.102 newer -0.090  luck 1.000
+  MACD trend cross             practice stop, target 0.25R    32465  won  72%  avg -0.089R  older -0.093 newer -0.085  luck 1.000
+  SuperTrend flip              practice stop, target 0.25R    35309  won  72%  avg -0.100R  older -0.105 newer -0.095  luck 1.000
+  RSI-2 dip buy                wide stop, target 0.25R        39413  won  72%  avg -0.052R  older -0.047 newer -0.056  luck 1.000
 
 BEST AVERAGE RESULTS (any win rate):
-  gap fade                     wide stop, target 2R            5480  won  43%  avg +0.000R  older -0.023 newer +0.024  luck 0.621
-  gap fade                     wide stop, target 1.5R          5480  won  44%  avg -0.014R  older -0.048 newer +0.020  luck 0.776
-  double-top                   wide stop, target 2R            6438  won  45%  avg -0.020R  older -0.012 newer -0.029  luck 0.834
-  double-top                   wide stop, target 1.5R          6438  won  46%  avg -0.022R  older -0.016 newer -0.027  luck 0.873
-  flag breakout                wide stop, target 2R           22404  won  45%  avg -0.026R  older -0.028 newer -0.024  luck 0.938
-  gap fade                     trader stop, target 2R          5480  won  38%  avg -0.027R  older -0.038 newer -0.015  luck 0.855
-  flag breakout                wide stop, target 1.5R         22404  won  45%  avg -0.029R  older -0.031 newer -0.027  luck 0.969
-  double-top                   wide stop, target 1R            6438  won  48%  avg -0.031R  older -0.025 newer -0.037  luck 0.972
-  opening-range breakout       wide stop, target 2R            5578  won  41%  avg -0.031R  older -0.022 newer -0.042  luck 0.933
-  gap fade                     wide stop, target 1R            5480  won  49%  avg -0.033R  older -0.055 newer -0.012  luck 0.942
+  gap fade                     wide stop, target 2R            5538  won  43%  avg +0.002R  older -0.023 newer +0.027  luck 0.609
+  gap fade                     wide stop, target 1.5R          5538  won  45%  avg -0.013R  older -0.047 newer +0.021  luck 0.771
+  double-top                   wide stop, target 2R            6513  won  45%  avg -0.023R  older -0.014 newer -0.032  luck 0.859
+  double-top                   wide stop, target 1.5R          6513  won  46%  avg -0.025R  older -0.019 newer -0.031  luck 0.896
+  flag breakout                wide stop, target 2R           22674  won  45%  avg -0.026R  older -0.028 newer -0.025  luck 0.942
+  gap fade                     trader stop, target 2R          5538  won  38%  avg -0.027R  older -0.039 newer -0.016  luck 0.866
+  flag breakout                wide stop, target 1.5R         22674  won  45%  avg -0.029R  older -0.032 newer -0.027  luck 0.971
+  opening-range breakout       wide stop, target 2R            5636  won  41%  avg -0.031R  older -0.022 newer -0.042  luck 0.934
+  gap fade                     wide stop, target 1R            5538  won  49%  avg -0.033R  older -0.055 newer -0.011  luck 0.943
+  double-top                   wide stop, target 1R            6513  won  48%  avg -0.034R  older -0.028 newer -0.040  luck 0.980
 
 PASSED: none. No combination makes money in both halves beyond luck.
 Prediction held.
