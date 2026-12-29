@@ -1,5 +1,5 @@
 {
-  "cash": 98754.60815779111,
+  "cash": 97658.22889160458,
   "positions": {
     "ON": {
       "ticker": "ON",
@@ -11,13 +11,13 @@
       "initial_stop": 68.69811038976287,
       "target": 67.6727654585724,
       "shares": 18,
-      "bars_held": 0,
+      "bars_held": 4,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": true,
-      "last_bar": "2026-12-29 09:45",
-      "mfe_R": 0.0,
-      "mae_R": 0.0,
+      "last_bar": "2026-12-29 10:05",
+      "mfe_R": 0.6329460939542846,
+      "mae_R": 0.5373962378144559,
       "ctx": {
         "ticker": "ON",
         "setup": "break-and-back",
@@ -34,6 +34,44 @@
         "last30": "flat",
         "volume": "normal",
         "gap": "gap with the trade",
+        "day_move": "day flat",
+        "weekday": "Tuesday",
+        "acct": "main"
+      }
+    },
+    "AMZN": {
+      "ticker": "AMZN",
+      "setup": "MACD trend cross",
+      "side": "long",
+      "entry_date": "2026-12-29 10:00",
+      "entry": 274.09481654663085,
+      "stop": 272.7243424638977,
+      "initial_stop": 272.7243424638977,
+      "target": 276.83576471209716,
+      "shares": 4,
+      "bars_held": 2,
+      "partial_done": false,
+      "realized": 0.0,
+      "a_setup": false,
+      "last_bar": "2026-12-29 10:05",
+      "mfe_R": 0.039838415448370336,
+      "mae_R": 0.5252317834389931,
+      "ctx": {
+        "ticker": "AMZN",
+        "setup": "MACD trend cross",
+        "side": "long",
+        "a_setup": false,
+        "time": "09:55",
+        "bias": "up",
+        "rsi": 51.9,
+        "market": "normal",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 0.32,
+        "swing": "normal",
+        "last30": "flat",
+        "volume": "normal",
+        "gap": "no gap",
         "day_move": "day flat",
         "weekday": "Tuesday",
         "acct": "main"
@@ -154,7 +192,7 @@
       "2026-12-23": 0.0644374827438353,
       "2026-12-24": 0.040544594222552854,
       "2026-12-28": 0.060941681819398415,
-      "2026-12-29": 0.006152991177533156
+      "2026-12-29": 0.011635801161312749
     }
   },
   "closed": [
