@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Tuesday December 29, 2026 16:00 New York time
+SOLOWAY TRADER REPORT - Tuesday December 29, 2026 16:22 New York time
 ======================================================================
 COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
   Since 2026-12-28 09:31 (2 trading days):
@@ -8,7 +8,7 @@ COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs 
     (not in the contest) Practice account 2026-12-29: 459 trades, 43% won, avg -0.05R
 QQQ BUY-AND-HOLD (pretend money, no trading): bought 146.86 shares at $680.77 on 2026-12-28 09:31; now $673.94 -> $98,976.92 (-1.02%)
 
-Long price history (massive): 264 stocks, years 2016-2026, prices from 2016-12-27, 0.81 GB on disk.
+Long price history (massive): 267 stocks, years 2016-2026, prices from 2016-12-27, 0.82 GB on disk.
 
 LIVE PAPER TRADING (real prices, pretend money)
   Account value: $100,008.32  (-0.00% since start)
@@ -19,20 +19,19 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-24: 7 trades, 3 won, P&L +3.45
     2026-12-28: 11 trades, 4 won, P&L -9.48
     2026-12-29: 17 trades, 8 won, P&L +23.32
-  Practice account on live prices today (takes every setup, quarter size, to learn faster): 459 trades, 198 won, -20.7R, 0 open
   Latest activity:
-    [2026-12-29 15:50] PRACTICE BIIB: end of day - no overnight risk - closed 5 @ 305.36  P&L -2.56
-    [2026-12-29 15:50] PRACTICE UNH: end of day - no overnight risk - closed 4 @ 354.19  P&L +1.91
-    [2026-12-29 15:50] PRACTICE UAL: end of day - no overnight risk - closed 14 @ 107.58  P&L +3.60
-    [2026-12-29 15:45] PRACTICE ETN: why it lost: entered late in the day with little time to work
-    [2026-12-29 15:50] PRACTICE ETN: end of day - no overnight risk - closed 4 @ 333.57  P&L -0.63
-    [2026-12-29 15:45] PRACTICE FIX: why it lost: entered late in the day with little time to work; lower-quality B-setup (no extra confluence); entry was far from 
-    [2026-12-29 15:50] PRACTICE FIX: end of day - no overnight risk - closed 1 @ 1180.92  P&L -0.34
-    [2026-12-29 15:50] PRACTICE UBER: end of day - no overnight risk - closed 26 @ 58.87  P&L +5.37
-    [2026-12-29 15:50] Report sent to GitHub.
-    [2026-12-29 16:00] === Day 2026-12-29 done: 17 trades, P&L +23.32, account $100,008.32 ===
     [2026-12-29 16:00] PRACTICE === Day 2026-12-29 done: 459 trades, P&L -129.00, account $24,871.03 ===
     [2026-12-29 16:00] Market closed: live trading done for today.
+    [2026-12-29 16:00] Report sent to GitHub.
+    [2026-12-29 16:02] Price history: saved 33 more stock-years. Long price history (massive): 267 stocks, years 2016-2026, prices from 2016-12-27, 0.82 GB on disk.
+    [2026-12-29 16:02] Win-rate search: replaying GM...
+    [2026-12-29 16:06] Win-rate search: GM done (101 of 100 stocks).
+    [2026-12-29 16:07] Price history: saved 9 more stock-years. Long price history (massive): 267 stocks, years 2016-2026, prices from 2016-12-27, 0.82 GB on disk.
+    [2026-12-29 16:07] 10-year strategy test: replaying VEEV...
+    [2026-12-29 16:14] 10-year strategy test: VEEV done (258 stocks so far).
+    [2026-12-29 16:15] Price history: saved 13 more stock-years. Long price history (massive): 267 stocks, years 2016-2026, prices from 2016-12-27, 0.82 GB on disk.
+    [2026-12-29 16:15] 10-year strategy test: replaying GWW...
+    [2026-12-29 16:22] 10-year strategy test: GWW done (259 stocks so far).
   Setups seen but passed over on 2026-12-29 (count of 5-minute checks):
     GC=F:   4x setup found, but it went against the daily trend
     AAPL:   4x setup found, but it went against the daily trend
