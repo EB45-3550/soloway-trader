@@ -1,6 +1,45 @@
 {
-  "cash": 99985.0220752197,
-  "positions": {},
+  "cash": 98754.60815779111,
+  "positions": {
+    "ON": {
+      "ticker": "ON",
+      "setup": "break-and-back",
+      "side": "short",
+      "entry_date": "2026-12-29 09:50",
+      "entry": 68.35632874603272,
+      "stop": 68.69811038976287,
+      "initial_stop": 68.69811038976287,
+      "target": 67.6727654585724,
+      "shares": 18,
+      "bars_held": 0,
+      "partial_done": false,
+      "realized": 0.0,
+      "a_setup": true,
+      "last_bar": "2026-12-29 09:45",
+      "mfe_R": 0.0,
+      "mae_R": 0.0,
+      "ctx": {
+        "ticker": "ON",
+        "setup": "break-and-back",
+        "side": "short",
+        "a_setup": true,
+        "time": "09:45",
+        "bias": "range",
+        "rsi": 43.5,
+        "market": "normal",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 0.54,
+        "swing": "wild",
+        "last30": "flat",
+        "volume": "normal",
+        "gap": "gap with the trade",
+        "day_move": "day flat",
+        "weekday": "Tuesday",
+        "acct": "main"
+      }
+    }
+  },
   "full_shares": {
     "GC=F": 0.08,
     "TTWO": 2,
@@ -114,7 +153,8 @@
       "2026-12-22": 0.12474476926201497,
       "2026-12-23": 0.0644374827438353,
       "2026-12-24": 0.040544594222552854,
-      "2026-12-28": 0.060941681819398415
+      "2026-12-28": 0.060941681819398415,
+      "2026-12-29": 0.006152991177533156
     }
   },
   "closed": [
