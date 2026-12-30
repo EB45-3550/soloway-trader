@@ -19,6 +19,8 @@ most-traded stored stocks, every 5th trading day, first signal of each setup per
           daily trend (yesterday's close vs its 20-day average, so no look-ahead): any / with / against;
           signal-bar volume vs the last 20 bars: any / heavy (1.5x or more) / not heavy  -> 36 filters
   = 864 versions per setup. Costs 0.02% each way on entry and exit (as the trader), out by 15:50.
+  Breadth check (added 2026-12-30, still before the first run): a chosen version also fails unless at
+  least 60% of the stocks with 10+ holdout trades made money with it after costs.
   Choosing: per setup, the version with the best training average R among those with at least 300
   training trades and money made in at least 4 of the 6 training years.
 
@@ -48,6 +50,8 @@ COST = 0.02
 TRAIN_END = 2022                     # training years <= 2022, holdout >= 2023
 MIN_TRAIN_N = 300
 MIN_GOOD_YEARS = 4
+MIN_STOCK_TRADES = 10                # breadth check (added 2026-12-30 before the first run): a passing version
+MIN_STOCK_SHARE = 0.60               # must make money on 60%+ of the stocks with 10+ holdout trades
 STOPS = (("0.5%", 0.5), ("0.75%", 0.75), ("1%", 1.0))        # stop size = max(own stop, this); skip if own is wider
 TARGETS = (1.0, 2.0, 3.0, None)
 BE = (False, True)
@@ -221,12 +225,15 @@ def run(cfg=None, out="tune.txt") -> str:
     cells = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: [0, 0, 0.0, 0.0])))
     qs = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: [0, 0.0])))
     stocks = 0
+    per_stock = []                       # holdout cells per stock, for the breadth check
     for p in (OUT.glob("*.json") if OUT.exists() else []):
         try:
             r = json.loads(p.read_text())
         except Exception:
             continue
         stocks += 1
+        per_stock.append({su: {k: {y: v for y, v in yrs.items() if int(y) > TRAIN_END} for k, yrs in keys.items()}
+                          for su, keys in r.get("cells", {}).items()})
         for setup, keys in r.get("cells", {}).items():
             for key, yrs in keys.items():
                 for y, (n, w, s, s2) in yrs.items():
@@ -295,13 +302,30 @@ def run(cfg=None, out="tune.txt") -> str:
                        hold_years={y: c / a for y, (a, c) in sorted(by2.items()) if a},
                        p=_p_above0(qser(setup, v)))
         picks.append(row)
+    def breadth(setup, v):
+        """Stocks with 10+ holdout trades for this version, and how many of them made money after costs."""
+        n_st = good = 0
+        for ps in per_stock:
+            n = 0; tot = 0.0
+            for key, yrs in ps.get(setup, {}).items():
+                if _match(key, *v):
+                    for a, b, c, _ in yrs.values():
+                        n += a; tot += c
+            if n >= MIN_STOCK_TRADES:
+                n_st += 1; good += tot > 0
+        return n_st, good
+
+    for r in picks:
+        if "v" in r:
+            r["st_n"], r["st_good"] = breadth(r["setup"], r["v"])
+            r["st_ok"] = r["st_n"] > 0 and r["st_good"] / r["st_n"] >= MIN_STOCK_SHARE
     chosen = [r for r in picks if "v" in r and r["hold_n"]]
     chosen.sort(key=lambda r: r["p"])
     cut = 0
     for k, r in enumerate(chosen, 1):
         if r["p"] <= 0.01 * k / len(chosen):
             cut = k
-    passed = [r for r in chosen[:cut] if r["hold"] > 0]
+    passed = [r for r in chosen[:cut] if r["hold"] > 0 and r["st_ok"]]
     for r in chosen:
         r["pass"] = r in passed
 
@@ -333,13 +357,20 @@ def run(cfg=None, out="tune.txt") -> str:
                      + f", luck {r['p']:.3f}{'  PASSED' if r['pass'] else ''}")
         if hy:
             lines.append(f"    holdout by year: {hy}")
+        if r["st_n"]:
+            lines.append(f"    holdout stocks making money (10+ trades each): {r['st_good']} of {r['st_n']} "
+                         f"({r['st_good'] / r['st_n'] * 100:.0f}%; needs {MIN_STOCK_SHARE * 100:.0f}%)"
+                         + ("" if r["st_ok"] else "  - too few stocks, counts as failed"))
+        else:
+            lines.append(f"    holdout stocks making money: no stock had {MIN_STOCK_TRADES}+ trades - counts as failed")
     lines.append("")
     tn = sum(r["train_n"] for r in chosen); ts = sum(r["train"] * r["train_n"] for r in chosen)
     hn = sum(r["hold_n"] for r in chosen); hs = sum(r["hold"] * r["hold_n"] for r in chosen)
     if tn and hn:
         lines.append(f"ALL CHOSEN VERSIONS TOGETHER: train {ts / tn:+.3f}R a trade ({tn} trades) -> holdout "
                      f"{hs / hn:+.3f}R a trade ({hn} trades). The drop from train to holdout is how much choosing flattered them.")
-    lines.append(f"PASSED (money in the holdout years, beyond luck after counting the {len(chosen)} chosen versions): "
+    lines.append(f"PASSED (money in the holdout years, beyond luck after counting the {len(chosen)} chosen versions, and "
+                 f"money on at least {MIN_STOCK_SHARE * 100:.0f}% of the stocks with {MIN_STOCK_TRADES}+ holdout trades): "
                  + (", ".join(f"{r['setup']} - {_vname(r['v'])} ({r['hold']:+.3f}R)" for r in passed) if passed else "none."))
     held = len(passed) <= 2 and (not hn or hs / hn < 0.03)
     lines.append(f"Prediction {'held' if held else 'did not hold'}."
