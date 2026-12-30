@@ -1,6 +1,46 @@
 {
-  "cash": 100008.3193550771,
-  "positions": {},
+  "cash": 98766.48107126362,
+  "positions": {
+    "FLEX": {
+      "ticker": "FLEX",
+      "setup": "Squeeze Momentum (LazyBear)",
+      "side": "long",
+      "entry_date": "2026-12-30 10:00",
+      "entry": 88.70273455810546,
+      "stop": 88.25922088531493,
+      "initial_stop": 88.25922088531493,
+      "target": 89.58976190368652,
+      "shares": 14,
+      "bars_held": 1,
+      "partial_done": false,
+      "realized": 0.0,
+      "a_setup": false,
+      "last_bar": "2026-12-30 10:00",
+      "mfe_R": 0.39967808477513933,
+      "mae_R": 0.7953217806454502,
+      "ctx": {
+        "ticker": "FLEX",
+        "setup": "Squeeze Momentum (LazyBear)",
+        "side": "long",
+        "a_setup": false,
+        "time": "09:55",
+        "bias": "up",
+        "rsi": 63.4,
+        "market": "normal",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 1.57,
+        "swing": "wild",
+        "last30": "with the trade",
+        "volume": "light",
+        "gap": "gap with the trade",
+        "day_move": "day flat",
+        "weekday": "Wednesday",
+        "acct": "main",
+        "pattern": "double bottom"
+      }
+    }
+  },
   "full_shares": {
     "GC=F": 0.08,
     "TTWO": 2,
@@ -124,7 +164,8 @@
       "2026-12-23": 0.0644374827438353,
       "2026-12-24": 0.040544594222552854,
       "2026-12-28": 0.060941681819398415,
-      "2026-12-29": 0.11681698041167485
+      "2026-12-29": 0.11681698041167485,
+      "2026-12-30": 0.006208674897357129
     }
   },
   "closed": [
