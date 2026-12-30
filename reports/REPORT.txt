@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Tuesday December 29, 2026 23:38 New York time
+SOLOWAY TRADER REPORT - Wednesday December 30, 2026 00:08 New York time
 ======================================================================
 COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
   Since 2026-12-28 09:31 (2 trading days):
@@ -20,18 +20,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-28: 11 trades, 4 won, P&L -9.48
     2026-12-29: 17 trades, 8 won, P&L +23.32
   Latest activity:
-    [2026-12-29 20:35] All available days studied. Waiting for new market data...
-    [2026-12-29 21:07] Price history: saved 22 more stock-years. Long price history (massive): 267 stocks, years 2016-2026, prices from 2016-12-27, 0.82 GB on disk.
-    [2026-12-29 21:07] Report sent to GitHub.
-    [2026-12-29 21:07] All available days studied. Waiting for new market data...
-    [2026-12-29 21:37] Report sent to GitHub.
-    [2026-12-29 21:37] All available days studied. Waiting for new market data...
-    [2026-12-29 22:07] Report sent to GitHub.
-    [2026-12-29 22:07] All available days studied. Waiting for new market data...
-    [2026-12-29 22:37] Report sent to GitHub.
-    [2026-12-29 22:37] All available days studied. Waiting for new market data...
-    [2026-12-29 23:08] Report sent to GitHub.
-    [2026-12-29 23:08] All available days studied. Waiting for new market data...
+    [2026-12-29 10:30] PRACTICE SPY: SELL SHORT 2 @ 737.07 (break-and-back, A-setup)  stop 740.76 (-0.50%)  target 729.70 (+1.00%)  max loss $7.37 = 0.03% of accoun
+    [2026-12-29 11:30] PRACTICE SPY: time stop - sold 2 @ 736.27  P&L +1.31
+    [2026-12-29 14:45] PRACTICE QQQ: strategy 'break-and-back' is on trial: quarter size
+    [2026-12-29 14:45] PRACTICE QQQ: SELL SHORT 2 @ 673.81 (break-and-back, A-setup)  stop 677.17 (-0.50%)  target 667.07 (+1.00%)  max loss $6.74 = 0.03% of accoun
+    [2026-12-29 14:45] PRACTICE IWM: strategy 'RSI-2 dip buy' is on trial: quarter size
+    [2026-12-29 14:45] PRACTICE IWM: SELL SHORT 5 @ 266.04 (RSI-2 dip buy)  stop 267.37 (-0.50%)  target 263.38 (+1.00%)  max loss $6.65 = 0.03% of account
+    [2026-12-29 15:45] PRACTICE QQQ: why it lost: went nowhere and was closed by the time stop: setup had no momentum
+    [2026-12-29 15:45] PRACTICE QQQ: time stop - sold 2 @ 674.27  P&L -1.20
+    [2026-12-29 15:45] PRACTICE IWM: why it lost: went nowhere and was closed by the time stop: setup had no momentum; lower-quality B-setup (no extra confluence); 
+    [2026-12-29 15:45] PRACTICE IWM: time stop - sold 5 @ 266.31  P&L -1.63
+    [2026-12-29 15:55] PRACTICE === Day 2026-12-29 done: 3 trades, P&L -1.52, account $24,998.48 ===
+    [2026-12-30 00:08] Studied SPY (1 days), QQQ (1 days), IWM (1 days), DIA (1 days): 3 practice trades, 1 won, P&L -1.52. Total trades learned from: 15414
   Setups seen but passed over on 2026-12-29 (count of 5-minute checks):
     GC=F:   4x setup found, but it went against the daily trend
     AAPL:   4x setup found, but it went against the daily trend
@@ -279,13 +279,13 @@ DAILY SCORECARD (win rate, and average result per trade in R; the 5-day trend sh
 
 STUDYING PAST CHARTS: 514 stocks studied so far
 
-LEARNING REPORT - 15411 trades studied
+LEARNING REPORT - 15414 trades studied
 
-Why the 8622 losing trades lost (a trade can have several reasons):
-  7392x  lower-quality B-setup (no extra confluence)
+Why the 8624 losing trades lost (a trade can have several reasons):
+  7393x  lower-quality B-setup (no extra confluence)
   4548x  the overall market was in a downtrend / high-risk mode
-  3340x  entry was far from the level, so the stop had to sit far away
-  1966x  went nowhere and was closed by the time stop: setup had no momentum
+  3341x  entry was far from the level, so the stop had to sit far away
+  1968x  went nowhere and was closed by the time stop: setup had no momentum
   1591x  entered late in the day with little time to work
   1549x  entered in the first 30 minutes, when moves are erratic
   1319x  was up at least half the risk, then reversed to the stop: should have locked gains sooner
@@ -315,7 +315,7 @@ Rules it has learned:
   minimum stop distance now 0.5%
 
 Strategy book (ideas from other traders, tested on practice charts):
-  Soloway break-and-back         on trial    2510 trades  won 45%  avg -0.08R  | new days: 334 trades -0.10R
+  Soloway break-and-back         on trial    2512 trades  won 45%  avg -0.08R  | new days: 336 trades -0.10R
   Soloway double-bottom          graveyard     88 trades  won 40%  avg -0.18R  | new days: 8 trades -0.20R
   Soloway double-top             retired      250 trades  won 42%  avg -0.11R  | new days: 21 trades -0.59R
   Soloway range-fade             retired      125 trades  won 43%  avg -0.11R  | new days: 14 trades -0.17R
@@ -325,7 +325,7 @@ Strategy book (ideas from other traders, tested on practice charts):
       from institutional / professional day-trader practice: price crossing back over the volume-weighted average price shows who is in control
   trend pullback (Holy Grail)    retired      877 trades  won 43%  avg -0.07R  | works on 44% of 120 stocks | new days: 156 trades -0.07R
       from Linda Bradford Raschke, 'Street Smarts': in a strong trend, buy the first pullback to the 20 EMA
-  RSI-2 dip buy                  on trial    2568 trades  won 45%  avg -0.07R  | works on 38% of 400 stocks | new days: 517 trades -0.01R
+  RSI-2 dip buy                  on trial    2569 trades  won 45%  avg -0.07R  | works on 38% of 400 stocks | new days: 518 trades -0.01R
       from Larry Connors, 'Short Term Trading Strategies That Work': short sharp dips inside an uptrend tend to bounce
   Bollinger squeeze breakout     graveyard     88 trades  won 36%  avg -0.16R  | works on 25% of 8 stocks | new days: 9 trades +0.14R
       from John Bollinger, 'Bollinger on Bollinger Bands': quiet periods are followed by big moves; trade the break out of the squeeze
