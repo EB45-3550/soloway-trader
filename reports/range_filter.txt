@@ -1,14 +1,14 @@
-DAILY-RANGE TARGET FILTER (2026-12-29 18:19)  - measuring only, from a video Erik shared
+DAILY-RANGE TARGET FILTER (2026-12-30 18:04)  - measuring only, from a video Erik shared
 Skip a buy whose target is above yesterday's close + the 14-day average daily range (shorts: below yesterday's close - that range). Uses the trades already made, with their real costs.
 Prediction written before the first run: under 15% of trades skipped; skipped trades slightly worse but not clearly (under 0.1R, luck chance above 1%, not in both halves).
 
-ALL       : skipped  3259 trades  won  44%  avg -0.061R | kept 12141 trades  won  44%  avg -0.091R | luck chance skipped is worse: 0.959
-OLDER half (to 2026-11-16): skipped  2024 trades  won  45%  avg -0.022R | kept  5676 trades  won  44%  avg -0.089R | luck chance skipped is worse: 0.998
-NEWER half (from 2026-11-16): skipped  1235 trades  won  42%  avg -0.126R | kept  6465 trades  won  44%  avg -0.094R | luck chance skipped is worse: 0.108
-  main    : skipped     9 trades  won  56%  avg +0.374R | kept    73 trades  won  45%  avg -0.062R | luck chance skipped is worse: 0.925
-  practice: skipped    94 trades  won  30%  avg -0.270R | kept  1201 trades  won  43%  avg -0.077R | luck chance skipped is worse: 0.020
-  study   : skipped  3156 trades  won  45%  avg -0.056R | kept 10867 trades  won  44%  avg -0.093R | luck chance skipped is worse: 0.981
+ALL       : skipped  3355 trades  won  44%  avg -0.069R | kept 12976 trades  won  44%  avg -0.084R | luck chance skipped is worse: 0.818
+OLDER half (to 2026-11-19): skipped  2083 trades  won  45%  avg -0.027R | kept  6082 trades  won  44%  avg -0.088R | luck chance skipped is worse: 0.996
+NEWER half (from 2026-11-19): skipped  1272 trades  won  42%  avg -0.137R | kept  6894 trades  won  44%  avg -0.081R | luck chance skipped is worse: 0.013
+  main    : skipped     9 trades  won  56%  avg +0.374R | kept    98 trades  won  48%  avg +0.003R | luck chance skipped is worse: 0.892
+  practice: skipped   163 trades  won  31%  avg -0.326R | kept  1638 trades  won  44%  avg -0.046R | luck chance skipped is worse: 0.000
+  study   : skipped  3183 trades  won  45%  avg -0.057R | kept 11240 trades  won  44%  avg -0.091R | luck chance skipped is worse: 0.972
 
 21% of trades would have been skipped.
 Verdict: no clear proof the filter helps - not recommended
-Prediction did not hold (skipped minus kept: +0.030R).
+Prediction did not hold (skipped minus kept: +0.015R).
