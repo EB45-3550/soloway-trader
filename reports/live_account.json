@@ -1,43 +1,42 @@
 {
-  "cash": 98766.48107126362,
+  "cash": 98946.83409560323,
   "positions": {
-    "FLEX": {
-      "ticker": "FLEX",
-      "setup": "Squeeze Momentum (LazyBear)",
-      "side": "long",
-      "entry_date": "2026-12-30 10:00",
-      "entry": 88.70273455810546,
-      "stop": 88.25922088531493,
-      "initial_stop": 88.25922088531493,
-      "target": 89.58976190368652,
-      "shares": 14,
+    "CIEN": {
+      "ticker": "CIEN",
+      "setup": "SuperTrend flip",
+      "side": "short",
+      "entry_date": "2026-12-30 10:20",
+      "entry": 263.757235559082,
+      "stop": 265.0760217368774,
+      "initial_stop": 265.0760217368774,
+      "target": 261.1196632034912,
+      "shares": 4,
       "bars_held": 1,
       "partial_done": false,
       "realized": 0.0,
       "a_setup": false,
-      "last_bar": "2026-12-30 10:00",
-      "mfe_R": 0.39967808477513933,
-      "mae_R": 0.7953217806454502,
+      "last_bar": "2026-12-30 10:20",
+      "mfe_R": 0.05857119569593999,
+      "mae_R": 0.4039873899273795,
       "ctx": {
-        "ticker": "FLEX",
-        "setup": "Squeeze Momentum (LazyBear)",
-        "side": "long",
+        "ticker": "CIEN",
+        "setup": "SuperTrend flip",
+        "side": "short",
         "a_setup": false,
-        "time": "09:55",
-        "bias": "up",
-        "rsi": 63.4,
+        "time": "10:15",
+        "bias": "down",
+        "rsi": 44.4,
         "market": "normal",
         "news": "high-impact",
         "stop_pct": 0.5,
-        "dist_atr": 1.57,
+        "dist_atr": 2.76,
         "swing": "wild",
-        "last30": "with the trade",
+        "last30": "flat",
         "volume": "light",
-        "gap": "gap with the trade",
+        "gap": "gap against the trade",
         "day_move": "day flat",
         "weekday": "Wednesday",
-        "acct": "main",
-        "pattern": "double bottom"
+        "acct": "main"
       }
     }
   },
@@ -56,7 +55,7 @@
     "AKAM": 20,
     "PANW": 2,
     "SNDK": 3,
-    "CIEN": 2,
+    "CIEN": 4,
     "KLAC": 2,
     "AVGO": 1,
     "TSLA": 3,
@@ -94,7 +93,8 @@
       "2026-12-23": 13,
       "2026-12-24": 4,
       "2026-12-28": 7,
-      "2026-12-29": 9
+      "2026-12-29": 9,
+      "2026-12-30": 1
     },
     "streak": {
       "overnight range breakout (gold)": [
@@ -143,7 +143,7 @@
       ],
       "Squeeze Momentum (LazyBear)": [
         "2026-12",
-        2
+        3
       ],
       "VWAP reclaim": [
         "2026-12",
@@ -165,7 +165,7 @@
       "2026-12-24": 0.040544594222552854,
       "2026-12-28": 0.060941681819398415,
       "2026-12-29": 0.11681698041167485,
-      "2026-12-30": 0.006208674897357129
+      "2026-12-30": 0.011483721332427598
     }
   },
   "closed": [
@@ -3869,6 +3869,52 @@
       },
       "exit_cost": true,
       "why_lost": []
+    },
+    {
+      "ticker": "FLEX",
+      "setup": "Squeeze Momentum (LazyBear)",
+      "side": "long",
+      "entry_date": "2026-12-30 10:00",
+      "entry": 88.7,
+      "exit_date": "2026-12-30 10:05",
+      "exit": 88.24,
+      "shares": 14,
+      "pnl": -6.46,
+      "R": -1.04,
+      "exit_reason": "stop",
+      "a_setup": false,
+      "bars_held": 2,
+      "mfe_R": 0.4,
+      "mae_R": 1.45,
+      "ctx": {
+        "ticker": "FLEX",
+        "setup": "Squeeze Momentum (LazyBear)",
+        "side": "long",
+        "a_setup": false,
+        "time": "09:55",
+        "bias": "up",
+        "rsi": 63.4,
+        "market": "normal",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 1.57,
+        "swing": "wild",
+        "last30": "with the trade",
+        "volume": "light",
+        "gap": "gap with the trade",
+        "day_move": "day flat",
+        "weekday": "Wednesday",
+        "acct": "main",
+        "pattern": "double bottom"
+      },
+      "exit_cost": true,
+      "why_lost": [
+        "instant_stop",
+        "news_headwind",
+        "opening_chop",
+        "b_setup",
+        "far_from_level"
+      ]
     }
   ],
   "deposits": [
