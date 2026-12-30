@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Wednesday December 30, 2026 16:22 New York time
+SOLOWAY TRADER REPORT - Wednesday December 30, 2026 16:40 New York time
 ======================================================================
 COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
   Since 2026-12-28 09:31 (3 trading days):
@@ -20,18 +20,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-29: 17 trades, 8 won, P&L +23.32
     2026-12-30: 25 trades, 14 won, P&L +21.37
   Latest activity:
-    [2026-12-30 16:01] Price history: saved 11 more stock-years. Long price history (massive): 267 stocks, years 2016-2026, prices from 2016-12-27, 0.82 GB on disk.
-    [2026-12-30 16:01] Setup tuning (round 1): replaying SPY...
-    [2026-12-30 16:05] Setup tuning: SPY done (1 of 100 stocks).
-    [2026-12-30 16:05] Report sent to GitHub.
-    [2026-12-30 16:05] Setup tuning (round 1): replaying QQQ...
-    [2026-12-30 16:10] Setup tuning: QQQ done (2 of 100 stocks).
-    [2026-12-30 16:10] Setup tuning (round 1): replaying IWM...
-    [2026-12-30 16:14] Setup tuning: IWM done (3 of 100 stocks).
-    [2026-12-30 16:14] Setup tuning (round 1): replaying DIA...
     [2026-12-30 16:18] Setup tuning: DIA done (4 of 100 stocks).
     [2026-12-30 16:18] Setup tuning (round 1): replaying GLD...
     [2026-12-30 16:22] Setup tuning: GLD done (5 of 100 stocks).
+    [2026-12-30 16:23] Report sent to GitHub.
+    [2026-12-30 16:23] Setup tuning (round 1): replaying NVDA...
+    [2026-12-30 16:27] Setup tuning: NVDA done (6 of 100 stocks).
+    [2026-12-30 16:27] Setup tuning (round 1): replaying MU...
+    [2026-12-30 16:31] Setup tuning: MU done (7 of 100 stocks).
+    [2026-12-30 16:31] Setup tuning (round 1): replaying AAPL...
+    [2026-12-30 16:35] Setup tuning: AAPL done (8 of 100 stocks).
+    [2026-12-30 16:36] Setup tuning (round 1): replaying TSLA...
+    [2026-12-30 16:40] Setup tuning: TSLA done (9 of 100 stocks).
   Setups seen but passed over on 2026-12-30 (count of 5-minute checks):
     QQQ:   2x setup found, but skipped: strategy 'RSI-2 dip buy' is retired (it kept losing)
     QQQ:   1x setup found, but an unfilled gap sat in the way (ceiling)
