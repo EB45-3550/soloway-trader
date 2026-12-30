@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Wednesday December 30, 2026 16:00 New York time
+SOLOWAY TRADER REPORT - Wednesday December 30, 2026 16:05 New York time
 ======================================================================
 COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
   Since 2026-12-28 09:31 (3 trading days):
@@ -19,20 +19,19 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-28: 11 trades, 4 won, P&L -9.48
     2026-12-29: 17 trades, 8 won, P&L +23.32
     2026-12-30: 25 trades, 14 won, P&L +21.37
-  Practice account on live prices today (takes every setup, quarter size, to learn faster): 509 trades, 234 won, -11.6R, 0 open
   Latest activity:
-    [2026-12-30 16:00] PRACTICE NFLX: end of day - closed 25 @ 62.31  P&L -1.00
-    [2026-12-30 15:50] PRACTICE CRM: why it lost: entered late in the day with little time to work; lower-quality B-setup (no extra confluence)
-    [2026-12-30 16:00] PRACTICE CRM: end of day - closed 10 @ 153.24  P&L -2.06
-    [2026-12-30 15:50] PRACTICE DG: why it lost: entered late in the day with little time to work; lower-quality B-setup (no extra confluence); entry was far from t
-    [2026-12-30 16:00] PRACTICE DG: end of day - closed 10 @ 142.18  P&L -4.32
-    [2026-12-30 15:50] PRACTICE LYV: why it lost: entered late in the day with little time to work; lower-quality B-setup (no extra confluence); entry was far from 
-    [2026-12-30 16:00] PRACTICE LYV: end of day - closed 8 @ 193.27  P&L -1.38
-    [2026-12-30 16:00] PRACTICE WMB: end of day - closed 11 @ 74.09  P&L +3.62
-    [2026-12-30 16:00] PRACTICE AMGN: end of day - closed 3 @ 473.15  P&L +0.21
     [2026-12-30 16:00] PRACTICE KMI: end of day - closed 23 @ 34.10  P&L +3.25
     [2026-12-30 16:00] PRACTICE === Day 2026-12-30 done: 509 trades, P&L -86.73, account $24,913.19 ===
     [2026-12-30 16:00] Market closed: live trading done for today.
+    [2026-12-30 16:00] Report sent to GitHub.
+    [2026-12-30 16:00] Updated to the newest version: always_on.py, tune.py
+    [2026-12-30 16:00] Restarting to use the new version...
+    [2026-12-30 16:00] Live dashboard: http://localhost:8050  (open it in your browser)
+    [2026-12-30 16:00] ALWAYS-ON started. Leave this window open; it keeps your Mac awake. Ctrl+C to stop.
+    [2026-12-30 16:00] Safety: stop <= 0.5% | daily loss limit 1.0% | flat by 15:50 | pretend money
+    [2026-12-30 16:01] Price history: saved 11 more stock-years. Long price history (massive): 267 stocks, years 2016-2026, prices from 2016-12-27, 0.82 GB on disk.
+    [2026-12-30 16:01] Setup tuning (round 1): replaying SPY...
+    [2026-12-30 16:05] Setup tuning: SPY done (1 of 100 stocks).
   Setups seen but passed over on 2026-12-30 (count of 5-minute checks):
     QQQ:   2x setup found, but skipped: strategy 'RSI-2 dip buy' is retired (it kept losing)
     QQQ:   1x setup found, but an unfilled gap sat in the way (ceiling)
