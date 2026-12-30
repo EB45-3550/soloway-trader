@@ -1,25 +1,25 @@
-TWO-CLOSE BREAKOUT TEST (2026-12-29 18:19)  - measuring only, from Gareth Soloway's live video
+TWO-CLOSE BREAKOUT TEST (2026-12-30 18:03)  - measuring only, from Gareth Soloway's live video
 A = enter on the first close past the level (as now). B = enter only if the next 5-minute bar also closes past it.
 68 of 255 stocks, about 59 days of 5-minute bars; costs 0.030% each way; out by 15:50.
 Prediction written before the first run: no real difference (average R within about 0.05R, luck chance above 1%), because waiting a bar enters later, nearer the target.
 
 ALL PATTERN BREAKOUTS
-  A first close :  6042 trades  won  36%  avg -0.225R  total -1359.0R
-  B two closes  :  3472 trades  won  39%  avg -0.223R  total -774.5R   (2570 breakouts had no second close)
-  Per day, B's average R per trade minus A's: +0.005R over 52 days with trades in both; chance luck alone makes B look this good: 0.379
+  A first close :  6075 trades  won  36%  avg -0.213R  total -1292.9R
+  B two closes  :  3503 trades  won  40%  avg -0.211R  total -740.5R   (2572 breakouts had no second close)
+  Per day, B's average R per trade minus A's: +0.005R over 52 days with trades in both; chance luck alone makes B look this good: 0.388
   (B's total R is smaller mostly because it takes fewer trades; that alone is not an edge.)
   Verdict: No proof that waiting for a second close helps. Prediction held.
 
 BY PATTERN
-  inside-bar breakout              A:  1870 trades  won  35%  avg -0.212R  total -395.9R
-                                   B:  1065 trades  won  41%  avg -0.200R  total -212.5R   (no second close: 805)
-  flag breakout                    A:  1463 trades  won  37%  avg -0.186R  total -271.8R
-                                   B:   833 trades  won  40%  avg -0.177R  total -147.5R   (no second close: 630)
-  channel breakout (Turtle)        A:  1290 trades  won  38%  avg -0.216R  total -279.3R
-                                   B:   800 trades  won  39%  avg -0.232R  total -186.0R   (no second close: 490)
-  Bollinger squeeze breakout       A:  1113 trades  won  33%  avg -0.333R  total -370.1R
-                                   B:   608 trades  won  36%  avg -0.337R  total -204.6R   (no second close: 505)
-  opening-range breakout           A:   222 trades  won  35%  avg -0.205R  total -45.6R
-                                   B:   112 trades  won  37%  avg -0.216R  total -24.2R   (no second close: 110)
-  triangle breakout                A:    84 trades  won  48%  avg +0.043R  total +3.6R
-                                   B:    54 trades  won  48%  avg +0.006R  total +0.3R   (no second close: 30)
+  inside-bar breakout              A:  1880 trades  won  36%  avg -0.195R  total -366.6R
+                                   B:  1076 trades  won  41%  avg -0.179R  total -192.6R   (no second close: 804)
+  flag breakout                    A:  1468 trades  won  37%  avg -0.164R  total -241.3R
+                                   B:   839 trades  won  41%  avg -0.163R  total -136.9R   (no second close: 629)
+  channel breakout (Turtle)        A:  1306 trades  won  38%  avg -0.215R  total -280.4R
+                                   B:   815 trades  won  40%  avg -0.231R  total -188.5R   (no second close: 491)
+  Bollinger squeeze breakout       A:  1116 trades  won  33%  avg -0.331R  total -368.9R
+                                   B:   609 trades  won  36%  avg -0.334R  total -203.3R   (no second close: 507)
+  opening-range breakout           A:   220 trades  won  36%  avg -0.186R  total -40.9R
+                                   B:   109 trades  won  38%  avg -0.191R  total -20.8R   (no second close: 111)
+  triangle breakout                A:    85 trades  won  48%  avg +0.061R  total +5.2R
+                                   B:    55 trades  won  49%  avg +0.030R  total +1.6R   (no second close: 30)
