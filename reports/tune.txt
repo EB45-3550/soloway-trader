@@ -1,0 +1,118 @@
+SETUP TUNING, ROUND 1 (2026-12-30 18:09)  - measuring only, nothing changed in the trader
+15 of 100 stocks done (every 5th trading day). Choose on 2017-2022 only; check on 2023-2026 only. Costs 0.02% each way, out by 15:50.
+PREDICTION (before the first run): chosen versions look profitable on 2017-2022 (that is what choosing does), mostly the wider stops with 2-3R or no target; in 2023-2026 most lose again, at most 1-2 of ~20 pass, and together they make less than +0.03R a trade in the holdout years. 1% stop: loses less per trade than 0.5% but still loses after costs in both periods, at every target.
+
+Versions tried this round: 19,008 (864 per setup x 22 setups). Running total of versions tried, all rounds: 19,008.
+
+STOP SIZE COMPARISON (all setups together, no filters, no breakeven), training years | holdout years:
+  0.5% stop, 1R target     train   36165 trades  46% won -0.069R | holdout   25229 trades  46% won -0.085R
+  0.5% stop, 2R target     train   36165 trades  40% won -0.060R | holdout   25229 trades  39% won -0.084R
+  0.5% stop, 3R target     train   36165 trades  39% won -0.052R | holdout   25229 trades  38% won -0.086R
+  0.5% stop, no target     train   36165 trades  38% won -0.039R | holdout   25229 trades  38% won -0.086R
+  0.75% stop, 1R target    train   40687 trades  47% won -0.041R | holdout   28580 trades  46% won -0.060R
+  0.75% stop, 2R target    train   40687 trades  43% won -0.031R | holdout   28580 trades  42% won -0.062R
+  0.75% stop, 3R target    train   40687 trades  42% won -0.024R | holdout   28580 trades  41% won -0.062R
+  0.75% stop, no target    train   40687 trades  42% won -0.018R | holdout   28580 trades  41% won -0.063R
+  1% stop, 1R target       train   42753 trades  47% won -0.028R | holdout   30111 trades  46% won -0.040R
+  1% stop, 2R target       train   42753 trades  45% won -0.015R | holdout   30111 trades  44% won -0.043R
+  1% stop, 3R target       train   42753 trades  44% won -0.012R | holdout   30111 trades  43% won -0.041R
+  1% stop, no target       train   42753 trades  44% won -0.008R | holdout   30111 trades  43% won -0.044R
+
+PER SETUP: the current version (0.5% stop, 2R target, no filters) vs the best version chosen on 2017-2022, then checked on 2023-2026:
+* Bollinger + RSI (ChartArt): current version train -0.130R, holdout -0.086R (1688 trades)
+    no version with 300+ training trades made money in 4+ training years
+* Bollinger squeeze breakout: current version train -0.048R, holdout -0.119R (1194 trades)
+    chosen: 0.75% stop, no target, breakeven at 1R; not heavy volume
+    train +0.071R (560 trades, 45% won) -> holdout -0.121R (412 trades, 35% won), luck 0.988
+    holdout by year: 2023: -0.14, 2024: -0.21, 2025: -0.01, 2026: -0.12
+    holdout stocks making money (10+ trades each): 4 of 14 (29%; needs 60%)  - too few stocks, counts as failed
+* MACD trend cross: current version train -0.041R, holdout -0.080R (1570 trades)
+    chosen: 0.75% stop, 3R target, breakeven at 1R; mid entries, against the daily trend
+    train +0.102R (793 trades, 46% won) -> holdout -0.091R (573 trades, 41% won), luck 0.980
+    holdout by year: 2023: -0.04, 2024: -0.17, 2025: -0.06, 2026: -0.08
+    holdout stocks making money (10+ trades each): 1 of 14 (7%; needs 60%)  - too few stocks, counts as failed
+* RSI-2 dip buy: current version train -0.054R, holdout -0.048R (2432 trades)
+    chosen: 0.5% stop, 3R target, breakeven at 1R; late entries, not heavy volume
+    train +0.065R (302 trades, 43% won) -> holdout -0.093R (231 trades, 40% won), luck 0.607
+    holdout by year: 2023: -0.17, 2024: -0.17, 2025: -0.03, 2026: +0.05
+    holdout stocks making money (10+ trades each): 2 of 14 (14%; needs 60%)  - too few stocks, counts as failed
+* Squeeze Momentum (LazyBear): current version train -0.057R, holdout -0.096R (1552 trades)
+    chosen: 1% stop, 3R target; early entries
+    train +0.135R (422 trades, 48% won) -> holdout +0.071R (268 trades, 47% won), luck 0.292
+    holdout by year: 2023: +0.08, 2024: +0.08, 2025: +0.03, 2026: +0.09
+    holdout stocks making money (10+ trades each): 8 of 13 (62%; needs 60%)
+* SuperTrend flip: current version train -0.094R, holdout -0.070R (1865 trades)
+    chosen: 0.75% stop, no target; mid entries, against the daily trend, not heavy volume
+    train +0.018R (492 trades, 39% won) -> holdout -0.102R (368 trades, 39% won), luck 0.959
+    holdout by year: 2023: -0.07, 2024: -0.12, 2025: -0.07, 2026: -0.16
+    holdout stocks making money (10+ trades each): 4 of 14 (29%; needs 60%)  - too few stocks, counts as failed
+* VWAP reclaim: current version train -0.079R, holdout -0.130R (1111 trades)
+    chosen: 0.5% stop, no target, breakeven at 1R; mid entries, not heavy volume
+    train +0.021R (544 trades, 35% won) -> holdout -0.128R (408 trades, 31% won), luck 0.999
+    holdout by year: 2023: -0.08, 2024: -0.19, 2025: -0.08, 2026: -0.17
+    holdout stocks making money (10+ trades each): 3 of 14 (21%; needs 60%)  - too few stocks, counts as failed
+* WaveTrend (LazyBear): current version train -0.105R, holdout -0.110R (1606 trades)
+    chosen: 0.75% stop, no target; early entries, against the daily trend
+    train +0.028R (743 trades, 41% won) -> holdout -0.084R (561 trades, 38% won), luck 0.908
+    holdout by year: 2023: -0.23, 2024: -0.13, 2025: +0.03, 2026: -0.00
+    holdout stocks making money (10+ trades each): 5 of 14 (36%; needs 60%)  - too few stocks, counts as failed
+* Williams VIX Fix bottom: current version train -0.104R, holdout -0.124R (1480 trades)
+    no version with 300+ training trades made money in 4+ training years
+* break-and-back: current version train -0.082R, holdout -0.117R (1919 trades)
+    chosen: 0.5% stop, no target, breakeven at 1R; mid entries, not heavy volume
+    train +0.026R (1344 trades, 34% won) -> holdout -0.121R (999 trades, 31% won), luck 1.000
+    holdout by year: 2023: +0.04, 2024: -0.09, 2025: -0.19, 2026: -0.25
+    holdout stocks making money (10+ trades each): 3 of 15 (20%; needs 60%)  - too few stocks, counts as failed
+* channel breakout (Turtle): current version train -0.027R, holdout -0.078R (1572 trades)
+    chosen: 0.75% stop, no target; early entries, with the daily trend
+    train +0.181R (454 trades, 45% won) -> holdout -0.032R (302 trades, 38% won), luck 0.475
+    holdout by year: 2023: +0.36, 2024: -0.06, 2025: -0.06, 2026: -0.33
+    holdout stocks making money (10+ trades each): 5 of 13 (38%; needs 60%)  - too few stocks, counts as failed
+* double top/bottom break: current version train -0.102R, holdout -0.157R (375 trades)
+    chosen: 1% stop, no target, breakeven at 1R; against the daily trend
+    train +0.033R (317 trades, 45% won) -> holdout -0.176R (241 trades, 35% won), luck 1.000
+    holdout by year: 2023: -0.19, 2024: -0.21, 2025: -0.05, 2026: -0.25
+    holdout stocks making money (10+ trades each): 1 of 13 (8%; needs 60%)  - too few stocks, counts as failed
+* double-bottom: current version train -0.156R, holdout -0.114R (318 trades)
+    no version with 300+ training trades made money in 4+ training years
+* double-top: current version train +0.089R, holdout -0.054R (386 trades)
+    chosen: 0.5% stop, no target; mid entries
+    train +0.261R (304 trades, 49% won) -> holdout -0.091R (181 trades, 39% won), luck 0.831
+    holdout by year: 2023: -0.01, 2024: -0.14, 2025: -0.05, 2026: -0.18
+    holdout stocks making money (10+ trades each): 4 of 11 (36%; needs 60%)  - too few stocks, counts as failed
+* flag breakout: current version train +0.020R, holdout -0.056R (1358 trades)
+    chosen: 0.5% stop, no target; mid entries, with the daily trend, not heavy volume
+    train +0.135R (465 trades, 47% won) -> holdout +0.076R (329 trades, 43% won), luck 0.182
+    holdout by year: 2023: +0.12, 2024: +0.08, 2025: +0.05, 2026: +0.05
+    holdout stocks making money (10+ trades each): 8 of 13 (62%; needs 60%)
+* gap fade: current version train +0.045R, holdout +0.057R (348 trades)
+    chosen: 0.75% stop, 1R target; early entries, against the daily trend
+    train +0.017R (308 trades, 51% won) -> holdout +0.000R (181 trades, 50% won), luck 0.687
+    holdout by year: 2023: +0.03, 2024: +0.03, 2025: -0.07, 2026: -0.00
+    holdout stocks making money (10+ trades each): 5 of 12 (42%; needs 60%)  - too few stocks, counts as failed
+* head and shoulders break: current version train -0.054R, holdout +0.029R (145 trades)
+    no version with 300+ training trades made money in 4+ training years
+* inside-bar breakout: current version train -0.024R, holdout -0.057R (2007 trades)
+    chosen: 0.75% stop, 2R target; heavy volume
+    train +0.086R (386 trades, 48% won) -> holdout -0.038R (207 trades, 42% won), luck 0.652
+    holdout by year: 2023: +0.18, 2024: -0.18, 2025: -0.17, 2026: -0.01
+    holdout stocks making money (10+ trades each): 4 of 11 (36%; needs 60%)  - too few stocks, counts as failed
+* opening-range breakout: current version train +0.014R, holdout -0.040R (602 trades)
+    chosen: 1% stop, no target; with the daily trend, heavy volume
+    train +0.183R (310 trades, 50% won) -> holdout +0.065R (202 trades, 46% won), luck 0.127
+    holdout by year: 2023: +0.21, 2024: -0.02, 2025: +0.15, 2026: -0.03
+    holdout stocks making money (10+ trades each): 5 of 10 (50%; needs 60%)  - too few stocks, counts as failed
+* range-fade: current version train -0.063R, holdout -0.170R (259 trades)
+    no version with 300+ training trades made money in 4+ training years
+* trend pullback (Holy Grail): current version train -0.087R, holdout -0.077R (1362 trades)
+    chosen: 0.75% stop, no target; mid entries, against the daily trend, not heavy volume
+    train +0.116R (484 trades, 46% won) -> holdout -0.076R (401 trades, 40% won), luck 0.972
+    holdout by year: 2023: -0.06, 2024: +0.08, 2025: -0.03, 2026: -0.27
+    holdout stocks making money (10+ trades each): 4 of 14 (29%; needs 60%)  - too few stocks, counts as failed
+* triangle breakout: current version train -0.040R, holdout -0.108R (80 trades)
+    no version with 300+ training trades made money in 4+ training years
+
+ALL CHOSEN VERSIONS TOGETHER: train +0.080R a trade (8228 trades) -> holdout -0.073R a trade (5864 trades). The drop from train to holdout is how much choosing flattered them.
+PASSED (money in the holdout years, beyond luck after counting the 16 chosen versions, and money on at least 60% of the stocks with 10+ holdout trades): none.
+Prediction held. (Partial: 15 of 100 stocks - wait for all before deciding.)
+Next round: only after this one finishes. A new round may refine the setups again, but it chooses on the training years only, and every version it tries is added to the running total.
