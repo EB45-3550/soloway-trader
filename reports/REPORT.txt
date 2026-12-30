@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Tuesday December 29, 2026 21:07 New York time
+SOLOWAY TRADER REPORT - Tuesday December 29, 2026 21:37 New York time
 ======================================================================
 COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
   Since 2026-12-28 09:31 (2 trading days):
@@ -20,8 +20,6 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-28: 11 trades, 4 won, P&L -9.48
     2026-12-29: 17 trades, 8 won, P&L +23.32
   Latest activity:
-    [2026-12-29 18:55] Report sent to GitHub.
-    [2026-12-29 18:55] All available days studied. Waiting for new market data...
     [2026-12-29 19:29] Price history: saved 69 more stock-years. Long price history (massive): 267 stocks, years 2016-2026, prices from 2016-12-27, 0.82 GB on disk.
     [2026-12-29 19:30] Report sent to GitHub.
     [2026-12-29 19:30] All available days studied. Waiting for new market data...
@@ -32,6 +30,8 @@ LIVE PAPER TRADING (real prices, pretend money)
     [2026-12-29 20:35] Report sent to GitHub.
     [2026-12-29 20:35] All available days studied. Waiting for new market data...
     [2026-12-29 21:07] Price history: saved 22 more stock-years. Long price history (massive): 267 stocks, years 2016-2026, prices from 2016-12-27, 0.82 GB on disk.
+    [2026-12-29 21:07] Report sent to GitHub.
+    [2026-12-29 21:07] All available days studied. Waiting for new market data...
   Setups seen but passed over on 2026-12-29 (count of 5-minute checks):
     GC=F:   4x setup found, but it went against the daily trend
     AAPL:   4x setup found, but it went against the daily trend
