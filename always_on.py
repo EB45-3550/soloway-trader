@@ -189,6 +189,17 @@ def history_batch(cfg, demo: bool, batch_size: int = 4) -> int:
     if not history.learning_allowed(cfg):
         # e.g. Massive's terms: no learning from it - use the spare time to replay every strategy
         # over the long history instead (results only, never fed to the learner)
+        import tune                           # Erik 2026-12-30: tune the setups on the 10-year test
+        tdone = tune.done()
+        ttodo = [t for t in tune.todo(cfg, have) if t not in tdone]
+        if ttodo and len(tdone) < tune.STOCKS:
+            t = ttodo[0]
+            dashboard.write_status("studying", f"Tuning the setups on the long history: {t}")
+            log(f"Setup tuning (round {tune.ROUND}): replaying {t}...")
+            ok = tune.study_stock(t, cfg, history.load, should_stop=lambda: market_open(datetime.now(ET)))
+            if ok:
+                log(f"Setup tuning: {t} done ({len(tune.done())} of {tune.STOCKS} stocks).")
+            return 1 if ok else 0
         import winrate                        # Erik's 70% win-rate question first (2026-12-25)
         wdone = winrate.done()
         wtodo = [t for t in winrate.todo(cfg, have) if t not in wdone]
@@ -691,6 +702,7 @@ YARDSTICKS = [   # (module, report name, what it is) - in the order they run eac
     ("trend200", "trend200.txt", "QQQ 200-day trend rule vs holding QQQ (short video idea)"),
     ("hold", "qqq_hold.txt", "QQQ buy-and-hold: yearly returns and worst drops"),
     ("noise_costs", "noise_costs.txt", "noise band at 0-0.03% costs vs buy-and-hold"),
+    ("tune", "tune.txt", "setup tuning on the 10-year test (choose on 2017-2022, check on 2023-2026)"),
     ("winrate", "winrate.txt", "win-rate search: stops and targets for Erik's 70% goal"),
     ("book_long", "book_long.txt", "every strategy over the long price history (summary so far)"),
 ]
