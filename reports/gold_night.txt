@@ -1,0 +1,27 @@
+GOLD OVERNIGHT TEST (2026-12-31 18:36)  - measuring only
+Buy GLD 5 minutes before the close, sell at the next open (Blose, Gondhalekar & Kort 2018), vs the day side (open to 5 minutes before the close) and vs holding GLD. Stored 5-minute prices; derived percentages only.
+PREDICTION (before the first run): no costs - overnight makes money, clearly more than the day side, most years, luck below 1%; at 0.02% each way only about +2% to +8% a year, LESS than holding GLD (about +12% to +18% a year); at 0.01% closer but still behind holding.
+GOLD OVERNIGHT (pretend $100,000, Erik 2026-12-31): buys GLD 5 minutes before the close, sells at the next open. Starts at the next close.
+
+GLD: 2499 trading days, 2016-12-27 to 2026-12-28.
+HOLD GLD (bought once, never sold; no trading costs):
+  hold GLD (15:50 to 15:50): 2483 days, 53% up, avg +0.0481% each, about +11.3% a year (compounded), worst drop -35%; older half +0.0372%, newer half +0.0589%; good years 7/11; luck 0.011
+      by year: 2016: +1.0%, 2017: +14.1%, 2018: -3.9%, 2019: +16.2%, 2020: +24.7%, 2021: -4.1%, 2022: -0.1%, 2023: +11.6%, 2024: +22.4%, 2025: +63.6%, 2026: -16.3%
+COSTS 0.00% EACH WAY:
+  overnight (the new account), cost 0.00% each way: 2483 trades, 55% up, avg +0.0491% each, about +12.3% a year (compounded), worst drop -18%; older half +0.0422%, newer half +0.0560%; good years 10/11; luck 0.001
+      by year: 2016: +0.4%, 2017: +5.0%, 2018: +3.4%, 2019: +16.1%, 2020: +29.0%, 2021: +0.5%, 2022: -5.6%, 2023: +8.3%, 2024: +24.3%, 2025: +49.3%, 2026: +0.5%
+  day side, cost 0.00% each way: 2499 trades, 50% up, avg -0.0017% each, about -0.9% a year (compounded), worst drop -27%; older half -0.0053%, newer half +0.0018%; good years 6/11; luck 0.555
+      by year: 2016: +0.6%, 2017: +8.9%, 2018: -7.8%, 2019: +1.2%, 2020: -4.2%, 2021: -4.6%, 2022: +5.2%, 2023: +2.2%, 2024: -0.6%, 2025: +9.6%, 2026: -16.7%
+COSTS 0.01% EACH WAY:
+  overnight (the new account), cost 0.01% each way: 2483 trades, 53% up, avg +0.0291% each, about +6.7% a year (compounded), worst drop -22%; older half +0.0222%, newer half +0.0360%; good years 6/11; luck 0.035
+      by year: 2016: +0.3%, 2017: -0.1%, 2018: -1.5%, 2019: +10.5%, 2020: +22.7%, 2021: -4.4%, 2022: -10.2%, 2023: +3.1%, 2024: +18.2%, 2025: +42.0%, 2026: -4.3%
+  day side, cost 0.01% each way: 2499 trades, 48% up, avg -0.0217% each, about -5.8% a year (compounded), worst drop -52%; older half -0.0253%, newer half -0.0182%; good years 4/11; luck 0.957
+      by year: 2016: +0.5%, 2017: +3.6%, 2018: -12.3%, 2019: -3.7%, 2020: -8.9%, 2021: -9.3%, 2022: +0.1%, 2023: -2.7%, 2024: -5.5%, 2025: +4.2%, 2026: -20.8%
+COSTS 0.02% EACH WAY:
+  overnight (the new account), cost 0.02% each way: 2483 trades, 52% up, avg +0.0091% each, about +1.5% a year (compounded), worst drop -29%; older half +0.0022%, newer half +0.0160%; good years 5/11; luck 0.286
+      by year: 2016: +0.2%, 2017: -4.9%, 2018: -6.2%, 2019: +5.2%, 2020: +16.7%, 2021: -9.1%, 2022: -14.6%, 2023: -1.8%, 2024: +12.5%, 2025: +35.1%, 2026: -8.9%
+  day side, cost 0.02% each way: 2499 trades, 46% up, avg -0.0417% each, about -10.4% a year (compounded), worst drop -70%; older half -0.0453%, newer half -0.0382%; good years 1/11; luck 1.000
+      by year: 2016: +0.4%, 2017: -1.5%, 2018: -16.5%, 2019: -8.4%, 2020: -13.4%, 2021: -13.8%, 2022: -4.8%, 2023: -7.4%, 2024: -10.1%, 2025: -0.8%, 2026: -24.6%
+
+A result counts only with luck below 1%, positive in both halves and most years, at a realistic cost, and it must also beat simply holding GLD.
+(The pretend gold overnight account runs live whatever this test says - that was Erik's choice. This test is for the record.)
