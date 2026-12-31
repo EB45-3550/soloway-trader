@@ -1,5 +1,5 @@
 {
-  "cash": 99749.39188821531,
+  "cash": 99579.94360620488,
   "positions": {
     "GOOGL": {
       "ticker": "GOOGL",
@@ -11,12 +11,12 @@
       "initial_stop": 282.09229034875483,
       "target": 277.88195765698254,
       "shares": 1,
-      "bars_held": 12,
+      "bars_held": 16,
       "partial_done": true,
       "realized": 1.3475871502132577,
       "a_setup": false,
-      "last_bar": "2026-12-31 10:40",
-      "mfe_R": 1.082218058490542,
+      "last_bar": "2026-12-31 11:00",
+      "mfe_R": 1.1035931716891958,
       "mae_R": 0.46396586735225337,
       "ctx": {
         "ticker": "GOOGL",
@@ -38,6 +38,44 @@
         "weekday": "Thursday",
         "acct": "main"
       }
+    },
+    "SNDK": {
+      "ticker": "SNDK",
+      "setup": "SuperTrend flip",
+      "side": "short",
+      "entry_date": "2026-12-31 10:50",
+      "entry": 84.92801069488526,
+      "stop": 84.92801069488526,
+      "initial_stop": 85.35265074835968,
+      "target": 84.07873058793642,
+      "shares": 2,
+      "bars_held": 3,
+      "partial_done": true,
+      "realized": 0.4077393793461397,
+      "a_setup": false,
+      "last_bar": "2026-12-31 11:00",
+      "mfe_R": 1.4318267791421775,
+      "mae_R": 0.0517762118223095,
+      "ctx": {
+        "ticker": "SNDK",
+        "setup": "SuperTrend flip",
+        "side": "short",
+        "a_setup": false,
+        "time": "10:45",
+        "bias": "down",
+        "rsi": 37.3,
+        "market": "high",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 2.73,
+        "swing": "wild",
+        "last30": "with the trade",
+        "volume": "light",
+        "gap": "gap with the trade",
+        "day_move": "day flat",
+        "weekday": "Thursday",
+        "acct": "main"
+      }
     }
   },
   "full_shares": {
@@ -54,7 +92,7 @@
     "ON": 18,
     "AKAM": 20,
     "PANW": 2,
-    "SNDK": 29,
+    "SNDK": 3,
     "CIEN": 4,
     "KLAC": 2,
     "AVGO": 1,
@@ -173,7 +211,7 @@
       "2026-12-28": 0.060941681819398415,
       "2026-12-29": 0.11681698041167485,
       "2026-12-30": 0.16211990643225518,
-      "2026-12-31": 0.013024855027960672
+      "2026-12-31": 0.014298376581496259
     }
   },
   "closed": [
