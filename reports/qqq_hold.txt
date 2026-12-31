@@ -1,6 +1,6 @@
-QQQ BUY-AND-HOLD HISTORY (2026-12-30 18:08)  - measuring only
+QQQ BUY-AND-HOLD HISTORY (2026-12-31 18:36)  - measuring only
 From the stored 5-minute prices (split-adjusted; dividends, about 0.5-0.7% a year, are not included).
-QQQ BUY-AND-HOLD (pretend money, no trading): bought 146.86 shares at $680.77 on 2026-12-28 09:31; now $670.36 -> $98,451.15 (-1.55%)
+QQQ BUY-AND-HOLD (pretend money, no trading): bought 146.86 shares at $680.77 on 2026-12-28 09:31; now $662.06 -> $97,232.18 (-2.77%)
 
 2016-12-27 to 2026-12-28: $120.85 -> $678.72, about +18.9% a year
 Return by calendar year (first to last close in the data):
