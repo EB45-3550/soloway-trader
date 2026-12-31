@@ -1,5 +1,5 @@
 {
-  "cash": 99467.35545494693,
+  "cash": 99749.39188821531,
   "positions": {
     "GOOGL": {
       "ticker": "GOOGL",
@@ -7,16 +7,16 @@
       "side": "short",
       "entry_date": "2026-12-31 09:45",
       "entry": 280.68884611816407,
-      "stop": 282.09229034875483,
+      "stop": 280.68884611816407,
       "initial_stop": 282.09229034875483,
       "target": 277.88195765698254,
-      "shares": 2,
-      "bars_held": 9,
-      "partial_done": false,
-      "realized": 0.0,
+      "shares": 1,
+      "bars_held": 12,
+      "partial_done": true,
+      "realized": 1.3475871502132577,
       "a_setup": false,
-      "last_bar": "2026-12-31 10:25",
-      "mfe_R": 0.44842312013737984,
+      "last_bar": "2026-12-31 10:40",
+      "mfe_R": 1.082218058490542,
       "mae_R": 0.46396586735225337,
       "ctx": {
         "ticker": "GOOGL",
