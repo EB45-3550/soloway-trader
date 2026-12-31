@@ -69,7 +69,7 @@ def run(cfg=None, demo=False, out="benchmark.txt") -> str:
     for t in trades:
         by_t[t["ticker"]].append(t)
     rng = random.Random(7)
-    rows = defaultdict(list)                     # strategy -> [(actual R, mean random R)]
+    rows = defaultdict(list)                     # strategy -> [(day, actual R, mean random R)]
     run_rows = []                                # (day, R as traded with full costs, R letting it run)
     try:
         import watchdog
@@ -105,20 +105,30 @@ def run(cfg=None, demo=False, out="benchmark.txt") -> str:
             rs = [r for r in rs if r is not None]
             if a is None or not rs:
                 continue
-            rows[t["setup"]].append((a, sum(rs) / len(rs)))
+            rows[t["setup"]].append((when.date(), a, sum(rs) / len(rs)))
             cost_R = 2 * 0.02 / max(stop_pct, 0.05)          # entry + exit slippage, in R
             real = float(t.get("R", 0)) - (0 if t.get("exit_cost") else 0.02 / max(stop_pct, 0.05))
             run_rows.append((when.date(), real, _run_to_close(g, k, t["side"], stop_pct) - cost_R))
+    all_days = sorted({d for v in rows.values() for d, _, _ in v})
+    half = all_days[len(all_days) // 2] if all_days else None
     res = []
     for s, v in rows.items():
         n = len(v)
-        d = [a - r for a, r in v]
-        m = sum(d) / n
-        sd = math.sqrt(sum((x - m) ** 2 for x in d) / (n - 1)) if n > 1 else 0
-        z = m / (sd / math.sqrt(n)) if sd > 0 else 0
+        # luck is judged on daily averages of the edge (trades on the same day move together;
+        # fix 2026-12-31 - before, each trade counted as independent, which made luck look too small)
+        byd = defaultdict(list)
+        for d, a, r in v:
+            byd[d].append(a - r)
+        dd = [sum(x) / len(x) for x in byd.values()]
+        m = sum(dd) / len(dd)
+        sd = math.sqrt(sum((x - m) ** 2 for x in dd) / (len(dd) - 1)) if len(dd) > 1 else 0
+        z = m / (sd / math.sqrt(len(dd))) if sd > 0 else 0
         p = 0.5 * math.erfc(z / math.sqrt(2))                # chance luck alone gives an edge this big
-        res.append({"strategy": s, "n": n, "actual": sum(a for a, _ in v) / n,
-                    "random": sum(r for _, r in v) / n, "edge": m, "p": p})
+        old = [a - r for d, a, r in v if d < half]
+        new = [a - r for d, a, r in v if d >= half]
+        res.append({"strategy": s, "n": n, "days": len(dd), "actual": sum(a for _, a, _ in v) / n,
+                    "random": sum(r for _, _, r in v) / n, "edge": sum(a - r for _, a, r in v) / n, "dmean": m, "p": p,
+                    "old": sum(old) / len(old) if old else None, "new": sum(new) / len(new) if new else None})
     res.sort(key=lambda r: r["p"])
     tested = [r for r in res if r["n"] >= 30]
     # Benjamini-Hochberg: allow for many strategies being compared at once
@@ -127,16 +137,19 @@ def run(cfg=None, demo=False, out="benchmark.txt") -> str:
         if r["p"] <= 0.05 * i / len(tested):
             cutoff = i
     for i, r in enumerate(tested, 1):
-        r["beats"] = i <= cutoff and r["edge"] > 0
+        r["beats"] = i <= cutoff and r["edge"] > 0 and r["dmean"] > 0
     lines = [f"RANDOM-ENTRY YARDSTICK ({datetime.now():%Y-%m-%d %H:%M})",
              "Same stock, day, side and stop; target 2x stop; out at 15:50. Only the entry moment differs.",
-             f"{'strategy':34} {'trades':>6} {'strategy R':>10} {'random R':>9} {'edge':>7} {'luck p':>7}  verdict"]
+             "No costs on either side (they cancel in the edge). Luck p is judged on daily averages of the edge",
+             f"(since 2026-12-31; earlier nights counted each trade alone, so their p were too small). Older/newer split at {half or '-'}.",
+             f"{'strategy':34} {'trades':>6} {'days':>4} {'strategy R':>10} {'random R':>9} {'edge':>7} {'older':>6} {'newer':>6} {'luck p':>7}  verdict"]
     for r in res:
         verdict = ("BEATS RANDOM" if r.get("beats") else "no better than random") if r["n"] >= 30 else "too few trades"
-        if r["n"] >= 30 and r["edge"] < 0 and r["p"] > 0.95:
+        if r["n"] >= 30 and r["edge"] < 0 and r["dmean"] < 0 and r["p"] > 0.95:
             verdict = "WORSE than random"
-        lines.append(f"{r['strategy'][:34]:34} {r['n']:>6} {r['actual']:>+10.3f} {r['random']:>+9.3f} "
-                     f"{r['edge']:>+7.3f} {r['p']:>7.3f}  {verdict}")
+        fo = lambda x: f"{x:>+6.3f}" if x is not None else f"{'-':>6}"
+        lines.append(f"{r['strategy'][:34]:34} {r['n']:>6} {r['days']:>4} {r['actual']:>+10.3f} {r['random']:>+9.3f} "
+                     f"{r['edge']:>+7.3f} {fo(r['old'])} {fo(r['new'])} {r['p']:>7.3f}  {verdict}")
     lines += ["", "LET WINNERS RUN (idea): same entries and original stop, no half-sale, target, break-even",
               "move or time stop, out at the close of the 15:45 bar; both with entry and exit costs.",
               "Luck is judged on daily averages (trades on the same day move together)."]
