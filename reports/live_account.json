@@ -1,59 +1,21 @@
 {
-  "cash": 99579.51165638797,
+  "cash": 99861.83083114453,
   "positions": {
-    "GOOGL": {
-      "ticker": "GOOGL",
-      "setup": "SuperTrend flip",
-      "side": "short",
-      "entry_date": "2026-12-31 09:45",
-      "entry": 280.68884611816407,
-      "stop": 279.0027170453753,
-      "initial_stop": 282.09229034875483,
-      "target": 277.88195765698254,
-      "shares": 1,
-      "bars_held": 43,
-      "partial_done": true,
-      "realized": 1.3475871502132577,
-      "a_setup": false,
-      "last_bar": "2026-12-31 13:15",
-      "mfe_R": 1.9515089031930628,
-      "mae_R": 0.46396586735225337,
-      "ctx": {
-        "ticker": "GOOGL",
-        "setup": "SuperTrend flip",
-        "side": "short",
-        "a_setup": false,
-        "time": "09:40",
-        "bias": "down",
-        "rsi": 41.5,
-        "market": "high",
-        "news": "mixed/neutral",
-        "stop_pct": 0.5,
-        "dist_atr": 3.57,
-        "swing": "normal",
-        "last30": "with the trade",
-        "volume": "normal",
-        "gap": "gap with the trade",
-        "day_move": "day flat",
-        "weekday": "Thursday",
-        "acct": "main"
-      }
-    },
     "SNDK": {
       "ticker": "SNDK",
       "setup": "SuperTrend flip",
       "side": "short",
       "entry_date": "2026-12-31 10:50",
       "entry": 84.92801069488526,
-      "stop": 83.84419863564628,
+      "stop": 83.84340288979666,
       "initial_stop": 85.35265074835968,
       "target": 84.07873058793642,
       "shares": 2,
-      "bars_held": 30,
+      "bars_held": 33,
       "partial_done": true,
       "realized": 0.4077393793461397,
       "a_setup": false,
-      "last_bar": "2026-12-31 13:15",
+      "last_bar": "2026-12-31 13:30",
       "mfe_R": 4.328405533005982,
       "mae_R": 0.0517762118223095,
       "ctx": {
@@ -181,7 +143,7 @@
       ],
       "SuperTrend flip": [
         "2026-12",
-        1
+        0
       ],
       "Squeeze Momentum (LazyBear)": [
         "2026-12",
@@ -5146,6 +5108,45 @@
         "b_setup",
         "far_from_level"
       ]
+    },
+    {
+      "ticker": "GOOGL",
+      "setup": "SuperTrend flip",
+      "side": "short",
+      "entry_date": "2026-12-31 09:45",
+      "entry": 280.69,
+      "exit_date": "2026-12-31 13:30",
+      "exit": 279.06,
+      "shares": 2,
+      "pnl": 2.98,
+      "R": 1.06,
+      "exit_reason": "trail/breakeven stop",
+      "a_setup": false,
+      "bars_held": 46,
+      "mfe_R": 1.95,
+      "mae_R": 0.46,
+      "ctx": {
+        "ticker": "GOOGL",
+        "setup": "SuperTrend flip",
+        "side": "short",
+        "a_setup": false,
+        "time": "09:40",
+        "bias": "down",
+        "rsi": 41.5,
+        "market": "high",
+        "news": "mixed/neutral",
+        "stop_pct": 0.5,
+        "dist_atr": 3.57,
+        "swing": "normal",
+        "last30": "with the trade",
+        "volume": "normal",
+        "gap": "gap with the trade",
+        "day_move": "day flat",
+        "weekday": "Thursday",
+        "acct": "main"
+      },
+      "exit_cost": true,
+      "why_lost": []
     }
   ],
   "deposits": [
