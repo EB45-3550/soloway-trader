@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Wednesday December 30, 2026 19:02 New York time
+SOLOWAY TRADER REPORT - Wednesday December 30, 2026 19:20 New York time
 ======================================================================
 COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
   Since 2026-12-28 09:31 (3 trading days):
@@ -20,18 +20,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-29: 17 trades, 8 won, P&L +23.32
     2026-12-30: 25 trades, 14 won, P&L +21.37
   Latest activity:
-    [2026-12-30 18:47] Setup tuning: PLTR done (24 of 100 stocks).
-    [2026-12-30 18:47] Report sent to GitHub.
-    [2026-12-30 18:47] Setup tuning (round 1): replaying BRK-B...
-    [2026-12-30 18:47] Setup tuning: BRK-B done (25 of 100 stocks).
-    [2026-12-30 18:47] Setup tuning (round 1): replaying WMT...
-    [2026-12-30 18:51] Setup tuning: WMT done (26 of 100 stocks).
-    [2026-12-30 18:51] Setup tuning (round 1): replaying CRWD...
-    [2026-12-30 18:55] Setup tuning: CRWD done (27 of 100 stocks).
-    [2026-12-30 18:55] Setup tuning (round 1): replaying JPM...
-    [2026-12-30 18:59] Setup tuning: JPM done (28 of 100 stocks).
-    [2026-12-30 18:59] Setup tuning (round 1): replaying APP...
     [2026-12-30 19:02] Setup tuning: APP done (29 of 100 stocks).
+    [2026-12-30 19:02] Report sent to GitHub.
+    [2026-12-30 19:02] Setup tuning (round 1): replaying V...
+    [2026-12-30 19:06] Setup tuning: V done (30 of 100 stocks).
+    [2026-12-30 19:06] Setup tuning (round 1): replaying NFLX...
+    [2026-12-30 19:11] Setup tuning: NFLX done (31 of 100 stocks).
+    [2026-12-30 19:11] Setup tuning (round 1): replaying GEV...
+    [2026-12-30 19:12] Setup tuning: GEV done (32 of 100 stocks).
+    [2026-12-30 19:12] Setup tuning (round 1): replaying MRNA...
+    [2026-12-30 19:16] Setup tuning: MRNA done (33 of 100 stocks).
+    [2026-12-30 19:16] Setup tuning (round 1): replaying DELL...
+    [2026-12-30 19:20] Setup tuning: DELL done (34 of 100 stocks).
   Setups seen but passed over on 2026-12-30 (count of 5-minute checks):
     QQQ:   2x setup found, but skipped: strategy 'RSI-2 dip buy' is retired (it kept losing)
     QQQ:   1x setup found, but an unfilled gap sat in the way (ceiling)
