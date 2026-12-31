@@ -19,6 +19,15 @@ If it hits an error, it waits 5 minutes and carries on. A watchdog restarts it b
 
 Besides stocks, it practice-trades **gold** using gold futures prices (Yahoo symbol `GC=F`), with pretend money. It only trades gold during US market hours, 9:45 to 3:30, with exactly the same rules as the stocks: a stop of 0.5% or less, the 1% daily loss limit, and everything closed by 3:50. Because one ounce of gold costs thousands of dollars, it trades gold in hundredths of an ounce. Gold is also part of the past charts it studies, next to the gold funds GLD and GDX. It is never sent to a real broker.
 
+## Gold overnight account (pretend money, Erik's choice 2026-12-31)
+
+A separate pretend $100,000 account buys GLD (the gold fund) 5 minutes before the close and sells it at
+the next morning's open, based on a published study that gold has tended to rise overnight and fall
+during the day (Blose, Gondhalekar & Kort, Journal of Economics and Finance, 2018). It has no stop and pays
+0.02% on every buy and sale. The main and practice accounts don't change and still close everything by
+3:50 pm. Its result in % shows in REPORT.txt under the QQQ scoreboard; the evening test `gold_night.txt`
+checks the same rule over the stored 10 years of GLD prices.
+
 ## Soloway-style charts
 
 The live page shows a 5-minute and a daily candlestick chart for each market it is trading, redrawn every 5 minutes. Like the charts in Gareth Soloway's videos, they show support and resistance levels, trend lines, the 20, 50 and 200 moving averages, Fibonacci levels, unfilled gaps (shaded yellow), the open trade's entry, stop and target, and chart patterns it finds: **bull and bear flags, double tops and bottoms, ascending and descending triangles, and head and shoulders**. The pattern breakouts are also strategies in the strategy book, and it keeps a record of each strategy on each stock, so it stops using a pattern on a stock where it keeps losing.

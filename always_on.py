@@ -343,6 +343,11 @@ def write_report(cfg, live: Autopilot | None):
                           f"avg {sum(r.get('R', 0) for r in rows) / len(rows):+.2f}R")
             print(hold.scoreboard(pr))
             print(hold.line())
+            try:
+                import gold_night
+                print(gold_night.line())
+            except Exception as e:
+                print(f"(gold overnight account unavailable: {e})")
             print()
         except Exception as e:
             print(f"(competition scoreboard unavailable: {e})")
@@ -636,6 +641,16 @@ def live_day(cfg, demo: bool) -> Autopilot:
                 hold.on_price(float(all_frames["QQQ"]["Close"].iat[-1]), now, eq)
         except Exception as e:
             log(f"QQQ hold account: {e}")
+        try:                                          # gold overnight pretend account (Erik 2026-12-31)
+            import gold_night
+            g = all_frames.get(gold_night.TICKER)
+            if g is None:
+                g = get_intraday_many([gold_night.TICKER], cfg, demo, 5).get(gold_night.TICKER)
+            msg = gold_night.on_bars(g, now, close_time(now))
+            if msg:
+                log(msg)
+        except Exception as e:
+            log(f"gold overnight account: {e}")
         detail = f"Live paper trading {len(frames)} markets" + (f" - stopped for today: {ap.halted}" if ap.halted else "")
         dashboard.write_status("live", detail, prices)
         try:
@@ -701,6 +716,7 @@ YARDSTICKS = [   # (module, report name, what it is) - in the order they run eac
     ("stocks_vs_qqq", "stocks_vs_qqq.txt", "each stock bought and held vs QQQ (10 years)"),
     ("trend200", "trend200.txt", "QQQ 200-day trend rule vs holding QQQ (short video idea)"),
     ("hold", "qqq_hold.txt", "QQQ buy-and-hold: yearly returns and worst drops"),
+    ("gold_night", "gold_night.txt", "gold overnight: buy GLD near the close, sell at the open (10 years)"),
     ("noise_costs", "noise_costs.txt", "noise band at 0-0.03% costs vs buy-and-hold"),
     ("tune", "tune.txt", "setup tuning on the 10-year test (choose on 2017-2022, check on 2023-2026)"),
     ("winrate", "winrate.txt", "win-rate search: stops and targets for Erik's 70% goal"),
