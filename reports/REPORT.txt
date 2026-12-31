@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Thursday December 31, 2026 16:00 New York time
+SOLOWAY TRADER REPORT - Thursday December 31, 2026 16:10 New York time
 ======================================================================
 COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
   Since 2026-12-28 09:31 (4 trading days):
@@ -7,8 +7,9 @@ COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs 
     Leader: Main account by 2.81 points.  Days won: QQQ 0, main 4.
     (not in the contest) Practice account 2026-12-31: 516 trades, 40% won, avg -0.15R
 QQQ BUY-AND-HOLD (pretend money, no trading): bought 146.86 shares at $680.77 on 2026-12-28 09:31; now $662.06 -> $97,232.18 (-2.77%)
+GOLD OVERNIGHT (pretend $100,000, Erik 2026-12-31): buys GLD 5 minutes before the close, sells at the next open. Starts at the next close.
 
-Long price history (massive): 267 stocks, years 2016-2026, prices from 2016-12-27, 0.82 GB on disk.
+Long price history (massive): 270 stocks, years 2016-2026, prices from 2016-12-27, 0.83 GB on disk.
 
 LIVE PAPER TRADING (real prices, pretend money)
   Account value: $100,033.26  (+0.02% since start)
@@ -19,20 +20,19 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-29: 17 trades, 8 won, P&L +23.32
     2026-12-30: 25 trades, 14 won, P&L +21.37
     2026-12-31: 20 trades, 12 won, P&L +3.59
-  Practice account on live prices today (takes every setup, quarter size, to learn faster): 516 trades, 204 won, -78.2R, 0 open
   Latest activity:
-    [2026-12-31 15:45] PRACTICE STX: why it lost: the overall market was in a downtrend / high-risk mode; entered late in the day with little time to work; lower-qu
-    [2026-12-31 15:50] PRACTICE STX: end of day - no overnight risk - closed 1 @ 598.83  P&L -1.50
-    [2026-12-31 15:50] PRACTICE MCHP: end of day - no overnight risk - closed 11 @ 64.55  P&L +2.91
-    [2026-12-31 15:50] PRACTICE KLAC: end of day - no overnight risk - closed 5 @ 133.53  P&L +2.38
-    [2026-12-31 15:50] PRACTICE CIEN: end of day - no overnight risk - closed 2 @ 253.07  P&L +4.69
-    [2026-12-31 15:50] PRACTICE LEN: end of day - no overnight risk - closed 12 @ 60.58  P&L +0.13
-    [2026-12-31 15:50] PRACTICE ON: end of day - no overnight risk - closed 6 @ 64.77  P&L +2.36
-    [2026-12-31 15:50] PRACTICE NVDA: end of day - no overnight risk - closed 5 @ 134.37  P&L +2.81
-    [2026-12-31 15:50] PRACTICE HPE: end of day - no overnight risk - closed 8 @ 48.47  P&L +2.16
     [2026-12-31 16:00] === Day 2026-12-31 done: 20 trades, P&L +3.59, account $100,033.26 ===
     [2026-12-31 16:00] PRACTICE === Day 2026-12-31 done: 516 trades, P&L -287.96, account $24,712.13 ===
     [2026-12-31 16:00] Market closed: live trading done for today.
+    [2026-12-31 16:00] Report sent to GitHub.
+    [2026-12-31 16:00] Updated to the newest version: README.md, always_on.py, gold_night.py
+    [2026-12-31 16:00] Restarting to use the new version...
+    [2026-12-31 16:00] Live dashboard: http://localhost:8050  (open it in your browser)
+    [2026-12-31 16:00] ALWAYS-ON started. Leave this window open; it keeps your Mac awake. Ctrl+C to stop.
+    [2026-12-31 16:00] Safety: stop <= 0.5% | daily loss limit 1.0% | flat by 15:50 | pretend money
+    [2026-12-31 16:02] Price history: saved 33 more stock-years. Long price history (massive): 270 stocks, years 2016-2026, prices from 2016-12-27, 0.83 GB on disk.
+    [2026-12-31 16:02] 10-year strategy test: replaying MCO...
+    [2026-12-31 16:10] 10-year strategy test: MCO done (264 stocks so far).
   Setups seen but passed over on 2026-12-31 (count of 5-minute checks):
     MSFT:   4x setup found, but skipped: strategy 'break-and-back' is retired (it kept losing)
     MSFT:   4x setup found, but skipped: strategy 'RSI-2 dip buy' is retired (it kept losing)
