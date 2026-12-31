@@ -1,54 +1,54 @@
-10-YEAR STRATEGY TEST (2026-12-30 18:09)  - measuring only, not used for learning
-262 of 267 stored stocks done so far (every 3rd trading day; raw setups: own stop and target, 0.5% stop cap, out by 15:50, slippage both ways; no daily-trend filter or half-sale).
+10-YEAR STRATEGY TEST (2026-12-31 18:37)  - measuring only, not used for learning
+266 of 270 stored stocks done so far (every 3rd trading day; raw setups: own stop and target, 0.5% stop cap, out by 15:50, slippage both ways; no daily-trend filter or half-sale).
 strategy                            trades   won   avg R  good years    luck  verdict
-double top/bottom break              24632   37%  -0.156     0/10      1.000  loses over the years
-      by year (avg R): 2017: -0.22, 2018: -0.15, 2019: -0.22, 2020: -0.14, 2021: -0.18, 2022: -0.04, 2023: -0.12, 2024: -0.18, 2025: -0.17, 2026: -0.12
-triangle breakout                     7845   37%  -0.146     0/10      1.000  loses over the years
-      by year (avg R): 2017: -0.19, 2018: -0.13, 2019: -0.26, 2020: -0.06, 2021: -0.11, 2022: -0.12, 2023: -0.06, 2024: -0.12, 2025: -0.19, 2026: -0.17
-flag breakout                       100947   35%  -0.161     0/10      1.000  loses over the years
-      by year (avg R): 2017: -0.23, 2018: -0.13, 2019: -0.19, 2020: -0.16, 2021: -0.13, 2022: -0.12, 2023: -0.16, 2024: -0.21, 2025: -0.14, 2026: -0.13
-double-top                           27926   28%  -0.202     0/10      1.000  loses over the years
-      by year (avg R): 2017: -0.29, 2018: -0.17, 2019: -0.22, 2020: -0.04, 2021: -0.29, 2022: -0.12, 2023: -0.24, 2024: -0.31, 2025: -0.15, 2026: -0.13
-Williams VIX Fix bottom              90945   36%  -0.146     0/10      1.000  loses over the years
-      by year (avg R): 2017: -0.13, 2018: -0.18, 2019: -0.11, 2020: -0.22, 2021: -0.12, 2022: -0.15, 2023: -0.14, 2024: -0.13, 2025: -0.12, 2026: -0.20
-double-bottom                        21973   33%  -0.218     0/10      1.000  loses over the years
-      by year (avg R): 2017: -0.23, 2018: -0.21, 2019: -0.23, 2020: -0.25, 2021: -0.21, 2022: -0.16, 2023: -0.19, 2024: -0.23, 2025: -0.20, 2026: -0.26
-range-fade                           17266   33%  -0.208     0/10      1.000  loses over the years
-      by year (avg R): 2017: -0.21, 2018: -0.26, 2019: -0.23, 2020: -0.18, 2021: -0.21, 2022: -0.12, 2023: -0.25, 2024: -0.24, 2025: -0.23, 2026: -0.16
-break-and-back                      137166   33%  -0.217     0/10      1.000  loses over the years
-      by year (avg R): 2017: -0.28, 2018: -0.23, 2019: -0.25, 2020: -0.18, 2021: -0.23, 2022: -0.18, 2023: -0.21, 2024: -0.22, 2025: -0.21, 2026: -0.18
-RSI-2 dip buy                       171737   27%  -0.656     0/10      1.000  loses over the years
-      by year (avg R): 2017: -0.79, 2018: -0.66, 2019: -0.70, 2020: -0.58, 2021: -0.66, 2022: -0.61, 2023: -0.69, 2024: -0.70, 2025: -0.62, 2026: -0.58
-Bollinger + RSI (ChartArt)          111203   33%  -0.253     0/10      1.000  loses over the years
+triangle breakout                     7993   37%  -0.147     0/10      1.000  loses over the years
+      by year (avg R): 2017: -0.18, 2018: -0.13, 2019: -0.26, 2020: -0.06, 2021: -0.12, 2022: -0.12, 2023: -0.07, 2024: -0.12, 2025: -0.18, 2026: -0.17
+double top/bottom break              25076   37%  -0.158     0/10      1.000  loses over the years
+      by year (avg R): 2017: -0.22, 2018: -0.16, 2019: -0.22, 2020: -0.13, 2021: -0.18, 2022: -0.05, 2023: -0.12, 2024: -0.18, 2025: -0.17, 2026: -0.12
+flag breakout                       101480   35%  -0.161     0/10      1.000  loses over the years
+      by year (avg R): 2017: -0.23, 2018: -0.13, 2019: -0.19, 2020: -0.15, 2021: -0.13, 2022: -0.12, 2023: -0.16, 2024: -0.21, 2025: -0.14, 2026: -0.13
+Williams VIX Fix bottom              92642   36%  -0.145     0/10      1.000  loses over the years
+      by year (avg R): 2017: -0.13, 2018: -0.18, 2019: -0.10, 2020: -0.22, 2021: -0.12, 2022: -0.15, 2023: -0.14, 2024: -0.13, 2025: -0.12, 2026: -0.20
+double-top                           28434   28%  -0.200     0/10      1.000  loses over the years
+      by year (avg R): 2017: -0.29, 2018: -0.17, 2019: -0.22, 2020: -0.04, 2021: -0.29, 2022: -0.13, 2023: -0.23, 2024: -0.30, 2025: -0.15, 2026: -0.13
+double-bottom                        22347   33%  -0.218     0/10      1.000  loses over the years
+      by year (avg R): 2017: -0.23, 2018: -0.21, 2019: -0.23, 2020: -0.25, 2021: -0.22, 2022: -0.16, 2023: -0.19, 2024: -0.23, 2025: -0.20, 2026: -0.26
+break-and-back                      139550   33%  -0.217     0/10      1.000  loses over the years
+      by year (avg R): 2017: -0.28, 2018: -0.22, 2019: -0.25, 2020: -0.18, 2021: -0.23, 2022: -0.18, 2023: -0.21, 2024: -0.22, 2025: -0.21, 2026: -0.18
+RSI-2 dip buy                       174518   27%  -0.657     0/10      1.000  loses over the years
+      by year (avg R): 2017: -0.79, 2018: -0.66, 2019: -0.70, 2020: -0.58, 2021: -0.66, 2022: -0.61, 2023: -0.70, 2024: -0.70, 2025: -0.62, 2026: -0.58
+Bollinger + RSI (ChartArt)          113076   33%  -0.254     0/10      1.000  loses over the years
       by year (avg R): 2017: -0.29, 2018: -0.21, 2019: -0.21, 2020: -0.28, 2021: -0.27, 2022: -0.29, 2023: -0.27, 2024: -0.27, 2025: -0.23, 2026: -0.22
-trend pullback (Holy Grail)          85586   35%  -0.206     0/10      1.000  loses over the years
+trend pullback (Holy Grail)          86911   35%  -0.206     0/10      1.000  loses over the years
       by year (avg R): 2017: -0.28, 2018: -0.20, 2019: -0.23, 2020: -0.15, 2021: -0.16, 2022: -0.17, 2023: -0.25, 2024: -0.24, 2025: -0.19, 2026: -0.18
-SuperTrend flip                     140692   34%  -0.226     0/10      1.000  loses over the years
-      by year (avg R): 2017: -0.33, 2018: -0.27, 2019: -0.26, 2020: -0.20, 2021: -0.21, 2022: -0.14, 2023: -0.21, 2024: -0.24, 2025: -0.21, 2026: -0.17
-WaveTrend (LazyBear)                116513   34%  -0.237     0/10      1.000  loses over the years
+SuperTrend flip                     143167   34%  -0.226     0/10      1.000  loses over the years
+      by year (avg R): 2017: -0.33, 2018: -0.27, 2019: -0.26, 2020: -0.20, 2021: -0.21, 2022: -0.14, 2023: -0.21, 2024: -0.24, 2025: -0.22, 2026: -0.17
+WaveTrend (LazyBear)                118551   34%  -0.237     0/10      1.000  loses over the years
       by year (avg R): 2017: -0.27, 2018: -0.20, 2019: -0.24, 2020: -0.23, 2021: -0.25, 2022: -0.22, 2023: -0.22, 2024: -0.25, 2025: -0.25, 2026: -0.24
-channel breakout (Turtle)           105117   35%  -0.204     0/10      1.000  loses over the years
-      by year (avg R): 2017: -0.23, 2018: -0.20, 2019: -0.28, 2020: -0.13, 2021: -0.21, 2022: -0.13, 2023: -0.21, 2024: -0.23, 2025: -0.20, 2026: -0.19
-MACD trend cross                    111504   37%  -0.142     0/10      1.000  loses over the years
-      by year (avg R): 2017: -0.17, 2018: -0.16, 2019: -0.19, 2020: -0.10, 2021: -0.18, 2022: -0.07, 2023: -0.11, 2024: -0.16, 2025: -0.13, 2026: -0.12
-Bollinger squeeze breakout           76845   36%  -0.213     0/10      1.000  loses over the years
-      by year (avg R): 2017: -0.27, 2018: -0.25, 2019: -0.28, 2020: -0.14, 2021: -0.21, 2022: -0.08, 2023: -0.18, 2024: -0.27, 2025: -0.22, 2026: -0.21
-inside-bar breakout                 145741   35%  -0.157     0/10      1.000  loses over the years
-      by year (avg R): 2017: -0.21, 2018: -0.17, 2019: -0.18, 2020: -0.12, 2021: -0.15, 2022: -0.11, 2023: -0.16, 2024: -0.18, 2025: -0.15, 2026: -0.13
-Squeeze Momentum (LazyBear)         101137   34%  -0.290     0/10      1.000  loses over the years
+channel breakout (Turtle)           106945   35%  -0.205     0/10      1.000  loses over the years
+      by year (avg R): 2017: -0.23, 2018: -0.20, 2019: -0.28, 2020: -0.13, 2021: -0.21, 2022: -0.13, 2023: -0.21, 2024: -0.23, 2025: -0.21, 2026: -0.19
+MACD trend cross                    113520   37%  -0.142     0/10      1.000  loses over the years
+      by year (avg R): 2017: -0.17, 2018: -0.15, 2019: -0.19, 2020: -0.10, 2021: -0.18, 2022: -0.07, 2023: -0.11, 2024: -0.16, 2025: -0.13, 2026: -0.12
+Bollinger squeeze breakout           78162   36%  -0.213     0/10      1.000  loses over the years
+      by year (avg R): 2017: -0.26, 2018: -0.25, 2019: -0.28, 2020: -0.14, 2021: -0.21, 2022: -0.09, 2023: -0.18, 2024: -0.26, 2025: -0.22, 2026: -0.21
+inside-bar breakout                 148367   35%  -0.157     0/10      1.000  loses over the years
+      by year (avg R): 2017: -0.21, 2018: -0.16, 2019: -0.18, 2020: -0.12, 2021: -0.15, 2022: -0.11, 2023: -0.16, 2024: -0.18, 2025: -0.15, 2026: -0.13
+Squeeze Momentum (LazyBear)         101609   34%  -0.290     0/10      1.000  loses over the years
       by year (avg R): 2017: -0.37, 2018: -0.33, 2019: -0.35, 2020: -0.24, 2021: -0.29, 2022: -0.18, 2023: -0.28, 2024: -0.32, 2025: -0.28, 2026: -0.25
-VWAP reclaim                         83697   35%  -0.221     0/10      1.000  loses over the years
-      by year (avg R): 2017: -0.29, 2018: -0.25, 2019: -0.28, 2020: -0.19, 2021: -0.22, 2022: -0.11, 2023: -0.19, 2024: -0.26, 2025: -0.21, 2026: -0.19
-opening-range breakout               21119   33%  -0.218     0/10      1.000  loses over the years
-      by year (avg R): 2017: -0.31, 2018: -0.26, 2019: -0.21, 2020: -0.21, 2021: -0.20, 2022: -0.20, 2023: -0.20, 2024: -0.20, 2025: -0.19, 2026: -0.16
-head and shoulders break             10910   36%  -0.183     0/10      1.000  loses over the years
-      by year (avg R): 2017: -0.22, 2018: -0.20, 2019: -0.18, 2020: -0.06, 2021: -0.18, 2022: -0.17, 2023: -0.20, 2024: -0.30, 2025: -0.17, 2026: -0.12
-gap fade                             22364   35%  -0.133     0/10      1.000  loses over the years
-      by year (avg R): 2017: -0.17, 2018: -0.18, 2019: -0.10, 2020: -0.13, 2021: -0.16, 2022: -0.08, 2023: -0.22, 2024: -0.04, 2025: -0.16, 2026: -0.09
+VWAP reclaim                         85216   35%  -0.221     0/10      1.000  loses over the years
+      by year (avg R): 2017: -0.29, 2018: -0.25, 2019: -0.28, 2020: -0.19, 2021: -0.23, 2022: -0.11, 2023: -0.20, 2024: -0.26, 2025: -0.21, 2026: -0.19
+opening-range breakout               21408   33%  -0.218     0/10      1.000  loses over the years
+      by year (avg R): 2017: -0.32, 2018: -0.26, 2019: -0.22, 2020: -0.21, 2021: -0.20, 2022: -0.20, 2023: -0.20, 2024: -0.20, 2025: -0.19, 2026: -0.16
+head and shoulders break             11103   36%  -0.180     0/10      1.000  loses over the years
+      by year (avg R): 2017: -0.22, 2018: -0.20, 2019: -0.18, 2020: -0.06, 2021: -0.17, 2022: -0.17, 2023: -0.19, 2024: -0.29, 2025: -0.16, 2026: -0.13
+gap fade                             22721   35%  -0.134     0/10      1.000  loses over the years
+      by year (avg R): 2017: -0.17, 2018: -0.18, 2019: -0.11, 2020: -0.13, 2021: -0.16, 2022: -0.08, 2023: -0.22, 2024: -0.04, 2025: -0.16, 2026: -0.09
+range-fade                           17561   33%  -0.208     0/10      1.000  loses over the years
+      by year (avg R): 2017: -0.20, 2018: -0.26, 2019: -0.23, 2020: -0.17, 2021: -0.20, 2022: -0.12, 2023: -0.25, 2024: -0.24, 2025: -0.24, 2026: -0.16
 
 STOP LIMIT COMPARISON (all strategies together; a wider limit lets in setups the 0.5% limit turns away):
-  stop<=0.5% (own targets): 1732865 trades, won 34%, avg -0.248R; good years 0/10
-  stop<=0.75% (own targets): 1975156 trades, won 34%, avg -0.225R; good years 0/10
-  stop<=1.0% (own targets): 2074317 trades, won 34%, avg -0.217R; good years 0/10
-  stop<=0.5% target 1.0% (quick target or 2R): 1732865 trades, won 34%, avg -0.249R; good years 0/10
-  stop<=0.75% target 1.5% (quick target or 2R): 1975156 trades, won 34%, avg -0.226R; good years 0/10
+  stop<=0.5% (own targets): 1760357 trades, won 34%, avg -0.248R; good years 0/10
+  stop<=0.75% (own targets): 2005585 trades, won 34%, avg -0.226R; good years 0/10
+  stop<=1.0% (own targets): 2105883 trades, won 34%, avg -0.217R; good years 0/10
+  stop<=0.5% target 1.0% (quick target or 2R): 1760357 trades, won 34%, avg -0.249R; good years 0/10
+  stop<=0.75% target 1.5% (quick target or 2R): 2005585 trades, won 34%, avg -0.226R; good years 0/10
