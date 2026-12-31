@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Thursday December 31, 2026 00:49 New York time
+SOLOWAY TRADER REPORT - Thursday December 31, 2026 01:19 New York time
 ======================================================================
 COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
   Since 2026-12-28 09:31 (3 trading days):
@@ -20,8 +20,6 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-29: 17 trades, 8 won, P&L +23.32
     2026-12-30: 25 trades, 14 won, P&L +21.37
   Latest activity:
-    [2026-12-30 10:10] PRACTICE ZTS: why it lost: was up at least half the risk, then reversed to the stop: should have locked gains sooner; entered in the first 30
-    [2026-12-30 10:10] PRACTICE ZTS: stop - sold 18 @ 82.83  P&L -7.72
     [2026-12-30 15:05] PRACTICE ZTS: strategy 'SuperTrend flip' is on trial: quarter size
     [2026-12-30 15:05] PRACTICE ZTS: SELL SHORT 18 @ 82.76 (SuperTrend flip)  stop 83.18 (-0.50%)  target 81.94 (+1.00%)  max loss $7.45 = 0.03% of account
     [2026-12-30 15:20] PRACTICE ZBH: strategy 'SuperTrend flip' is on trial: quarter size
@@ -32,6 +30,8 @@ LIVE PAPER TRADING (real prices, pretend money)
     [2026-12-30 15:55] PRACTICE === Day 2026-12-30 done: 3 trades, P&L -6.48, account $24,993.52 ===
     [2026-12-31 00:19] Studied ZBH (1 days), ZTS (1 days): 3 practice trades, 1 won, P&L -6.48. Total trades learned from: 16895
     [2026-12-31 00:19] All available days studied. Waiting for new market data...
+    [2026-12-31 00:49] Report sent to GitHub.
+    [2026-12-31 00:49] All available days studied. Waiting for new market data...
   Setups seen but passed over on 2026-12-30 (count of 5-minute checks):
     QQQ:   2x setup found, but skipped: strategy 'RSI-2 dip buy' is retired (it kept losing)
     QQQ:   1x setup found, but an unfilled gap sat in the way (ceiling)
