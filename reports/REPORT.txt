@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Thursday December 31, 2026 16:10 New York time
+SOLOWAY TRADER REPORT - Thursday December 31, 2026 16:27 New York time
 ======================================================================
 COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
   Since 2026-12-28 09:31 (4 trading days):
@@ -21,11 +21,6 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-30: 25 trades, 14 won, P&L +21.37
     2026-12-31: 20 trades, 12 won, P&L +3.59
   Latest activity:
-    [2026-12-31 16:00] === Day 2026-12-31 done: 20 trades, P&L +3.59, account $100,033.26 ===
-    [2026-12-31 16:00] PRACTICE === Day 2026-12-31 done: 516 trades, P&L -287.96, account $24,712.13 ===
-    [2026-12-31 16:00] Market closed: live trading done for today.
-    [2026-12-31 16:00] Report sent to GitHub.
-    [2026-12-31 16:00] Updated to the newest version: README.md, always_on.py, gold_night.py
     [2026-12-31 16:00] Restarting to use the new version...
     [2026-12-31 16:00] Live dashboard: http://localhost:8050  (open it in your browser)
     [2026-12-31 16:00] ALWAYS-ON started. Leave this window open; it keeps your Mac awake. Ctrl+C to stop.
@@ -33,6 +28,11 @@ LIVE PAPER TRADING (real prices, pretend money)
     [2026-12-31 16:02] Price history: saved 33 more stock-years. Long price history (massive): 270 stocks, years 2016-2026, prices from 2016-12-27, 0.83 GB on disk.
     [2026-12-31 16:02] 10-year strategy test: replaying MCO...
     [2026-12-31 16:10] 10-year strategy test: MCO done (264 stocks so far).
+    [2026-12-31 16:10] Report sent to GitHub.
+    [2026-12-31 16:10] 10-year strategy test: replaying NRG...
+    [2026-12-31 16:19] 10-year strategy test: NRG done (265 stocks so far).
+    [2026-12-31 16:19] 10-year strategy test: replaying KHC...
+    [2026-12-31 16:27] 10-year strategy test: KHC done (266 stocks so far).
   Setups seen but passed over on 2026-12-31 (count of 5-minute checks):
     MSFT:   4x setup found, but skipped: strategy 'break-and-back' is retired (it kept losing)
     MSFT:   4x setup found, but skipped: strategy 'RSI-2 dip buy' is retired (it kept losing)
