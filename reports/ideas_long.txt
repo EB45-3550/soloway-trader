@@ -1,4 +1,4 @@
-LONG-HISTORY IDEA TESTS (2026-12-30 17:21)  - measuring only
+LONG-HISTORY IDEA TESTS (2026-12-31 17:48)  - measuring only
 Costs 0.030% each way. A result counts only with a luck chance below 1% and a positive result in most years.
 
 1. NOISE-BAND BREAKOUT (Zarattini, Aziz & Barbon 2024), 5-minute bars, checks every half hour
@@ -27,12 +27,12 @@ Costs 0.030% each way. A result counts only with a luck chance below 1% and a po
       by year: 2016: -1.5%, 2017: -2.1%, 2018: -34.6%, 2019: -3.7%, 2020: +3.5%, 2021: -10.5%, 2022: -28.5%, 2023: +7.3%, 2024: -13.0%, 2025: -9.9%, 2026: -20.0%
 
 4. OPENING BREAKOUT ONLY ON UNUSUALLY BUSY STOCKS (first 30 minutes' volume 2x its usual)
-  busy stocks: 36592 trades on 2453 days, won 25%, avg -0.172% a trade, luck chance 1.000 -> not proven
-  all the other days: 518494 trades on 2502 days, won 30%, avg -0.159% a trade, luck chance 1.000 -> not proven
-    busy, older half: 17540 trades on 1226 days, won 25%, avg -0.190% a trade, luck chance 1.000 -> not proven
-    busy, newer half: 19052 trades on 1227 days, won 25%, avg -0.156% a trade, luck chance 1.000 -> not proven
+  busy stocks: 37060 trades on 2455 days, won 25%, avg -0.171% a trade, luck chance 1.000 -> not proven
+  all the other days: 524826 trades on 2503 days, won 30%, avg -0.159% a trade, luck chance 1.000 -> not proven
+    busy, older half: 17783 trades on 1227 days, won 25%, avg -0.188% a trade, luck chance 1.000 -> not proven
+    busy, newer half: 19277 trades on 1228 days, won 25%, avg -0.155% a trade, luck chance 1.000 -> not proven
 
 2. TREND JOIN on the stored stocks (premarket high included)
-  261 stocks; premarket prices found on 277896 stock-days
-  0.5% stop, 1% target, out by 15:50: 44437 trades on 2257 days, won 36%, avg -0.069% a trade, total -304.73% (about -34% a year), Sharpe -4.24, luck chance 1.000 -> not proven
-      by year: 2017: -5.9%, 2018: -27.5%, 2019: -30.5%, 2020: -48.7%, 2021: -30.6%, 2022: -24.7%, 2023: -22.6%, 2024: -34.9%, 2025: -36.7%, 2026: -42.6%
+  264 stocks; premarket prices found on 280178 stock-days
+  0.5% stop, 1% target, out by 15:50: 44882 trades on 2257 days, won 36%, avg -0.068% a trade, total -306.51% (about -34% a year), Sharpe -4.23, luck chance 1.000 -> not proven
+      by year: 2017: -5.9%, 2018: -28.2%, 2019: -30.5%, 2020: -48.4%, 2021: -31.3%, 2022: -24.8%, 2023: -22.3%, 2024: -34.8%, 2025: -37.3%, 2026: -43.0%
