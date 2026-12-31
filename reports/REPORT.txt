@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Wednesday December 30, 2026 20:28 New York time
+SOLOWAY TRADER REPORT - Wednesday December 30, 2026 20:45 New York time
 ======================================================================
 COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
   Since 2026-12-28 09:31 (3 trading days):
@@ -20,18 +20,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-29: 17 trades, 8 won, P&L +23.32
     2026-12-30: 25 trades, 14 won, P&L +21.37
   Latest activity:
-    [2026-12-30 20:07] Setup tuning: WDC done (45 of 100 stocks).
-    [2026-12-30 20:07] Setup tuning (round 1): replaying IBM...
-    [2026-12-30 20:11] Setup tuning: IBM done (46 of 100 stocks).
-    [2026-12-30 20:11] Report sent to GitHub.
-    [2026-12-30 20:11] Setup tuning (round 1): replaying JNJ...
-    [2026-12-30 20:16] Setup tuning: JNJ done (47 of 100 stocks).
-    [2026-12-30 20:16] Setup tuning (round 1): replaying MA...
-    [2026-12-30 20:20] Setup tuning: MA done (48 of 100 stocks).
-    [2026-12-30 20:20] Setup tuning (round 1): replaying CRM...
     [2026-12-30 20:24] Setup tuning: CRM done (49 of 100 stocks).
     [2026-12-30 20:24] Setup tuning (round 1): replaying COHR...
     [2026-12-30 20:28] Setup tuning: COHR done (50 of 100 stocks).
+    [2026-12-30 20:28] Report sent to GitHub.
+    [2026-12-30 20:28] Setup tuning (round 1): replaying KO...
+    [2026-12-30 20:32] Setup tuning: KO done (51 of 100 stocks).
+    [2026-12-30 20:33] Setup tuning (round 1): replaying CAT...
+    [2026-12-30 20:37] Setup tuning: CAT done (52 of 100 stocks).
+    [2026-12-30 20:37] Setup tuning (round 1): replaying GS...
+    [2026-12-30 20:41] Setup tuning: GS done (53 of 100 stocks).
+    [2026-12-30 20:41] Setup tuning (round 1): replaying CVX...
+    [2026-12-30 20:45] Setup tuning: CVX done (54 of 100 stocks).
   Setups seen but passed over on 2026-12-30 (count of 5-minute checks):
     QQQ:   2x setup found, but skipped: strategy 'RSI-2 dip buy' is retired (it kept losing)
     QQQ:   1x setup found, but an unfilled gap sat in the way (ceiling)
