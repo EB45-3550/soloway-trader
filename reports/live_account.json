@@ -1,5 +1,5 @@
 {
-  "cash": 99051.73383478668,
+  "cash": 99579.51165638797,
   "positions": {
     "GOOGL": {
       "ticker": "GOOGL",
@@ -7,15 +7,15 @@
       "side": "short",
       "entry_date": "2026-12-31 09:45",
       "entry": 280.68884611816407,
-      "stop": 279.097280556815,
+      "stop": 279.0027170453753,
       "initial_stop": 282.09229034875483,
       "target": 277.88195765698254,
       "shares": 1,
-      "bars_held": 39,
+      "bars_held": 43,
       "partial_done": true,
       "realized": 1.3475871502132577,
       "a_setup": false,
-      "last_bar": "2026-12-31 12:55",
+      "last_bar": "2026-12-31 13:15",
       "mfe_R": 1.9515089031930628,
       "mae_R": 0.46396586735225337,
       "ctx": {
@@ -45,16 +45,16 @@
       "side": "short",
       "entry_date": "2026-12-31 10:50",
       "entry": 84.92801069488526,
-      "stop": 84.55413273402623,
+      "stop": 83.84419863564628,
       "initial_stop": 85.35265074835968,
       "target": 84.07873058793642,
       "shares": 2,
-      "bars_held": 26,
+      "bars_held": 30,
       "partial_done": true,
       "realized": 0.4077393793461397,
       "a_setup": false,
-      "last_bar": "2026-12-31 12:55",
-      "mfe_R": 3.833853235951323,
+      "last_bar": "2026-12-31 13:15",
+      "mfe_R": 4.328405533005982,
       "mae_R": 0.0517762118223095,
       "ctx": {
         "ticker": "SNDK",
@@ -72,44 +72,6 @@
         "last30": "with the trade",
         "volume": "light",
         "gap": "gap with the trade",
-        "day_move": "day flat",
-        "weekday": "Thursday",
-        "acct": "main"
-      }
-    },
-    "CHTR": {
-      "ticker": "CHTR",
-      "setup": "SuperTrend flip",
-      "side": "long",
-      "entry_date": "2026-12-31 11:15",
-      "entry": 176.84535955810546,
-      "stop": 175.96113276031494,
-      "initial_stop": 175.96113276031494,
-      "target": 178.6138131536865,
-      "shares": 3,
-      "bars_held": 21,
-      "partial_done": false,
-      "realized": 0.0,
-      "a_setup": false,
-      "last_bar": "2026-12-31 12:55",
-      "mfe_R": 0.7064269757018284,
-      "mae_R": 0.514981189888003,
-      "ctx": {
-        "ticker": "CHTR",
-        "setup": "SuperTrend flip",
-        "side": "long",
-        "a_setup": false,
-        "time": "11:10",
-        "bias": "up",
-        "rsi": 49.2,
-        "market": "high",
-        "news": "high-impact",
-        "stop_pct": 0.5,
-        "dist_atr": 3.27,
-        "swing": "wild",
-        "last30": "with the trade",
-        "volume": "light",
-        "gap": "gap against the trade",
         "day_move": "day flat",
         "weekday": "Thursday",
         "acct": "main"
@@ -174,7 +136,7 @@
       "2026-12-28": 7,
       "2026-12-29": 9,
       "2026-12-30": 11,
-      "2026-12-31": 1
+      "2026-12-31": 2
     },
     "streak": {
       "overnight range breakout (gold)": [
@@ -219,7 +181,7 @@
       ],
       "SuperTrend flip": [
         "2026-12",
-        0
+        1
       ],
       "Squeeze Momentum (LazyBear)": [
         "2026-12",
@@ -5139,6 +5101,51 @@
       },
       "exit_cost": true,
       "why_lost": []
+    },
+    {
+      "ticker": "CHTR",
+      "setup": "SuperTrend flip",
+      "side": "long",
+      "entry_date": "2026-12-31 11:15",
+      "entry": 176.85,
+      "exit_date": "2026-12-31 13:15",
+      "exit": 175.93,
+      "shares": 3,
+      "pnl": -2.76,
+      "R": -1.04,
+      "exit_reason": "stop",
+      "a_setup": false,
+      "bars_held": 25,
+      "mfe_R": 0.71,
+      "mae_R": 1.24,
+      "ctx": {
+        "ticker": "CHTR",
+        "setup": "SuperTrend flip",
+        "side": "long",
+        "a_setup": false,
+        "time": "11:10",
+        "bias": "up",
+        "rsi": 49.2,
+        "market": "high",
+        "news": "high-impact",
+        "stop_pct": 0.5,
+        "dist_atr": 3.27,
+        "swing": "wild",
+        "last30": "with the trade",
+        "volume": "light",
+        "gap": "gap against the trade",
+        "day_move": "day flat",
+        "weekday": "Thursday",
+        "acct": "main"
+      },
+      "exit_cost": true,
+      "why_lost": [
+        "gave_back",
+        "against_market",
+        "news_headwind",
+        "b_setup",
+        "far_from_level"
+      ]
     }
   ],
   "deposits": [
