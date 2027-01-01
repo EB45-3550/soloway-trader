@@ -1,10 +1,10 @@
-QQQ 200-DAY TREND RULE vs HOLDING QQQ (2026-12-31 18:36)  - measuring only
+QQQ 200-DAY TREND RULE vs HOLDING QQQ (2027-01-01 18:16)  - measuring only
 Rule: own QQQ from the next open while it closed above its 200-day average and that average is higher than 20 trading days ago; otherwise cash (earning nothing). 0.02% cost per buy and per sell. Yahoo daily prices with dividends, both sides.
 PREDICTION (before the first run): last 10 years - smaller worst drop (about -20 to -25% vs -36%) but lower yearly return (about 14-16% vs 19-20%), 10-25 switches; since 1999 - avoids most of the 2000-02 and 2008 crashes.
 
 FULL HISTORY (2000-01-21 to 2026-12-31)
   Hold QQQ:   $100,000 -> $829,392  +8.2% a year, worst drop -83%
-  Trend rule: $100,000 -> $639,929  +7.1% a year, worst drop -38%   (71 buys, in QQQ 69% of days)
+  Trend rule: $100,000 -> $639,928  +7.1% a year, worst drop -38%   (71 buys, in QQQ 69% of days)
   by year: 2000: rule -24% / hold -39%, 2001: rule +0% / hold -33%, 2002: rule +0% / hold -37%, 2003: rule +35% / hold +50%, 2004: rule -6% / hold +11%, 2005: rule -10% / hold +2%, 2006: rule +2% / hold +7%, 2007: rule +19% / hold +19%, 2008: rule -10% / hold -42%, 2009: rule +15% / hold +55%, 2010: rule +2% / hold +20%, 2011: rule -8% / hold +3%, 2012: rule +7% / hold +18%, 2013: rule +33% / hold +37%, 2014: rule +19% / hold +19%, 2015: rule -6% / hold +9%, 2016: rule -3% / hold +7%, 2017: rule +33% / hold +33%, 2018: rule -1% / hold -0%, 2019: rule +13% / hold +39%, 2020: rule +34% / hold +48%, 2021: rule +27% / hold +27%, 2022: rule -17% / hold -33%, 2023: rule +33% / hold +55%, 2024: rule +26% / hold +26%, 2025: rule +12% / hold +21%, 2026: rule +3% / hold +8%
 
 LAST 10 YEARS (2016-12-27 to 2026-12-31)
