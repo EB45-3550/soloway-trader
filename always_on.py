@@ -14,7 +14,7 @@ Always-on mode: start it once and leave it running, day and night.
     how live trading is going, how studying is going, and what it has learned.
     To show Claude, drag REPORT.txt into the chat.
 
-Your safety rules never change: stop at most max_stop_pct (0.5%), daily loss limit 1%,
+Your safety rules never change: stop at most max_stop_pct (main account 1% from 2027-01-01, Erik), daily loss limit 1%,
 everything closed by 15:50, paper money unless you switch to a live broker yourself.
 """
 from __future__ import annotations
@@ -54,9 +54,12 @@ EXTRA_MARKETS = ["GC=F"]
 LIVE_ONLY: dict = {}
 LIVE_PICKS = 40
 PRACTICE_PICKS = 150
-PRACTICE_MAX_STOP = 0.75     # practice account's stop limit (main account: 0.5%)
+PRACTICE_MAX_STOP = 0.75     # practice account's stop limit (main account: MAIN_STOP)
 PRACTICE_ADD = ["ANT"]        # Erik 2026-12-23: also practice-trade Anthropic (practice account only)
 PRACTICE_TARGET = 1.5        # practice account's quick target (main account: 1%)     # S&P 500 stocks the practice account watches during market hours
+MAIN_STOP = 1.0              # Erik 2027-01-01 (decision card "Yes, use a 1% stop"): main account stop is exactly 1%
+MAIN_TARGET = 2.0            # (same dollar risk per trade, so half the shares) with a 2% quick target (2x the risk).
+                             # 10-year tuning test: 1% stop -0.04R a trade vs -0.08R at 0.5%. To undo: 0.5 and 1.0.
 LIVE_MAX_POSITIONS = 10  # trades the main paper account may hold at once (Erik, 2026-12-22)          # S&P 500 stocks picked each morning for live trading
 LESSONS = "lessons.json"
 STUDIED = st.HERE / "studied.json"
@@ -552,6 +555,7 @@ def live_day(cfg, demo: bool) -> Autopilot:
     ap = Autopilot(cfg, demo, learn_file=LESSONS)
     # Erik (2026-12-22): hold at least 10 trades at once. Each trade is capped at 10% of the
     # account (was 25%) so 10 fit in the money available; stops and daily limits are unchanged.
+    ap.icfg.update({"max_stop_pct": MAIN_STOP, "min_stop_floor": MAIN_STOP, "target_pct": MAIN_TARGET})
     ap.icfg["max_positions"] = max(LIVE_MAX_POSITIONS, ap.icfg["max_positions"])
     ap.icfg["max_position_pct"] = min(ap.icfg["max_position_pct"], 100 / ap.icfg["max_positions"])
     # Erik (2026-12-22): no "three losing trades and done" rule for the main account; the 1% daily
@@ -582,7 +586,7 @@ def live_day(cfg, demo: bool) -> Autopilot:
         pcfg["intraday"].update({"max_positions": 100, "daily_loss_limit_pct": 100.0, "max_daily_risk_pct": 100.0,
                                  "skip_midday_from": "99:99", "skip_midday_to": "00:00",
                                  # Erik 2026-12-23: practice tries a wider stop (up to 0.75%) with a 1.5% target
-                                 # (still 2x the risk); the main account stays at 0.5% / 1%
+                                 # (still 2x the risk); the main account: MAIN_STOP / MAIN_TARGET
                                  "max_stop_pct": PRACTICE_MAX_STOP, "target_pct": PRACTICE_TARGET})
         pcfg["three_strikes_per_day"] = 999
         pcfg["bench_after_consecutive_failures"] = 999
@@ -784,7 +788,8 @@ def run(cfg, demo: bool = False, max_batches: int | None = None):
             charts_now(cfg, demo)
         except Exception as e:
             log(f"charts failed: {e}")
-    log(f"Safety: stop <= {ic['max_stop_pct']}% | daily loss limit {ic['daily_loss_limit_pct']}% | "
+    cfg["main_override"] = {"max_stop_pct": MAIN_STOP, "target_pct": MAIN_TARGET}   # shown on the dashboard
+    log(f"Safety: main account stop {MAIN_STOP}%, target {MAIN_TARGET}% | daily loss limit {ic['daily_loss_limit_pct']}% | "
         f"flat by {ic['flatten_at']} | " + ("Alpaca account" if cfg["broker"] == "alpaca" else "pretend money"))
     batches = 0
     while True:

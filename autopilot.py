@@ -449,7 +449,7 @@ class Autopilot:
         if stop_pct > ic["max_stop_pct"]:
             self._skip(t, f"setup found, but it needed a stop wider than your {ic['max_stop_pct']}% cap")
             return "skip"                               # chart needs a wider stop -> pass, don't widen
-        min_stop = self.learner.min_stop_pct(ic["min_stop_pct"])
+        min_stop = max(self.learner.min_stop_pct(ic["min_stop_pct"]), ic.get("min_stop_floor", 0))
         if stop_pct < min_stop:
             sig.stop = sig.entry * (1 - sgn * min_stop / 100)
         R = abs(sig.entry - sig.stop)

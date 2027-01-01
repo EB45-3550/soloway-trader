@@ -212,7 +212,7 @@ def state() -> dict:
         "log": list(reversed(_tail(HERE / "always_on_log.txt", 80))),
         "charts": [p.name for p in pngs],
         "live_charts": [{"name": p.name, "v": int(p.stat().st_mtime)} for p in live_ch],
-        "safety": cfg.get("intraday", {}),
+        "safety": {**cfg.get("intraday", {}), **cfg.get("main_override", {})},
     }
 
 
