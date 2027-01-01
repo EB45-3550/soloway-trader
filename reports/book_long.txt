@@ -1,4 +1,4 @@
-10-YEAR STRATEGY TEST (2026-12-31 18:37)  - measuring only, not used for learning
+10-YEAR STRATEGY TEST (2027-01-01 18:17)  - measuring only, not used for learning
 266 of 270 stored stocks done so far (every 3rd trading day; raw setups: own stop and target, 0.5% stop cap, out by 15:50, slippage both ways; no daily-trend filter or half-sale).
 strategy                            trades   won   avg R  good years    luck  verdict
 triangle breakout                     7993   37%  -0.147     0/10      1.000  loses over the years
