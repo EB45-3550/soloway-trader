@@ -503,3 +503,35 @@
 **Predictions vs actual:** two-close breakout - held (7 nights); daily-range filter - did not hold; outside-value day - did not hold on the share, held on no edge; noise band at different costs - held; win-rate search v2 - held; QQQ 200-day trend rule - held; setup tuning round 1 - **held (complete)**; gold overnight test - held on direction, a little too high on the size of the returns. Overnight false break (gold) - no written prediction, 2 trades.
 
 **Tests:** all imports OK; `simulate --demo --days 5` ran without errors.
+
+## 2027-01-01 (Friday evening - New Year's Day, market closed)
+
+**No trading today (NYSE holiday), so 0 new trades: no strategy logic changed (rule for holidays).** Latest trade in lessons.json is 2026-12-31 15:50; practice_today.json is still 2026-12-31.
+
+**Running count of ideas and strategies tried: 18** (the three slower strategies in slow.py - stock momentum top-10, dual momentum, SPY RSI-2 dip - count as 16th to 18th; setup tuning round 1 was the 15th).
+
+**COMPETITION (since 2026-12-28 09:31, 4 trading days, unchanged - holiday):** QQQ hold -2.77% ($97,232; worst drop -3.46%) vs main account +0.04% ($100,033; worst drop -0.03%). **Leader: main account by 2.81 points.** Days won: main 4, QQQ 0. Practice (not in the contest) last day 12-31: 516 trades, 40% won, -0.15R. Four days mean nothing; over 10 years QQQ made about +18.9% a year while the day-trade setups lost. Gold overnight: first buy Monday 2027-01-04 at 15:55 (hold.py/gold account skip the holiday).
+
+**Scorecard:** no new day. As of 12-31: main last day 60% won +0.24R, 5-day 51% won +0.13R, break-even win rate 46%, 70% goal 10 points above the last day and 19 above the 5-day; practice 5-day 42% -0.08R, break-even 48%. Wider practice stops (over 0.5%) still lose less overall (302 trades -0.04R vs 1,915 trades -0.10R). **From Monday 2027-01-04 the main account uses the exact 1% stop and 2% target (Erik's decision today, same dollar risk, half the shares)** - main-account R results from then on are NOT directly comparable with 2026 days; costs on both sides since 2026-12-23 (about 0.04R lower than before, not a real drop). The code has MAIN_STOP = 1.0, MAIN_TARGET = 2.0, min_stop_floor 1.0 in place (checked).
+
+**Evening tests (all dated 2027-01-01 except slow.txt):**
+- **slow.txt did not run tonight.** slow.py was pushed at 17:08 New York time, after the evening tests had started (17:03), so the Mac did not have it yet. It should pick it up at its next hourly update check and run tomorrow evening. Its prediction is in the file.
+- Random entries - **first night with the fixed luck chance (daily averages):** nothing beats random any more. SuperTrend flip +0.086R over random (older +0.021, newer +0.133, luck 0.026), break-and-back +0.051R (0.070), inside-bar +0.083R (0.43). Last night's "beats random" verdicts came from the too-small per-trade luck. Double-bottom WORSE than random (-0.191R; retired anyway). Let winners run: gap +0.001R (luck 0.36; older +0.007, newer -0.004) - no difference.
+- Market health (61 days, newer 10,100 trades): six-sign sizing -0.049R per unit vs current rule -0.059R; mirrored -0.118R. Still losing either way; no recommendation.
+- Agreement: older +0.21R / +0.14R (luck 0.000); newer +0.003R (0.93) / +0.002R (0.93). Fails in the newer half.
+- Two-close breakout: per-day gap +0.007R (luck 0.34) - no difference; prediction held (8th night).
+- Daily-range filter: skipped -0.068R vs kept -0.072R (0.61); older half 0.994, newer half 0.003 - the halves disagree, so not real. Practice alone skipped 208 trades -0.285R vs kept -0.069R (0.000). Not recommended; keep watching.
+- Ideas, ideas_long, bottoming tail, outside-value day, stocks vs QQQ (HINDSIGHT - equal split +17.8%/yr vs QQQ +17.9%), QQQ hold, trend200 (10 yrs +14.9%/yr, drop -23% vs hold +19.7%, -35%), noise band at costs, gold overnight (0.02% each way +1.5%/yr vs hold GLD +11.3%), win-rate search, 10-year replay, tune.txt: same long data as last night, same results - nothing passes.
+- No test failed to run except slow.txt (not yet on the Mac).
+
+**Gold (GC=F) and ANT:** no trades (holiday). Totals unchanged: practice gold 9 trades -0.01R; ANT 17 trades 41% won -0.23R.
+
+**Strategy statuses:** unchanged from 12-31 (no learner run on new trades). On trial: SuperTrend flip, Squeeze Momentum, the two gold strategies. Nothing incubating or proven. Graveyard 8.
+
+**Recommendation:** none. **Trading-rule change tonight: none. Bug fixes: none.** Market calendar re-checked: 2027 holidays and the 2027-11-26 early close are in place.
+
+**Read tonight:** nothing new (holiday, no trades; the slow-strategy sources were read when slow.py was written).
+
+**Predictions vs actual:** two-close breakout held; other tests unchanged from last night; slow.txt prediction to be judged after its first run.
+
+**Tests:** all imports OK (including slow); `simulate --demo --days 5` ran without errors. No code changed.
