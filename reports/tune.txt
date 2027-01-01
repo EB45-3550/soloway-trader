@@ -1,4 +1,4 @@
-SETUP TUNING, ROUND 1 (2026-12-31 18:37)  - measuring only, nothing changed in the trader
+SETUP TUNING, ROUND 1 (2027-01-01 18:17)  - measuring only, nothing changed in the trader
 100 of 100 stocks done (every 5th trading day). Choose on 2017-2022 only; check on 2023-2026 only. Costs 0.02% each way, out by 15:50.
 PREDICTION (before the first run): chosen versions look profitable on 2017-2022 (that is what choosing does), mostly the wider stops with 2-3R or no target; in 2023-2026 most lose again, at most 1-2 of ~20 pass, and together they make less than +0.03R a trade in the holdout years. 1% stop: loses less per trade than 0.5% but still loses after costs in both periods, at every target.
 
