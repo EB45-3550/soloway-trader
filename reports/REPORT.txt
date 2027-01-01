@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Thursday December 31, 2026 23:40 New York time
+SOLOWAY TRADER REPORT - Friday January 01, 2027 00:10 New York time
 ======================================================================
 COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
   Since 2026-12-28 09:31 (4 trading days):
@@ -21,18 +21,18 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-30: 25 trades, 14 won, P&L +21.37
     2026-12-31: 20 trades, 12 won, P&L +3.59
   Latest activity:
-    [2026-12-31 20:38] Report sent to GitHub.
-    [2026-12-31 20:38] All available days studied. Waiting for new market data...
-    [2026-12-31 21:09] Report sent to GitHub.
-    [2026-12-31 21:09] All available days studied. Waiting for new market data...
-    [2026-12-31 21:39] Report sent to GitHub.
-    [2026-12-31 21:39] All available days studied. Waiting for new market data...
-    [2026-12-31 22:09] Report sent to GitHub.
-    [2026-12-31 22:09] All available days studied. Waiting for new market data...
-    [2026-12-31 22:39] Report sent to GitHub.
-    [2026-12-31 22:39] All available days studied. Waiting for new market data...
     [2026-12-31 23:10] Report sent to GitHub.
     [2026-12-31 23:10] All available days studied. Waiting for new market data...
+    [2026-12-31 23:40] Report sent to GitHub.
+    [2026-12-31 23:40] All available days studied. Waiting for new market data...
+    [2026-12-31 11:00] PRACTICE SPY: test trade at quarter size for retired strategy 'inside-bar breakout'
+    [2026-12-31 11:00] PRACTICE SPY: SELL SHORT 1 @ 722.57 (inside-bar breakout)  stop 726.18 (-0.50%)  target 715.34 (+1.00%)  max loss $3.61 = 0.01% of account
+    [2026-12-31 12:40] PRACTICE SPY: 1R target - sold 1 @ 718.95  P&L +3.47
+    [2026-12-31 15:20] PRACTICE QQQ: test trade at quarter size for retired strategy 'Bollinger + RSI (ChartArt)'
+    [2026-12-31 15:20] PRACTICE QQQ: SELL SHORT 1 @ 662.34 (Bollinger + RSI (ChartArt))  stop 665.65 (-0.50%)  target 655.71 (+1.00%)  max loss $3.31 = 0.01% of acc
+    [2026-12-31 15:50] PRACTICE QQQ: end of day - no overnight risk - closed 1 @ 662.06  P&L +0.15
+    [2026-12-31 15:55] PRACTICE === Day 2026-12-31 done: 2 trades, P&L +3.62, account $25,003.61 ===
+    [2027-01-01 00:10] Studied SPY (1 days), QQQ (1 days), IWM (1 days), DIA (1 days): 2 practice trades, 2 won, P&L +3.62. Total trades learned from: 17433
   Setups seen but passed over on 2026-12-31 (count of 5-minute checks):
     MSFT:   4x setup found, but skipped: strategy 'break-and-back' is retired (it kept losing)
     MSFT:   4x setup found, but skipped: strategy 'RSI-2 dip buy' is retired (it kept losing)
@@ -298,7 +298,7 @@ DAILY SCORECARD (win rate, and average result per trade in R; the 5-day trend sh
 
 STUDYING PAST CHARTS: 514 stocks studied so far
 
-LEARNING REPORT - 17431 trades studied
+LEARNING REPORT - 17433 trades studied
 
 Why the 9705 losing trades lost (a trade can have several reasons):
   8310x  lower-quality B-setup (no extra confluence)
@@ -352,7 +352,7 @@ Strategy book (ideas from other traders, tested on practice charts):
       from Richard Dennis and the Turtle Traders (Donchian channels): new highs on heavy volume tend to keep going
   gap fade                       graveyard    131 trades  won 37%  avg -0.19R  | works on 32% of 19 stocks | new days: 32 trades -0.12R
       from classic gap-fill trading (e.g. Linda Raschke, Mark Fisher): a gap that cannot extend in the first half hour often fills back
-  inside-bar breakout            retired     2229 trades  won 44%  avg -0.05R  | works on 45% of 355 stocks | new days: 600 trades +0.02R
+  inside-bar breakout            retired     2230 trades  won 44%  avg -0.05R  | works on 45% of 355 stocks | new days: 601 trades +0.02R
       from price-action trading (Al Brooks, Nial Fuller): a pause bar inside the bar before it, then a break in the trend direction
   MACD trend cross               retired      999 trades  won 44%  avg -0.08R  | works on 44% of 141 stocks | new days: 219 trades -0.13R
       from Gerald Appel, MACD: momentum turning back in the direction of the trend
@@ -364,7 +364,7 @@ Strategy book (ideas from other traders, tested on practice charts):
       from TradingView: WaveTrend Oscillator by LazyBear: buy the cross up out of oversold, sell the cross down out of overbought
   Williams VIX Fix bottom        graveyard    364 trades  won 33%  avg -0.24R  | works on 23% of 62 stocks | new days: 272 trades -0.26R
       from TradingView: CM_Williams_Vix_Fix by ChrisMoody (Larry Williams): a fear spike marks a likely low; buy when it fades
-  Bollinger + RSI (ChartArt)     retired     1915 trades  won 45%  avg -0.07R  | works on 41% of 280 stocks | new days: 431 trades -0.17R
+  Bollinger + RSI (ChartArt)     retired     1916 trades  won 45%  avg -0.07R  | works on 41% of 280 stocks | new days: 432 trades -0.17R
       from TradingView: Bollinger + RSI Double Strategy by ChartArt: buy back inside the lower band when RSI is oversold, and the mirror for shorts
   flag breakout                  graveyard    488 trades  won 44%  avg -0.08R  | works on 42% of 62 stocks | new days: 129 trades +0.11R
       from classic chart pattern (Gareth Soloway, Thomas Bulkowski's Encyclopedia of Chart Patterns): after a sharp move and a tight pause, trade the break out of the flag
