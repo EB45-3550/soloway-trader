@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Thursday December 31, 2026 19:07 New York time
+SOLOWAY TRADER REPORT - Thursday December 31, 2026 19:38 New York time
 ======================================================================
 COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
   Since 2026-12-28 09:31 (4 trading days):
@@ -21,8 +21,6 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-30: 25 trades, 14 won, P&L +21.37
     2026-12-31: 20 trades, 12 won, P&L +3.59
   Latest activity:
-    [2026-12-31 18:36] Evening test: noise band at 0-0.03% costs vs buy-and-hold...
-    [2026-12-31 18:37] Evening test: setup tuning on the 10-year test (choose on 2017-2022, check on 2023-2026)...
     [2026-12-31 18:37] Evening test: win-rate search: stops and targets for Erik's 70% goal...
     [2026-12-31 18:37] Evening test: every strategy over the long price history (summary so far)...
     [2026-12-31 18:37] Report sent to GitHub.
@@ -33,6 +31,8 @@ LIVE PAPER TRADING (real prices, pretend money)
     [2026-12-31 19:07] ALWAYS-ON started. Leave this window open; it keeps your Mac awake. Ctrl+C to stop.
     [2026-12-31 19:07] Safety: stop <= 0.5% | daily loss limit 1.0% | flat by 15:50 | pretend money
     [2026-12-31 19:07] Price history: saved 255 more stock-years. Long price history (massive): 270 stocks, years 2016-2027, prices from 2016-12-27, 0.83 GB on disk
+    [2026-12-31 19:08] Report sent to GitHub.
+    [2026-12-31 19:08] All available days studied. Waiting for new market data...
   Setups seen but passed over on 2026-12-31 (count of 5-minute checks):
     MSFT:   4x setup found, but skipped: strategy 'break-and-back' is retired (it kept losing)
     MSFT:   4x setup found, but skipped: strategy 'RSI-2 dip buy' is retired (it kept losing)
