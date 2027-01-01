@@ -715,6 +715,7 @@ YARDSTICKS = [   # (module, report name, what it is) - in the order they run eac
     ("value_area", "value_area.txt", "outside-value day test (video idea, long price history)"),
     ("stocks_vs_qqq", "stocks_vs_qqq.txt", "each stock bought and held vs QQQ (10 years)"),
     ("trend200", "trend200.txt", "QQQ 200-day trend rule vs holding QQQ (short video idea)"),
+    ("slow", "slow.txt", "slower strategies (momentum, dual momentum, SPY RSI-2) vs holding QQQ"),
     ("hold", "qqq_hold.txt", "QQQ buy-and-hold: yearly returns and worst drops"),
     ("gold_night", "gold_night.txt", "gold overnight: buy GLD near the close, sell at the open (10 years)"),
     ("noise_costs", "noise_costs.txt", "noise band at 0-0.03% costs vs buy-and-hold"),
