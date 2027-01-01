@@ -1,4 +1,4 @@
-GOLD OVERNIGHT TEST (2026-12-31 18:36)  - measuring only
+GOLD OVERNIGHT TEST (2027-01-01 18:16)  - measuring only
 Buy GLD 5 minutes before the close, sell at the next open (Blose, Gondhalekar & Kort 2018), vs the day side (open to 5 minutes before the close) and vs holding GLD. Stored 5-minute prices; derived percentages only.
 PREDICTION (before the first run): no costs - overnight makes money, clearly more than the day side, most years, luck below 1%; at 0.02% each way only about +2% to +8% a year, LESS than holding GLD (about +12% to +18% a year); at 0.01% closer but still behind holding.
 GOLD OVERNIGHT (pretend $100,000, Erik 2026-12-31): buys GLD 5 minutes before the close, sells at the next open. Starts at the next close.
