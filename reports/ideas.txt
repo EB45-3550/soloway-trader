@@ -1,4 +1,4 @@
-IDEA TESTS (2026-12-31 17:28)  - measuring only
+IDEA TESTS (2027-01-01 17:03)  - measuring only
 Costs 0.030% each way. Seven ideas tested in all, so a result counts only with a luck chance below 1%.
 
 1. NOISE-BAND BREAKOUT (Zarattini, Aziz & Barbon 2024)
@@ -29,5 +29,5 @@ Costs 0.030% each way. Seven ideas tested in all, so a result counts only with a
 
 2. TREND JOIN (buy strong stocks breaking above yesterday's high, premarket high and today's high)
   503 stocks, 59 days of 5-minute data; premarket data found on 9787 stock-days
-  0.5% stop, 1% target, out by 15:50: 258 trades on 38 days, won 4%, avg -0.510% a trade, total -13.15% (about -87% a year), Sharpe -18.40, luck chance 1.000 -> not proven
-  older half of trades (by date) avg -0.473%, newer half avg -0.547%
+  0.5% stop, 1% target, out by 15:50: 283 trades on 38 days, won 4%, avg -0.512% a trade, total -14.50% (about -96% a year), Sharpe -18.45, luck chance 1.000 -> not proven
+  older half of trades (by date) avg -0.477%, newer half avg -0.548%
