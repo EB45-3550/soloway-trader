@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Friday January 01, 2027 00:55 New York time
+SOLOWAY TRADER REPORT - Friday January 01, 2027 01:26 New York time
 ======================================================================
 COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
   Since 2026-12-28 09:31 (4 trading days):
@@ -21,8 +21,6 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-30: 25 trades, 14 won, P&L +21.37
     2026-12-31: 20 trades, 12 won, P&L +3.59
   Latest activity:
-    [2027-01-01 00:25] Studied XEL (1 days), XYL (1 days), YUM (1 days), ZBRA (1 days): 1 practice trades, 1 won, P&L +3.70. Total trades learned from: 17839
-    [2026-12-31 14:45] PRACTICE ZTS: test trade at quarter size for retired strategy 'break-and-back'
     [2026-12-31 14:45] PRACTICE ZTS: SELL SHORT 9 @ 81.50 (break-and-back, A-setup)  stop 81.91 (-0.50%)  target 80.68 (+1.00%)  max loss $3.67 = 0.01% of account
     [2026-12-31 15:20] PRACTICE ZBH: strategy 'inside-bar breakout' is on trial: quarter size
     [2026-12-31 15:20] PRACTICE ZBH: BUY 7 @ 102.65 (inside-bar breakout)  stop 102.13 (-0.50%)  target 103.67 (+1.00%)  max loss $3.59 = 0.01% of account
@@ -33,6 +31,8 @@ LIVE PAPER TRADING (real prices, pretend money)
     [2027-01-01 00:25] Studied ZBH (1 days), ZTS (1 days): 2 practice trades, 1 won, P&L -0.47. Total trades learned from: 17841
     [2027-01-01 00:25] Report sent to GitHub.
     [2027-01-01 00:25] All available days studied. Waiting for new market data...
+    [2027-01-01 00:56] Report sent to GitHub.
+    [2027-01-01 00:56] All available days studied. Waiting for new market data...
   Setups seen but passed over on 2026-12-31 (count of 5-minute checks):
     MSFT:   4x setup found, but skipped: strategy 'break-and-back' is retired (it kept losing)
     MSFT:   4x setup found, but skipped: strategy 'RSI-2 dip buy' is retired (it kept losing)
