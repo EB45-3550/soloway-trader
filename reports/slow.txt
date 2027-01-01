@@ -1,0 +1,21 @@
+SLOWER STRATEGIES vs HOLDING QQQ (2027-01-01 18:47)  - measuring only
+Costs 0.05% per buy and per sell; trades one day after the signal; cash earns nothing; Yahoo daily prices with dividends. HINDSIGHT: the stock momentum line picks from today's S&P 500 list (flattered).
+PREDICTION (before the first run): momentum beats QQQ over the full period only thanks to hindsight, with a deeper drop, and not clearly in the last 10 years; dual momentum makes less than QQQ over 10 years with a smaller drop; RSI-2 dip is in the market 10-20% of days and makes well below QQQ. None beats QQQ in both halves after costs except the hindsight-flattered momentum.
+
+1. STOCK MOMENTUM (top 10 of today's S&P 500, monthly) - 499 stocks available
+  full period (1963-02-01 to 2026-12-31): +35.5% a year, worst drop -62%, $100k -> $27,122,397,284,425   | QQQ held: +4.4% a year, worst drop -83%, $1,544,070
+  last 10 years (2016-12-30 to 2026-12-31): +50.9% a year, worst drop -50%, $100k -> $6,120,204   | QQQ held: +19.4% a year, worst drop -35%, $591,512
+  older half +29.5% vs QQQ +0.0%; newer half +41.8% vs QQQ +8.9%  -> beat QQQ in 2 of 2 halves
+
+2. DUAL MOMENTUM (QQQ, SPY, IWM, GLD, TLT or cash, monthly)
+  full period (2005-12-01 to 2026-12-31): +9.8% a year, worst drop -35%, $100k -> $712,181   | QQQ held: +15.0% a year, worst drop -53%, $1,891,210
+  last 10 years (2016-12-30 to 2026-12-31): +9.7% a year, worst drop -32%, $100k -> $253,445   | QQQ held: +19.4% a year, worst drop -35%, $591,512
+  older half +11.3% vs QQQ +10.5%; newer half +8.2% vs QQQ +19.6%  -> beat QQQ in 1 of 2 halves
+
+3. SPY RSI-2 DIP - 268 trades (8 a year), in the market 11% of days
+  full period (1993-11-12 to 2026-12-31): +3.9% a year, worst drop -15%, $100k -> $353,268   | QQQ held: +8.6% a year, worst drop -83%, $1,544,070
+  last 10 years (2016-12-30 to 2026-12-31): +2.4% a year, worst drop -13%, $100k -> $126,532   | QQQ held: +19.4% a year, worst drop -35%, $591,512
+  older half +5.3% vs QQQ -0.4%; newer half +2.5% vs QQQ +18.4%  -> beat QQQ in 1 of 2 halves
+
+BEAT QQQ IN BOTH HALVES after costs: momentum. A strategy is only worth considering if it also has a smaller worst drop or a clear reason, and any change to an account is Erik's decision.
+Prediction held (on the both-halves part; read the 10-year lines too).
