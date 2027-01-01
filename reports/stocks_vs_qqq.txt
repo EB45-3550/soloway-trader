@@ -1,4 +1,4 @@
-STOCKS vs QQQ, BUY AND HOLD (2026-12-31 18:35)  - measuring only
+STOCKS vs QQQ, BUY AND HOLD (2027-01-01 18:14)  - measuring only
 HINDSIGHT WARNING: these are today's most-traded S&P 500 stocks, so companies that shrank, failed or left the index are missing - past winners are over-represented and 'beat QQQ' looks better than it really was. Split-adjusted prices, dividends not included. (short) = less than ~10 years of prices. (data break) = the prices had a long gap or an impossible one-day jump (usually a ticker reused by another company), so only the prices after it are counted.
 
 QQQ: 2016-12-27 to 2026-12-28: +462% total, +18.8% a year, worst drop -36%
