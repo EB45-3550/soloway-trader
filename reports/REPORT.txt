@@ -1,4 +1,4 @@
-SOLOWAY TRADER REPORT - Saturday January 02, 2027 10:27 New York time
+SOLOWAY TRADER REPORT - Saturday January 02, 2027 10:57 New York time
 ======================================================================
 COMPETITION: QQQ BUY-AND-HOLD vs MAIN DAY-TRADING ACCOUNT (pretend money, costs on both sides)
   Since 2026-12-28 09:31 (4 trading days):
@@ -21,9 +21,6 @@ LIVE PAPER TRADING (real prices, pretend money)
     2026-12-30: 25 trades, 14 won, P&L +21.37
     2026-12-31: 20 trades, 12 won, P&L +3.59
   Latest activity:
-    [2027-01-02 08:26] Report sent to GitHub.
-    [2027-01-02 08:26] All available days studied. Waiting for new market data...
-    [2027-01-02 08:56] Studied AME (0 days), AMGN (0 days), APH (0 days), ADI (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 17841
     [2027-01-02 08:56] Report sent to GitHub.
     [2027-01-02 08:56] All available days studied. Waiting for new market data...
     [2027-01-02 09:26] Studied AON (0 days), APA (0 days), APO (0 days), AMAT (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 17841
@@ -33,6 +30,9 @@ LIVE PAPER TRADING (real prices, pretend money)
     [2027-01-02 09:57] Report sent to GitHub.
     [2027-01-02 09:57] All available days studied. Waiting for new market data...
     [2027-01-02 10:27] Studied ARES (0 days), ANET (0 days), AJG (0 days), AIZ (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 17841
+    [2027-01-02 10:27] Report sent to GitHub.
+    [2027-01-02 10:27] All available days studied. Waiting for new market data...
+    [2027-01-02 10:57] Studied T (0 days), ATO (0 days), ADSK (0 days), ADP (0 days): 0 practice trades, 0 won, P&L +0.00. Total trades learned from: 17841
   Setups seen but passed over on 2026-12-31 (count of 5-minute checks):
     MSFT:   4x setup found, but skipped: strategy 'break-and-back' is retired (it kept losing)
     MSFT:   4x setup found, but skipped: strategy 'RSI-2 dip buy' is retired (it kept losing)
